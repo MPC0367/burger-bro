@@ -154,18 +154,22 @@
   }
   w.BBSite = { branchIndex: branchIndex, openState: openState, GRAB_SEARCH: GRAB_SEARCH, formLogo: formLogo };
 
-  /* bbTrack(name, props) — privacy-aware events. Does nothing at all unless window.BB_ANALYTICS_URL
-     is set (it is not, today). Then it sends {name, props, t} with navigator.sendBeacon.
+  /* bbTrack(name, props) — privacy-aware events. Sent to Google Analytics as an event once the visitor
+     has accepted cookies (shared/consent.js). Also sent to window.BB_ANALYTICS_URL with sendBeacon if
+     that is ever set (it is not, today) as {name, props, t}.
      Only branch, provider, locale and device (phone | tablet | desktop) ever leave the page:
      never a phone number, a name, a username, a code or anything typed. */
   w.bbTrack = function (name, props) {
     var url = w.BB_ANALYTICS_URL;
-    if (!url || !navigator.sendBeacon || typeof name !== "string") return false;
+    if (typeof name !== "string" || (!url && !w.bbGtag)) return false;
     var allow = { branch: 1, provider: 1, locale: 1, device: 1 }, clean = {};
     props = props || {};
     for (var k in props) if (allow[k] && typeof props[k] === "string") clean[k] = props[k].slice(0, 32);
     if (!clean.locale) clean.locale = document.documentElement.lang === "th" ? "th" : "en";
     if (!clean.device) { var vw = w.innerWidth; clean.device = vw < 600 ? "phone" : vw < 1025 ? "tablet" : "desktop"; }
+    // Google Analytics, only once the visitor has said yes (shared/consent.js sets bbGtag then)
+    if (w.bbGtag) { try { w.bbGtag(name.slice(0, 40), clean); } catch (e) {} }
+    if (!url || !navigator.sendBeacon) return !!w.bbGtag;
     try {
       return navigator.sendBeacon(url, new Blob([JSON.stringify({ name: name.slice(0, 40), props: clean, t: Date.now() })], { type: "application/json" }));
     } catch (e) { return false; }
