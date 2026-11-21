@@ -66,9 +66,14 @@
       analytics_storage: "denied", functionality_storage: "denied", personalization_storage: "denied", security_storage: "denied"
     });
     gtag("consent", "update", { analytics_storage: "granted" });
+    gtag("set", "ads_data_redaction", true);
+    // the cookies' lifetime for the whole tag AND in the config, before gtag("js"): given anywhere else, the
+    // real tag writes its 2-year default (400 days in browsers) — found live on O2's site and here, 22 Nov 2026
+    var cookie = { cookie_expires: DAYS * 86400, cookie_flags: "SameSite=Lax;Secure", cookie_update: true };
+    gtag("set", cookie);
     gtag("js", new Date());
-    gtag("set", { cookie_expires: DAYS * 86400, cookie_flags: "SameSite=Lax;Secure" }); // before config, or GA writes 2-year cookies
-    gtag("config", ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    gtag("config", ID, { allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_expires: cookie.cookie_expires, cookie_flags: cookie.cookie_flags, cookie_update: true });
     w.bbGtag = function (name, props) { gtag("event", name, props || {}); };
     var s = d.createElement("script");
     s.async = true;
