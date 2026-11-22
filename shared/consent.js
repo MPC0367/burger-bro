@@ -18,6 +18,8 @@
    ============================================================ */
 (function (w, d) {
   "use strict";
+  // inside SPINE's preview frame (Website > Texts and Pictures): no question and no visits counted
+  if (/[?&]spine-preview(=|&|$)/.test(location.search) && w.parent !== w) return;
 
   var ID = "G-DC61Q736FJ";
   var HOSTS = ["burgerbrobangkok.com", "www.burgerbrobangkok.com"];

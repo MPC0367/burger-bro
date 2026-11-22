@@ -45,6 +45,28 @@ Anything pushed to `main` is live about a minute later. Work on a branch, check 
 - **Phone** (`tel:+66827938855`, shown as 082-793-8855) appears in Find us, the footer and `tel` in `shared/site.js`.
 - **New text keys** need a Thai entry in `window.BB_TH`. Besides `data-i18n` (inner HTML), `data-i18n-alt` (`@alt:` keys), `data-i18n-aria` (`@aria:` keys) and `data-i18n-ph` (`@ph:` keys, placeholders) are translated. On a Thai page, text the dictionary leaves in English (dish names) gets `lang="en"`; `data-lang-en` / `data-lang-th` give an element's own language on each page (the second address line).
 
+## Edited from SPINE (since 22 Nov 2026)
+
+The shop's staff change texts and photos in SPINE, O2's back office (business Burger Bro, Website > Texts, Pictures,
+Versions). SPINE reads `index.html` and `media/` from this repository and **Publish commits to `main`** as "SPINE",
+so pull before you work here.
+
+- **Texts**: SPINE edits the English inside each `data-i18n` element and the Thai in `window.BB_TH`, line by line
+  (the dictionary stays valid JSON; an empty Thai takes the key out, so the Thai page shows the English). Staff type
+  plain words: a new line is `<br>`, `*stars*` are the `<em>` accent. Kept by O2 (locked in SPINE): the whole menu
+  section (the menu page is generated from it, see "One menu, two pages"), the opening hours (seven places), and any
+  text with links or other markup.
+- **Photos**: a photo in `media/` with its `-960` and `-640` copies can be replaced in SPINE; it writes all three
+  files under the same names at the same sizes, so the menu page and `menu-data.js` need nothing.
+- **Versions**: every publication writes `spine/r<N>.json` (texts and photo files as published) and
+  `spine/manifest.json`; the first one also wrote `spine/r1.json`, the site as it was. Going back to a version is a new
+  version. Do not edit `spine/` by hand.
+- **Preview**: `shared/spine-preview.js` shows SPINE's drafts on the real page inside SPINE's preview frame
+  (`?spine-preview=1`, and only for a parent on this computer or an o2-designstudio.com address); `shared/consent.js`
+  asks nothing and counts nothing there. A visitor's page never runs it.
+- If you rename a `data-i18n` key, rename or remove a photo, or restructure a section, SPINE follows the page as it is
+  (a draft typed on old words is not published).
+
 ## Branches: one model, one way to choose
 
 `BB_BRANCHES` in `shared/site.js` holds each branch's facts and links: map position, Google listing, directions, map embed, LINE MAN, GrabFood (+ QR), phone and hours. On the homepage the map tabs, the Find us panel, the footer's ordering buttons, the full-menu links and "Open now" all follow the one chosen branch; on the menu page its branch selector drives its ordering buttons. The JSON-LD in `<head>` repeats these facts for search engines: keep it in step by hand.
