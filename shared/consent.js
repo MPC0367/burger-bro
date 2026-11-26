@@ -30,16 +30,18 @@
     en: {
       title: "Cookies?",
       body: "We'd like to use Google Analytics cookies to count visits and see which parts of the site people use. No ads, nothing sold. You can change your mind any time with Cookie settings at the bottom of the page.",
-      yes: "Accept", no: "No thanks", settings: "Cookie settings", label: "Cookie choice"
+      yes: "Accept", no: "No thanks", settings: "Cookie settings", label: "Cookie choice", page: "Cookies", more: "Cookie details"
     },
     th: {
       title: "ขอใช้คุกกี้นะ?",
       body: "เราขอใช้คุกกี้ของ Google Analytics เพื่อนับจำนวนคนเข้าเว็บ และดูว่าส่วนไหนของเว็บมีคนใช้ ไม่มีโฆษณา ไม่ขายข้อมูล เปลี่ยนใจได้ทุกเมื่อที่ปุ่มตั้งค่าคุกกี้ท้ายหน้า",
-      yes: "ยอมรับ", no: "ไม่ใช้", settings: "ตั้งค่าคุกกี้", label: "การใช้คุกกี้"
+      yes: "ยอมรับ", no: "ไม่ใช้", settings: "ตั้งค่าคุกกี้", label: "การใช้คุกกี้", page: "คุกกี้", more: "รายละเอียดคุกกี้"
     }
   };
   function lang() { return d.documentElement.lang === "th" ? "th" : "en"; }
   function t(k) { return TEXT[lang()][k]; }
+  // the cookie page (26 Nov 2026), in the language on screen; the site is served from the root of its domain
+  function pageHref() { return "/cookies/" + (lang() === "th" ? "?lang=th" : ""); }
 
   var onHost = HOSTS.indexOf(w.location.hostname) > -1;
 
@@ -104,6 +106,9 @@
     ".bbc h2{margin:0 0 6px;font:400 26px/1 var(--font-display,'Anton',Impact,sans-serif);letter-spacing:.01em;text-transform:uppercase;color:var(--red,#C42B1C)}" +
     "html[lang=th] .bbc h2{font-family:var(--font-display-th,'Kanit',sans-serif);font-weight:700;font-size:22px;text-transform:none}" +
     ".bbc p{margin:0 0 14px}" +
+    ".bbc-more{color:inherit;text-decoration:underline;text-underline-offset:3px}.bbc-more:hover{color:var(--red,#C42B1C)}" +
+    ".bbc-more:focus-visible{outline:2px solid var(--mustard,#F1A62B);outline-offset:2px}" +
+    ".bbc-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px}.bbc-foot a:hover{color:var(--mustard,#F1A62B)}" +
     ".bbc-row{display:flex;gap:10px;flex-wrap:wrap}" +
     ".bbc button{flex:1 1 120px;min-height:44px;padding:10px 16px;border:2px solid var(--ink,#221511);border-radius:999px;cursor:pointer;" +
     "font:700 13px/1 var(--font-mono,'Space Mono',monospace);letter-spacing:.08em;text-transform:uppercase;transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s}" +
@@ -125,7 +130,11 @@
     if (!box) return;
     box.setAttribute("aria-label", t("label"));
     box.querySelector("h2").textContent = t("title");
-    box.querySelector("p").textContent = t("body");
+    var p = box.querySelector("p");
+    p.textContent = t("body") + " ";
+    var more = d.createElement("a");
+    more.className = "bbc-more"; more.href = pageHref(); more.textContent = t("more");
+    p.appendChild(more);
     box.querySelector(".bbc-yes").textContent = t("yes");
     box.querySelector(".bbc-no").textContent = t("no");
   }
@@ -137,7 +146,8 @@
       box.innerHTML = '<h2></h2><p></p><div class="bbc-row"><button type="button" class="bbc-yes"></button><button type="button" class="bbc-no"></button></div>';
       box.querySelector(".bbc-yes").addEventListener("click", function () { answer("yes"); });
       box.querySelector(".bbc-no").addEventListener("click", function () { answer("no"); });
-      d.body.appendChild(box);
+      // first in the page, so the O2 credit in the footer stays the last link (the box is fixed on screen anyway)
+      d.body.insertBefore(box, d.body.firstChild);
     }
     paint();
     box.hidden = false;
@@ -162,6 +172,10 @@
       var wrap = d.createElement("span");
       wrap.className = "bbc-foot";
       wrap.appendChild(d.createTextNode(" · "));
+      var link = d.createElement("a");
+      link.className = "bbc-page"; link.href = pageHref(); link.textContent = t("page");
+      wrap.appendChild(link);
+      wrap.appendChild(d.createTextNode(" · "));
       var btn = d.createElement("button");
       btn.type = "button";
       btn.className = "bbc-settings";
@@ -176,6 +190,7 @@
     w.setTimeout(function () {
       settingsButtons();
       d.querySelectorAll(".bbc-settings").forEach(function (b) { b.textContent = t("settings"); });
+      d.querySelectorAll(".bbc-page").forEach(function (a) { a.textContent = t("page"); a.href = pageHref(); });
       paint();
     }, 60);
   }

@@ -14,4 +14,11 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://burgerbrobangkok.com/menu/?lang=th"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://burgerbrobangkok.com/menu/"/>
   </url>
+  <url>
+    <loc>https://burgerbrobangkok.com/cookies/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://burgerbrobangkok.com/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://burgerbrobangkok.com/cookies/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burgerbrobangkok.com/cookies/"/>
+  </url>
 </urlset>
