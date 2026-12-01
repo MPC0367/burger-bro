@@ -1,16 +1,20 @@
-// Site icons from media/favicon.svg (21 Nov 2026): /favicon.ico (16, 32, 48), media/icon-192.png and
-// /apple-touch-icon.png (180, on the paper colour), so Google's results and phones have a raster icon.
-// Run: node tools/icons.mjs   (uses the Suan Zen site's Playwright to draw the SVG)
+// Site icons from Burger Bro's logo, media/logo.svg (1 Dec 2026; before that the drawn badge in favicon.svg):
+// /favicon.ico (16, 32, 48), media/icon-192.png, /apple-touch-icon.png (180, on the paper colour) and
+// media/favicon.svg (the 192 picture inside an SVG, because an SVG icon cannot load the logo's typeface).
+// Run: node tools/icons.mjs   (uses the Suan Zen site's Playwright; loads Archivo Black from Google Fonts)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url)), site = path.resolve(here, "..");
 const { chromium } = await import(path.resolve(site, "../../Suan Zen Omakase/site/node_modules/playwright/index.mjs"));
-const svg = fs.readFileSync(path.join(site, "media/favicon.svg"), "utf8");
+const svg = fs.readFileSync(path.join(site, "media/logo.svg"), "utf8").replace(/<!--[\s\S]*?-->\s*/, "");
+const FONT = '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&text=BURGEO%21&display=block" rel="stylesheet">';
 const br = await chromium.launch();
 async function png(size, bg, pad = 0) {
   const pg = await br.newPage({ viewport: { width: size, height: size }, deviceScaleFactor: 1 });
-  await pg.setContent(`<html><body style="margin:0;background:${bg || "transparent"}"><div style="width:${size}px;height:${size}px;display:grid;place-items:center">${svg.replace("<svg", `<svg width="${size - pad * 2}" height="${size - pad * 2}"`)}</div></body></html>`);
+  await pg.setContent(`<html><head>${FONT}</head><body style="margin:0;background:${bg || "transparent"}"><div style="width:${size}px;height:${size}px;display:grid;place-items:center">${svg.replace("<svg", `<svg width="${size - pad * 2}" height="${size - pad * 2}"`)}</div></body></html>`);
+  await pg.evaluate(() => document.fonts.ready);
+  if (!(await pg.evaluate(() => document.fonts.check("49px 'Archivo Black'", "BURGEO!")))) throw new Error("Archivo Black did not load");
   const b = await pg.screenshot({ omitBackground: !bg, type: "png" });
   await pg.close();
   return b;
@@ -29,8 +33,10 @@ const ico = async (sizes) => {
   });
   return Buffer.concat([head, ...imgs]);
 };
+const p192 = await png(192);
 fs.writeFileSync(path.join(site, "favicon.ico"), await ico([16, 32, 48]));
-fs.writeFileSync(path.join(site, "media/icon-192.png"), await png(192));
+fs.writeFileSync(path.join(site, "media/icon-192.png"), p192);
 fs.writeFileSync(path.join(site, "apple-touch-icon.png"), await png(180, "#F5EEDF", 14));
+fs.writeFileSync(path.join(site, "media/favicon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 192 192"><image width="192" height="192" xlink:href="data:image/png;base64,${p192.toString("base64")}"/></svg>\n`);
 await br.close();
-console.log("favicon.ico, media/icon-192.png, apple-touch-icon.png written");
+console.log("favicon.ico, media/icon-192.png, apple-touch-icon.png, media/favicon.svg written");
