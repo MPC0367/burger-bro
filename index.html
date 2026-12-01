@@ -33,7 +33,7 @@
 <script src="shared/consent.js" defer></script>
 <script src="shared/build.js" defer></script>
 <!-- O2 visit counter: counts visits and presses for the owner, no cookies (see the cookie page) -->
-<script src="https://o2-site-counter.wild-wind-8d55.workers.dev/count.js" data-site="burger-bro" data-order="lin.ee/OyZp7FP lin.ee/nPi5Qzb" defer></script>
+<script src="https://o2-site-counter.wild-wind-8d55.workers.dev/count.js" data-site="burger-bro" data-order="lin.ee/OyZp7FP lin.ee/nPi5Qzb" data-targets="lin.ee/OyZp7FP=lineman-rama9 lin.ee/nPi5Qzb=lineman-pattanakarn app.grab.com/s/olrOpBCF=grab-rama9 grab.com/th/food=grab-pattanakarn" defer></script>
 <script src="shared/spine-preview.js" defer></script>
 <script>
 /* before first paint: mark JS as available. The brand loader plays on every open and every refresh (1 Dec 2026, the owner:
@@ -1532,7 +1532,7 @@ html.shot-full .cinema { height: 980px; }
       <span class="lang-opt is-on" data-l="en">EN</span><span class="lang-sep">/</span><span class="lang-opt" data-l="th">ไทย</span>
     </button>
     <!-- the arcade entry (the arcade itself loads only when pressed; see the arcade hook script) -->
-    <button type="button" class="nav-arcade" data-arcade-open aria-label="Win a coupon" data-i18n-aria="arcade.win">
+    <button type="button" class="nav-arcade" data-arcade-open data-o2-count="game" data-o2-target="arcade" aria-label="Win a coupon" data-i18n-aria="arcade.win">
       <svg class="arcade-ico" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="var(--ink)" d="M1 0h9v8h1v3h-1v2H1v-2H0V8h1z"/><rect x="2" y="1" width="7" height="1" fill="var(--mustard)"/><rect x="2" y="3" width="1" height="5" fill="var(--red)"/><rect x="8" y="3" width="1" height="5" fill="var(--red)"/><rect x="3" y="7" width="5" height="1" fill="var(--red)"/><rect x="4" y="4" width="3" height="1" fill="var(--mustard)"/><rect x="4" y="5" width="3" height="1" fill="var(--red)"/><rect x="4" y="6" width="3" height="1" fill="var(--mustard)"/><rect x="1" y="9" width="9" height="1" fill="var(--paper)"/><rect x="2" y="9" width="1" height="1" fill="var(--red)"/><rect x="6" y="9" width="1" height="1" fill="var(--mustard)"/><rect x="8" y="9" width="1" height="1" fill="var(--red)"/><rect x="2" y="11" width="7" height="1" fill="var(--red)"/><rect x="5" y="11" width="1" height="1" fill="var(--mustard)"/></svg>
       <span class="nav-arcade-txt" aria-hidden="true" data-i18n="arcade.win">Win a coupon</span>
     </button>
@@ -1546,7 +1546,7 @@ html.shot-full .cinema { height: 980px; }
 <!-- phones: ordering and the arcade stay one tap away, under the header (and at the top when the header slides away) -->
 <div class="mob-act" id="mobAct">
   <a class="btn btn-red mob-act-order" href="#order" data-i18n="sheet.order">Order now</a>
-  <button type="button" class="btn btn-mustard mob-act-arcade" data-arcade-open>
+  <button type="button" class="btn btn-mustard mob-act-arcade" data-arcade-open data-o2-count="game" data-o2-target="arcade">
     <svg class="arcade-ico" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="var(--ink)" d="M1 0h9v8h1v3h-1v2H1v-2H0V8h1z"/><rect x="2" y="1" width="7" height="1" fill="var(--mustard)"/><rect x="2" y="3" width="1" height="5" fill="var(--red)"/><rect x="8" y="3" width="1" height="5" fill="var(--red)"/><rect x="3" y="7" width="5" height="1" fill="var(--red)"/><rect x="4" y="4" width="3" height="1" fill="var(--mustard)"/><rect x="4" y="5" width="3" height="1" fill="var(--red)"/><rect x="4" y="6" width="3" height="1" fill="var(--mustard)"/><rect x="1" y="9" width="9" height="1" fill="var(--paper)"/><rect x="2" y="9" width="1" height="1" fill="var(--red)"/><rect x="6" y="9" width="1" height="1" fill="var(--mustard)"/><rect x="8" y="9" width="1" height="1" fill="var(--red)"/><rect x="2" y="11" width="7" height="1" fill="var(--red)"/><rect x="5" y="11" width="1" height="1" fill="var(--mustard)"/></svg>
     <span data-i18n="arcade.win">Win a coupon</span>
   </button>
@@ -1562,7 +1562,7 @@ html.shot-full .cinema { height: 980px; }
   </nav>
   <div class="sheet-acts">
     <a class="btn btn-red sheet-order" href="#order" data-i18n="sheet.order">Order now</a>
-    <button type="button" class="btn sheet-arcade" data-arcade-open>
+    <button type="button" class="btn sheet-arcade" data-arcade-open data-o2-count="game" data-o2-target="arcade">
       <svg class="arcade-ico" viewBox="0 0 11 13" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="var(--ink)" d="M1 0h9v8h1v3h-1v2H1v-2H0V8h1z"/><rect x="2" y="1" width="7" height="1" fill="var(--mustard)"/><rect x="2" y="3" width="1" height="5" fill="var(--red)"/><rect x="8" y="3" width="1" height="5" fill="var(--red)"/><rect x="3" y="7" width="5" height="1" fill="var(--red)"/><rect x="4" y="4" width="3" height="1" fill="var(--mustard)"/><rect x="4" y="5" width="3" height="1" fill="var(--red)"/><rect x="4" y="6" width="3" height="1" fill="var(--mustard)"/><rect x="1" y="9" width="9" height="1" fill="var(--paper)"/><rect x="2" y="9" width="1" height="1" fill="var(--red)"/><rect x="6" y="9" width="1" height="1" fill="var(--mustard)"/><rect x="8" y="9" width="1" height="1" fill="var(--red)"/><rect x="2" y="11" width="7" height="1" fill="var(--red)"/><rect x="5" y="11" width="1" height="1" fill="var(--mustard)"/></svg>
       <span data-i18n="arcade.win">Win a coupon</span>
     </button>
