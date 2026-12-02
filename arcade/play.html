@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Block Party · Burger Bro</title>
+<link rel="icon" href="../favicon-burger-bro.png" type="image/png" sizes="192x192">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../media/icon-192.png" type="image/png" sizes="192x192">
@@ -43,7 +44,10 @@
       location.href = (home ? home.content : "../") + (lang === "th" ? "?lang=th" : "");
     }
   });
-  import("./arcade.js").then((m) => m.openArcade({ returnFocus: null }));
+  // Inline module imports are resolved against the document URL in Safari, not the <base>
+  // the Worker injects when it serves this page at https://play.burgerbrobangkok.com/.
+  // Resolve from document.baseURI explicitly so the same file works at both addresses.
+  import(new URL("./arcade.js", document.baseURI).href).then((m) => m.openArcade({ returnFocus: null }));
 </script>
 </body>
 </html>

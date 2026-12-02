@@ -1,6 +1,8 @@
 // Site icons from Burger Bro's logo, media/logo.svg (1 Dec 2026; before that the drawn badge in favicon.svg):
-// /favicon.ico (16, 32, 48), media/icon-192.png, /apple-touch-icon.png (180, on the paper colour) and
-// media/favicon.svg (the 192 picture inside an SVG, because an SVG icon cannot load the logo's typeface).
+// /favicon.ico (16, 32, 48), /favicon-burger-bro.png and media/icon-192.png (192),
+// /apple-touch-icon.png (180, on the paper colour) and media/favicon.svg (the 192 picture inside
+// an SVG, because an SVG icon cannot load the logo's typeface). favicon-burger-bro.png is the stable
+// Google Search favicon URL introduced with the owner's new logo on 2 Dec 2026; do not rename it.
 // Run: node tools/icons.mjs   (uses the Suan Zen site's Playwright; loads Archivo Black from Google Fonts)
 import fs from "node:fs";
 import path from "node:path";
@@ -35,8 +37,9 @@ const ico = async (sizes) => {
 };
 const p192 = await png(192);
 fs.writeFileSync(path.join(site, "favicon.ico"), await ico([16, 32, 48]));
+fs.writeFileSync(path.join(site, "favicon-burger-bro.png"), p192);
 fs.writeFileSync(path.join(site, "media/icon-192.png"), p192);
 fs.writeFileSync(path.join(site, "apple-touch-icon.png"), await png(180, "#F5EEDF", 14));
 fs.writeFileSync(path.join(site, "media/favicon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 192 192"><image width="192" height="192" xlink:href="data:image/png;base64,${p192.toString("base64")}"/></svg>\n`);
 await br.close();
-console.log("favicon.ico, media/icon-192.png, apple-touch-icon.png, media/favicon.svg written");
+console.log("favicon.ico, favicon-burger-bro.png, media/icon-192.png, apple-touch-icon.png, media/favicon.svg written");
