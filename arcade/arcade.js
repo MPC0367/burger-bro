@@ -340,7 +340,7 @@ const VIEWS = {
   wheel: (run) => `<section class="bba-wheelv">
     <h1 class="bba-h2">${esc(t("wheelTitle"))}</h1><p>${esc(t("wheelLead"))}</p>
     <div class="bba-wheelrow">
-      <div class="bba-wheel-box"><div class="bba-pointer" aria-hidden="true"></div>${wheelSvg(run)}</div>
+      <div class="bba-wheel-box">${wheelFrame()}<div class="bba-wspin">${wheelSvg(run)}</div><div class="bba-wgloss" aria-hidden="true"></div><div class="bba-whub" aria-hidden="true"><span>BURGER</span><b>BRO!</b></div><div class="bba-flapper" aria-hidden="true"></div></div>
       <div class="bba-reveal bba-card" hidden aria-live="polite"></div>
     </div></section>`,
 
@@ -926,63 +926,141 @@ async function loadWallet() {
 }
 
 // ---------- the wheel: the server already chose; this only reveals it ----------
+// A casino bonus wheel (the owner, 3 Dec 2026): a gold rim with chasing bulbs, pegs between the
+// prizes and a flapper that clicks over each one, a wind-up, a long spin that creeps over the
+// last pegs and settles back, then the winning slice glows while the lights flash.
+const BULBS = 24;
+function wheelFrame() {
+  const bulbs = [];
+  for (let i = 0; i < BULBS; i++) {
+    const r = (i / BULBS) * Math.PI * 2;
+    bulbs.push(`<circle class="bba-bulb ${i % 2 ? "is-b" : "is-a"}" cx="${(120 + 111 * Math.sin(r)).toFixed(2)}" cy="${(120 - 111 * Math.cos(r)).toFixed(2)}" r="4.6"/>`);
+  }
+  return `<svg class="bba-wframe" viewBox="0 0 240 240" aria-hidden="true">
+    <defs>
+      <linearGradient id="bbaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".35" stop-color="#F1A62B"/><stop offset=".62" stop-color="#9B5E12"/><stop offset="1" stop-color="#FFD36B"/></linearGradient>
+    </defs>
+    <circle cx="120" cy="120" r="119" fill="#221511"/>
+    <circle cx="120" cy="120" r="111" fill="none" stroke="url(#bbaGold)" stroke-width="15"/>
+    <circle cx="120" cy="120" r="118.5" fill="none" stroke="#221511" stroke-width="2"/>
+    <circle cx="120" cy="120" r="103" fill="none" stroke="#221511" stroke-width="2"/>
+    ${bulbs.join("")}
+  </svg>`;
+}
 function wheelSvg(run) {
   const segs = (run.wheel && run.wheel.segments) || [];
   const odds = run.spin ? run.spin.odds : segs.map((s) => ({ id: s.id, weight: s.weight }));
   const total = odds.reduce((a, s) => a + s.weight, 0) || 1;
-  const colors = ["#F1A62B", "#C42B1C", "#EDE2CC", "#6E150D", "#F5EEDF", "#E03A24", "#D8A35A"];
+  const colors = ["#C42B1C", "#F1A62B", "#6E150D", "#F5EEDF", "#E03A24", "#221511", "#D8A35A"];
   let a0 = -90;
-  const parts = [];
+  const parts = [], pegs = [], lines = [];
   const R = 100;
+  const rad = (d) => (d * Math.PI) / 180;
   odds.forEach((o, i) => {
     const sweep = (o.weight / total) * 360;
     const a1 = a0 + sweep;
-    const rad = (d) => (d * Math.PI) / 180;
     const x0 = R + R * Math.cos(rad(a0)), y0 = R + R * Math.sin(rad(a0)), x1 = R + R * Math.cos(rad(a1)), y1 = R + R * Math.sin(rad(a1));
     const mid = a0 + sweep / 2;
-    const lx = R + R * 0.66 * Math.cos(rad(mid)), ly = R + R * 0.66 * Math.sin(rad(mid));
+    const lx = R + R * 0.62 * Math.cos(rad(mid)), ly = R + R * 0.62 * Math.sin(rad(mid));
     const seg = segs.find((s) => s.id === o.id) || { label_en: o.id, label_th: o.id };
-    const fill = colors[i % colors.length];
-    const dark = ["#C42B1C", "#6E150D", "#E03A24"].includes(fill);
-    parts.push(`<path d="M${R},${R} L${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 ${sweep > 180 ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${fill}" stroke="#221511" stroke-width="1.5"/>`);
-    if (sweep > 14) parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" transform="rotate(${(mid + 90).toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})" text-anchor="middle" dominant-baseline="middle" fill="${dark ? "#FFF9EE" : "#221511"}" font-size="${sweep > 40 ? 9 : sweep > 30 ? 8 : 7}" font-family="Space Mono, monospace" font-weight="700">${esc(pick(seg, "label"))}</text>`);
-    o._mid = mid;
+    let fill = colors[i % colors.length];
+    if (i === odds.length - 1 && odds.length > 1 && fill === colors[0]) fill = colors[2]; // never two alike side by side
+    const dark = ["#C42B1C", "#6E150D", "#E03A24", "#221511"].includes(fill);
+    const d = `M${R},${R} L${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 ${sweep > 180 ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`;
+    parts.push(`<path d="${d}" fill="${fill}"/>`);
+    parts.push(`<path class="bba-winseg" data-seg="${esc(o.id)}" d="${d}"/>`);
+    lines.push(`<line x1="${R}" y1="${R}" x2="${x0.toFixed(2)}" y2="${y0.toFixed(2)}"/>`);
+    pegs.push(`<circle cx="${(R + 95 * Math.cos(rad(a0))).toFixed(2)}" cy="${(R + 95 * Math.sin(rad(a0))).toFixed(2)}" r="2.6"/>`);
+    if (sweep > 14) {
+      const size = sweep > 60 ? 10 : sweep > 38 ? 9 : 7.5;
+      parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" transform="rotate(${(mid + 90).toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})" text-anchor="middle" dominant-baseline="middle" fill="${dark ? "#FFF9EE" : "#221511"}" font-size="${size}" font-family="Anton, Impact, sans-serif" letter-spacing=".4" paint-order="stroke" stroke="${dark ? "rgba(34,21,17,.55)" : "rgba(255,249,238,.6)"}" stroke-width="1.4">${esc(pick(seg, "label"))}</text>`);
+    }
+    o._mid = mid; o._sweep = sweep; o._start = a0 + 90; // degrees clockwise from the top
     a0 = a1;
   });
   wheelSvg.odds = odds;
-  return `<svg class="bba-wheel" viewBox="0 0 200 200" role="img" aria-label="${esc(t("odds"))}">${parts.join("")}<circle cx="100" cy="100" r="22" fill="#F5EEDF" stroke="#221511" stroke-width="4"/><text x="100" y="101" text-anchor="middle" dominant-baseline="middle" font-family="Anton, Impact, sans-serif" font-size="13" fill="#C42B1C">${esc(t("spin").toUpperCase())}</text></svg>`;
+  return `<svg class="bba-wheel" viewBox="0 0 200 200" role="img" aria-label="${esc(t("odds"))}">
+    <defs><radialGradient id="bbaShade"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset=".93" stop-color="#000" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient></defs>
+    ${parts.join("")}<circle cx="100" cy="100" r="100" fill="url(#bbaShade)" pointer-events="none"/>
+    <g stroke="#FFE7A3" stroke-width="1.6" opacity=".9">${lines.join("")}</g>
+    <g fill="#FFE08A" stroke="#6E4A0E" stroke-width=".8">${pegs.join("")}</g>
+  </svg>`;
 }
 
 function spinWheel(run) {
-  const svg = main().querySelector(".bba-wheel");
+  const box = main().querySelector(".bba-wheel-box");
+  const spinner = main().querySelector(".bba-wspin");
+  const flap = main().querySelector(".bba-flapper");
   const reveal = main().querySelector(".bba-reveal");
   const won = run.spin;
   const odds = wheelSvg.odds || [];
   const seg = odds.find((o) => o.id === won.promotionId);
-  const mid = seg ? seg._mid + 90 : 0; // angle from the top pointer
-  const turns = reduceMotion() ? 0 : 5;
-  const final = turns * 360 + (360 - mid);
+  // where the winning slice stops under the flapper: not dead centre every time, always well inside it
+  const jitter = seg ? (Math.random() * 2 - 1) * seg._sweep * 0.3 : 0;
+  const target = seg ? seg._start + seg._sweep / 2 + jitter : 0;
+  const final = 7 * 360 + ((360 - target) % 360);
+  const winSeg = seg ? [...main().querySelectorAll(".bba-winseg")].find((p) => p.getAttribute("data-seg") === seg.id) : null;
   const done = () => {
+    box.classList.remove("is-spin");
+    box.classList.add("is-win");
+    if (winSeg) winSeg.classList.add("is-on");
+    sfx("win");
     reveal.hidden = false;
     reveal.innerHTML = `${won.coupon.test ? `<p class="bba-tag">${esc(t("testReward"))}</p>` : ""}<p class="bba-h2">${esc(t("niceOne"))}</p>
       <p class="bba-prize">${esc(pick(won.coupon, "benefit"))}</p><p>${esc(t("savedToRewards"))}</p>
       <div class="bba-actions"><button type="button" class="bba-btn bba-red" data-act="toWallet" data-autofocus>${esc(t("viewCoupon"))}</button>${state.overRun ? `<button type="button" class="bba-btn" data-act="toResults">${esc(t("backToResults"))}</button>` : ""}<button type="button" class="bba-btn" data-act="play">${esc(t("playAgain"))}</button></div>`;
     reveal.querySelector("[data-autofocus]").focus();
     say(t("niceOne") + " " + pick(won.coupon, "benefit"));
-    if (!reduceMotion()) confetti(reveal);
+    if (!reduceMotion()) { confetti(reveal); confetti(box, 40); }
   };
-  if (!turns) { svg.style.transform = `rotate(${final}deg)`; done(); return; }
-  svg.style.transition = "transform 3.6s cubic-bezier(.12,.72,.18,1)";
-  requestAnimationFrame(() => requestAnimationFrame(() => { svg.style.transform = `rotate(${final}deg)`; }));
-  svg.addEventListener("transitionend", done, { once: true });
+  if (reduceMotion()) { spinner.style.transform = `rotate(${final}deg)`; done(); return; }
+
+  // pegs sit on the slice edges; one passes the flapper whenever (peg + rotation) crosses a full turn
+  const pegAt = odds.map((o) => o._start);
+  const passed = (r) => pegAt.reduce((n, p) => n + Math.floor((p + r) / 360), 0);
+  const WIND = 420, MAIN = 5600, SETTLE = 650, BACK = 12, OVER = Math.min(5, seg ? seg._sweep * 0.12 : 4);
+  const easeIO = (u) => 0.5 - Math.cos(Math.PI * u) / 2;
+  const easeOut = (u) => 1 - Math.pow(1 - u, 4.2);
+  const angle = (ms) => {
+    if (ms < WIND) return -BACK * easeIO(ms / WIND);
+    if (ms < WIND + MAIN) return -BACK + (final + OVER + BACK) * easeOut((ms - WIND) / MAIN);
+    if (ms < WIND + MAIN + SETTLE) return final + OVER - OVER * easeIO((ms - WIND - MAIN) / SETTLE);
+    return final;
+  };
+  let t0 = 0, last = 0, lastN = passed(0), lastTick = 0, blur = "", kickT = 0;
+  box.classList.add("is-spin");
+  sfx("whoosh");
+  const frame = (now) => {
+    if (!box.isConnected) return; // the visitor left the screen mid-spin: the coupon is already saved
+    if (!t0) t0 = now;
+    const ms = now - t0;
+    const r = angle(ms);
+    spinner.style.transform = `rotate(${r.toFixed(2)}deg)`;
+    const n = passed(r);
+    if (n !== lastN) {
+      flap.style.setProperty("--kick", (n > lastN ? -24 : 18) + "deg");
+      lastN = n;
+      flap.classList.add("is-kick");
+      clearTimeout(kickT);
+      kickT = setTimeout(() => flap.classList.remove("is-kick"), 70);
+      if (now - lastTick > 26) { sfx("tick"); lastTick = now; }
+    }
+    const speed = Math.abs(r - last) / 16.7; // degrees per ms at 60 fps
+    last = r;
+    const b = speed > 1.1 ? "blur(1.4px)" : speed > 0.55 ? "blur(.6px)" : "";
+    if (b !== blur) { spinner.style.filter = b; blur = b; }
+    if (ms < WIND + MAIN + SETTLE) requestAnimationFrame(frame);
+    else { spinner.style.filter = ""; done(); }
+  };
+  requestAnimationFrame(frame);
 }
 
-function confetti(el) {
+function confetti(el, count = 22) {
   const box = document.createElement("div");
   box.className = "bba-confetti";
   box.setAttribute("aria-hidden", "true");
   const c = ["#C42B1C", "#F1A62B", "#58A33A", "#6A3A22", "#F5EEDF"];
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < count; i++) {
     const s = document.createElement("i");
     s.style.setProperty("--x", (Math.random() * 2 - 1) * 140 + "px");
     s.style.setProperty("--y", -(60 + Math.random() * 110) + "px");

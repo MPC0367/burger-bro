@@ -173,6 +173,20 @@ export function sfx(kind, opt = {}) {
         }
         break;
       }
+      case "tick": // the wheel's flapper on a peg
+        tone(sfxBus, { type: "square", f: 2300, f2: 1300, t, dur: 0.018, vol: 0.04 });
+        noise(sfxBus, { t, dur: 0.012, vol: 0.05, hp: 3500 });
+        break;
+      case "whoosh": // the wheel is let go
+        noise(sfxBus, { t, dur: 0.55, vol: 0.09, hp: 900 });
+        tone(sfxBus, { type: "sine", f: 180, f2: 420, t, dur: 0.45, vol: 0.08 });
+        break;
+      case "win": // casino payout: a run of bells, a chord and a cymbal
+        [72, 76, 79, 84, 79, 84, 88, 91].forEach((m, i) => tone(sfxBus, { type: "square", f: hz(m), t: t + i * 0.075, dur: 0.1, vol: 0.06 }));
+        [84, 88, 91, 96].forEach((m) => tone(sfxBus, { type: "sawtooth", f: hz(m), t: t + 0.62, dur: 0.7, vol: 0.035 }));
+        [96, 100, 103].forEach((m, i) => tone(sfxBus, { type: "triangle", f: hz(m), t: t + 0.62 + i * 0.09, dur: 0.5, vol: 0.05 }));
+        noise(sfxBus, { t: t + 0.62, dur: 0.9, vol: 0.13, hp: 5200 });
+        break;
       case "level":
         [67, 72, 76, 79, 84].forEach((m, i) => tone(sfxBus, { type: "square", f: hz(m), t: t + i * 0.08, dur: i === 4 ? 0.4 : 0.1, vol: 0.07 }));
         break;
