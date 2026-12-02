@@ -732,6 +732,51 @@ html.nav-hidden .bro:not(.is-pinned):not(.is-stack) .bro-media { top: calc(var(-
 }
 .bro-end-copy p { max-width: 44ch; color: rgba(255, 249, 238, .92); }
 .bro-end .h3 { font-size: clamp(38px, 5.4vw, 78px); }
+/* the recommended dishes as a slideshow (the owner, 3 Dec 2026): a track of full-width slides that moves on by itself */
+.recs { overflow: hidden; touch-action: pan-y; }
+/* each slide carries its own shade under the words (the section's one would sit over the moving track and dim them) */
+.recs.bro-end::after { display: none; }
+.recs-track { display: flex; transition: transform .95s var(--e-out); }
+.recs-slide { position: relative; flex: 0 0 100%; min-width: 0; }
+.recs-slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 52%, rgba(20, 8, 5, .9) 100%); }
+.recs-slide:not(:first-child)::after { background: linear-gradient(180deg, transparent 40%, rgba(20, 8, 5, .92) 100%), linear-gradient(90deg, rgba(20, 8, 5, .62) 0%, rgba(20, 8, 5, .18) 46%, transparent 64%); }
+.recs-slide:not(:first-child) .bro-end-fig img { object-position: center 58%; }
+.recs-copy {
+  position: absolute; bottom: clamp(40px, 9vh, 100px); left: 50%; transform: translateX(-50%); z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+}
+.recs-copy p { max-width: 44ch; color: rgba(255, 249, 238, .92); }
+.recs .recs-kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mustard); }
+body[data-lang="th"] .recs .recs-kicker { font-size: 14px; letter-spacing: .02em; }
+.recs .bro-end-copy, .recs .recs-copy { bottom: clamp(84px, 13vh, 150px); }
+.recs-ui {
+  position: absolute; left: 50%; bottom: clamp(22px, 4vh, 44px); transform: translateX(-50%); z-index: 3;
+  display: flex; align-items: center; gap: 10px;
+}
+.recs-arrow {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--white);
+  background: transparent; color: var(--white); cursor: pointer; transition: background var(--t-hover), color var(--t-hover);
+}
+.recs-arrow svg { width: 18px; height: 18px; }
+.recs-arrow:hover { background: var(--white); color: var(--ink); }
+.recs-dots { display: flex; gap: 4px; }
+.recs-dot { display: grid; place-items: center; width: 34px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.recs-dot i { display: block; width: 22px; height: 4px; background: rgba(255, 249, 238, .42); transition: background var(--t-hover), width var(--t-hover); }
+.recs-dot[aria-current="true"] i { width: 30px; background: var(--mustard); }
+.recs-dot:hover i { background: var(--white); }
+.recs-play { margin-left: 6px; height: 40px; padding: 0 12px; border: 2px solid rgba(255, 249, 238, .5); background: transparent; color: var(--white); font-size: 11px; letter-spacing: .12em; cursor: pointer; }
+.recs-play:hover { border-color: var(--white); }
+.recs-play .recs-play-on, .recs-play[aria-pressed="true"] .recs-play-off { display: none; }
+.recs-play[aria-pressed="true"] .recs-play-on { display: inline; }
+.recs-arrow:focus-visible, .recs-dot:focus-visible, .recs-play:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .recs .bro-end-copy, .recs .recs-copy { bottom: 96px; gap: 14px; }
+  .recs-ui { gap: 6px; }
+  .recs-dot { width: 26px; }
+  .recs-dot i { width: 16px; }
+  .recs-dot[aria-current="true"] i { width: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .recs-track { transition: none; } }
 
 /* ============================================================
    MENU

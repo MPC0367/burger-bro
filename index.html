@@ -789,6 +789,51 @@ html.nav-hidden .bro:not(.is-pinned):not(.is-stack) .bro-media { top: calc(var(-
 }
 .bro-end-copy p { max-width: 44ch; color: rgba(255, 249, 238, .92); }
 .bro-end .h3 { font-size: clamp(38px, 5.4vw, 78px); }
+/* the recommended dishes as a slideshow (the owner, 3 Dec 2026): a track of full-width slides that moves on by itself */
+.recs { overflow: hidden; touch-action: pan-y; }
+/* each slide carries its own shade under the words (the section's one would sit over the moving track and dim them) */
+.recs.bro-end::after { display: none; }
+.recs-track { display: flex; transition: transform .95s var(--e-out); }
+.recs-slide { position: relative; flex: 0 0 100%; min-width: 0; }
+.recs-slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 52%, rgba(20, 8, 5, .9) 100%); }
+.recs-slide:not(:first-child)::after { background: linear-gradient(180deg, transparent 40%, rgba(20, 8, 5, .92) 100%), linear-gradient(90deg, rgba(20, 8, 5, .62) 0%, rgba(20, 8, 5, .18) 46%, transparent 64%); }
+.recs-slide:not(:first-child) .bro-end-fig img { object-position: center 58%; }
+.recs-copy {
+  position: absolute; bottom: clamp(40px, 9vh, 100px); left: 50%; transform: translateX(-50%); z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+}
+.recs-copy p { max-width: 44ch; color: rgba(255, 249, 238, .92); }
+.recs .recs-kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mustard); }
+body[data-lang="th"] .recs .recs-kicker { font-size: 14px; letter-spacing: .02em; }
+.recs .bro-end-copy, .recs .recs-copy { bottom: clamp(84px, 13vh, 150px); }
+.recs-ui {
+  position: absolute; left: 50%; bottom: clamp(22px, 4vh, 44px); transform: translateX(-50%); z-index: 3;
+  display: flex; align-items: center; gap: 10px;
+}
+.recs-arrow {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--white);
+  background: transparent; color: var(--white); cursor: pointer; transition: background var(--t-hover), color var(--t-hover);
+}
+.recs-arrow svg { width: 18px; height: 18px; }
+.recs-arrow:hover { background: var(--white); color: var(--ink); }
+.recs-dots { display: flex; gap: 4px; }
+.recs-dot { display: grid; place-items: center; width: 34px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.recs-dot i { display: block; width: 22px; height: 4px; background: rgba(255, 249, 238, .42); transition: background var(--t-hover), width var(--t-hover); }
+.recs-dot[aria-current="true"] i { width: 30px; background: var(--mustard); }
+.recs-dot:hover i { background: var(--white); }
+.recs-play { margin-left: 6px; height: 40px; padding: 0 12px; border: 2px solid rgba(255, 249, 238, .5); background: transparent; color: var(--white); font-size: 11px; letter-spacing: .12em; cursor: pointer; }
+.recs-play:hover { border-color: var(--white); }
+.recs-play .recs-play-on, .recs-play[aria-pressed="true"] .recs-play-off { display: none; }
+.recs-play[aria-pressed="true"] .recs-play-on { display: inline; }
+.recs-arrow:focus-visible, .recs-dot:focus-visible, .recs-play:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .recs .bro-end-copy, .recs .recs-copy { bottom: 96px; gap: 14px; }
+  .recs-ui { gap: 6px; }
+  .recs-dot { width: 26px; }
+  .recs-dot i { width: 16px; }
+  .recs-dot[aria-current="true"] i { width: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .recs-track { transition: none; } }
 
 /* ============================================================
    MENU
@@ -1707,16 +1752,73 @@ html.shot-full .cinema { height: 980px; }
     </div>
   </div>
 
-  <div class="bro-end">
-    <figure class="bro-end-fig">
-      <img src="media/bro-inside.jpg" srcset="media/bro-inside-640.jpg 640w, media/bro-inside-960.jpg 960w, media/bro-inside.jpg 1440w" sizes="100vw" width="1440" height="1440" loading="lazy"
-           alt="Cross-section of a double Burger Bro burger showing two juicy patties, melted cheddar and greens inside the homemade bun"
-           data-i18n-alt="bro.endalt">
-    </figure>
-    <div class="bro-end-copy container">
-      <h3 class="h3 h3-light"><span class="lm"><span class="l" data-i18n="bro.endt">THIS IS THE INSIDE.</span></span></h3>
-      <p data-i18n="bro.endp">No assembly line stacks a burger like this. ฿149, built when you order it — beef, pork or chicken.</p>
-      <a class="btn btn-mustard" href="#order" data-i18n="bro.cta">Order the signature</a>
+  <!-- the most recommended dishes, one after another (the owner, 3 Dec 2026): the signature first, then the other
+       signature, the must-try and the guests' pick; it moves on by itself, stops for a hand, a hover or a focus -->
+  <div class="bro-end recs" id="recs" role="region" aria-roledescription="carousel" aria-label="Most recommended" data-i18n-aria="recs.label">
+    <div class="recs-track">
+      <div class="recs-slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
+        <figure class="bro-end-fig">
+          <img src="media/bro-inside.jpg" srcset="media/bro-inside-640.jpg 640w, media/bro-inside-960.jpg 960w, media/bro-inside.jpg 1440w" sizes="100vw" width="1440" height="1440" loading="lazy"
+               alt="Cross-section of a double Burger Bro burger showing two juicy patties, melted cheddar and greens inside the homemade bun"
+               data-i18n-alt="bro.endalt">
+        </figure>
+        <div class="bro-end-copy container">
+          <p class="recs-kicker mono"><span data-i18n="tag.sig">SIGNATURE</span> · ฿149</p>
+          <h3 class="h3 h3-light"><span class="lm"><span class="l" data-i18n="bro.endt">THIS IS THE INSIDE.</span></span></h3>
+          <p data-i18n="bro.endp">No assembly line stacks a burger like this. ฿149, built when you order it — beef, pork or chicken.</p>
+          <a class="btn btn-mustard" href="#order" data-i18n="bro.cta">Order the signature</a>
+        </div>
+      </div>
+      <div class="recs-slide" role="group" aria-roledescription="slide" aria-label="2 / 4">
+        <figure class="bro-end-fig">
+          <img src="media/menu-chilli-dog.jpg" srcset="media/menu-chilli-dog-640.jpg 640w, media/menu-chilli-dog-960.jpg 960w, media/menu-chilli-dog.jpg 1280w" sizes="100vw" width="1280" height="853" loading="lazy"
+               alt="Chilli Dog in a red Burger Bro basket: a sausage in a soft bun under melted cheddar, chilli minced pork and jalapeño slices"
+               data-i18n-alt="recs.d2alt">
+        </figure>
+        <div class="recs-copy container">
+          <p class="recs-kicker mono"><span data-i18n="tag.sig">SIGNATURE</span> · ฿119</p>
+          <h3 class="h3 h3-light"><span data-i18n="m.d2n">Chilli Dog</span></h3>
+          <p data-i18n="m.d2d">Chilli &amp; minced pork, cheddar, jalapeño</p>
+          <a class="btn btn-mustard" href="#order" data-i18n="recs.order">Order it</a>
+        </div>
+      </div>
+      <div class="recs-slide" role="group" aria-roledescription="slide" aria-label="3 / 4">
+        <figure class="bro-end-fig">
+          <img src="media/menu-cheesy-bacon-dog.jpg" srcset="media/menu-cheesy-bacon-dog-640.jpg 640w, media/menu-cheesy-bacon-dog-960.jpg 960w, media/menu-cheesy-bacon-dog.jpg 1280w" sizes="100vw" width="1280" height="853" loading="lazy"
+               alt="Cheesy Bacon Dog in a red Burger Bro basket: a sausage in a soft bun heaped with crispy bacon bits over cheddar and caramelised onions"
+               data-i18n-alt="recs.d3alt">
+        </figure>
+        <div class="recs-copy container">
+          <p class="recs-kicker mono"><span data-i18n="tag.try">MUST TRY</span> · ฿139</p>
+          <h3 class="h3 h3-light"><span data-i18n="m.d3n">Cheesy Bacon Dog</span></h3>
+          <p data-i18n="m.d3d">Caramelized onions, bacon bits, cheddar</p>
+          <a class="btn btn-mustard" href="#order" data-i18n="recs.order">Order it</a>
+        </div>
+      </div>
+      <div class="recs-slide" role="group" aria-roledescription="slide" aria-label="4 / 4">
+        <figure class="bro-end-fig">
+          <img src="media/menu-curly-fries.jpg" srcset="media/menu-curly-fries-640.jpg 640w, media/menu-curly-fries-960.jpg 960w, media/menu-curly-fries.jpg 1280w" sizes="100vw" width="1280" height="853" loading="lazy"
+               alt="Curly Fries in a red Burger Bro basket with a pot of creamy dipping sauce"
+               data-i18n-alt="recs.c1alt">
+        </figure>
+        <div class="recs-copy container">
+          <p class="recs-kicker mono"><span data-i18n="recs.pick">GUESTS' PICK</span> · ฿70</p>
+          <h3 class="h3 h3-light"><span data-i18n="m.c1n">Curly Fries</span></h3>
+          <p data-i18n="m.c1d">Seasoned spirals, basket-sized</p>
+          <a class="btn btn-mustard" href="#order" data-i18n="recs.order">Order it</a>
+        </div>
+      </div>
+    </div>
+    <div class="recs-ui container">
+      <button type="button" class="recs-arrow" data-recs="prev" aria-label="Previous dish" data-i18n-aria="recs.prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+      <div class="recs-dots" role="group" aria-label="Choose a dish" data-i18n-aria="recs.dots">
+        <button type="button" class="recs-dot" aria-label="Burger Bro" aria-current="true"><i></i></button>
+        <button type="button" class="recs-dot" aria-label="Chilli Dog"><i></i></button>
+        <button type="button" class="recs-dot" aria-label="Cheesy Bacon Dog"><i></i></button>
+        <button type="button" class="recs-dot" aria-label="Curly Fries"><i></i></button>
+      </div>
+      <button type="button" class="recs-arrow" data-recs="next" aria-label="Next dish" data-i18n-aria="recs.next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+      <button type="button" class="recs-play mono" aria-pressed="false" data-recs="pause"><span class="recs-play-off" data-i18n="recs.pause">PAUSE</span><span class="recs-play-on" data-i18n="recs.play">PLAY</span></button>
     </div>
   </div>
 </section>
@@ -2146,8 +2248,8 @@ html.shot-full .cinema { height: 980px; }
       </div>
       <p class="order-for mono" id="orderFor" aria-live="polite"><span data-i18n="order.forR9" data-order-for="0">ORDERING FROM RAMA 9 · 443 RAMA 9 SOI 49</span><span data-i18n="order.forPk" data-order-for="1" hidden>ORDERING FROM PATTANAKARN · 1348 PHATTHANAKAN RD</span></p>
       <div class="order-cta">
-        <a class="btn btn-mustard btn-app" id="orderLineman" href="https://lin.ee/OyZp7FP" target="_blank" rel="noopener"><svg class="app-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="26" height="26" rx="7" fill="#06C755" stroke="#221511" stroke-width="1.5"/><text x="14" y="12.6" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="7.6" letter-spacing=".3">LINE</text><text x="14" y="21.4" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="7.6" letter-spacing=".3">MAN</text></svg><span data-i18n="order.lm">Order on LINE MAN</span></a>
-        <a class="btn btn-mustard btn-app" id="orderGrab" href="https://app.grab.com/s/olrOpBCF" data-qr="media/grab-rama9-qr.png" target="_blank" rel="noopener"><svg class="app-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="26" height="26" rx="7" fill="#00B14F" stroke="#221511" stroke-width="1.5"/><text x="14" y="17.6" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="9.6" letter-spacing="-.2">Grab</text></svg><span data-i18n="order.grab">Order on GrabFood</span><span data-i18n="order.grabFindPk" hidden>Find Pattanakarn on Grab</span></a>
+        <a class="btn btn-mustard btn-app" id="orderLineman" href="https://lin.ee/OyZp7FP" target="_blank" rel="noopener"><svg class="app-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="#fff" stroke-width="1.5"/><text x="14" y="12.6" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="7.6" letter-spacing=".3">LINE</text><text x="14" y="21.4" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="7.6" letter-spacing=".3">MAN</text></svg><span data-i18n="order.lm">Order on LINE MAN</span></a>
+        <a class="btn btn-mustard btn-app" id="orderGrab" href="https://app.grab.com/s/olrOpBCF" data-qr="media/grab-rama9-qr.png" target="_blank" rel="noopener"><svg class="app-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="#fff" stroke-width="1.5"/><text x="14" y="17.6" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="9.6" letter-spacing="-.2">Grab</text></svg><span data-i18n="order.grab">Order on GrabFood</span><span data-i18n="order.grabFindPk" hidden>Find Pattanakarn on Grab</span></a>
       </div>
       <div class="order-cta order-cta-alt">
         <a class="btn btn-ghost" id="orderCall" href="tel:+66827938855" data-i18n="order.call">Call 082-793-8855</a>
@@ -2286,6 +2388,17 @@ window.BB_TH = {
   "bro.endp": "ไม่มีสายพานไหนวางเบอร์เกอร์ได้แบบนี้ ฿149 ทำสดตอนสั่ง — เลือกเนื้อ หมู หรือไก่ได้",
   "bro.cta": "สั่งซิกเนเจอร์เลย",
   "bro.skip": "ข้ามไปที่เมนู ↓",
+  "recs.order": "สั่งเลย",
+  "recs.pick": "ลูกค้าแนะนำ",
+  "recs.pause": "หยุด",
+  "recs.play": "เล่นต่อ",
+  "@aria:recs.label": "เมนูแนะนำ",
+  "@aria:recs.prev": "เมนูก่อนหน้า",
+  "@aria:recs.next": "เมนูถัดไป",
+  "@aria:recs.dots": "เลือกเมนู",
+  "@alt:recs.d2alt": "ชิลลี่ด็อกในตะกร้าแดงของเบอร์เกอร์โบร ไส้กรอกในขนมปังนุ่ม ราดเชดดาร์ละลาย หมูสับพริก และฮาลาเปญโญ",
+  "@alt:recs.d3alt": "ชีสซี่เบคอนด็อกในตะกร้าแดงของเบอร์เกอร์โบร ไส้กรอกในขนมปังนุ่ม โรยเบคอนกรอบเต็มหน้าบนเชดดาร์และหอมหัวใหญ่คาราเมล",
+  "@alt:recs.c1alt": "เคิร์ลลี่ฟรายส์ในตะกร้าแดงของเบอร์เกอร์โบร พร้อมถ้วยซอสจิ้ม",
   "@alt:bro.endalt": "ภาพผ่าครึ่งดับเบิลเบอร์เกอร์ของเบอร์เกอร์โบร เห็นเนื้อฉ่ำสองชั้น เชดดาร์ละลาย และผักในขนมปังโฮมเมด",
 
   "menu.l1": "เมนู",
@@ -2633,6 +2746,66 @@ window.BB_TH = {
   } else {
     document.querySelectorAll(".lm .l").forEach(function (el) { el.classList.add("is-in"); });
   }
+
+  /* ============================================================
+     RECOMMENDED — the slideshow of the most recommended dishes (the owner, 3 Dec 2026)
+     Moves on every 5.5 s while it is on screen. It stops for a hover, a focus inside it, a touch, a hidden tab and the
+     reduced-motion setting (then only the arrows and dots move it). Pause stops it for good. A swipe also moves it.
+     ============================================================ */
+  (function () {
+    var root = document.getElementById("recs");
+    if (!root) return;
+    var track = root.querySelector(".recs-track");
+    var slides = [].slice.call(root.querySelectorAll(".recs-slide"));
+    var dots = [].slice.call(root.querySelectorAll(".recs-dot"));
+    var playBtn = root.querySelector(".recs-play");
+    var at = 0, timer = 0, seen = false, hold = false, stopped = !!reduceMotion || shotMode;
+    if (playBtn) playBtn.setAttribute("aria-pressed", stopped ? "true" : "false");
+    function show(i) {
+      at = (i + slides.length) % slides.length;
+      track.style.transform = "translateX(" + (-100 * at) + "%)";
+      slides.forEach(function (s, k) {
+        var off = k !== at;
+        s.setAttribute("aria-hidden", off ? "true" : "false");
+        if ("inert" in s) s.inert = off; // links on a slide out of view are never tabbed to
+      });
+      dots.forEach(function (d, k) { if (k === at) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    }
+    function plan() {
+      window.clearTimeout(timer);
+      if (stopped || hold || !seen || document.hidden) return;
+      timer = window.setTimeout(function () { show(at + 1); plan(); }, 5500);
+    }
+    show(0);
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b || !root.contains(b)) return;
+      if (b.getAttribute("data-recs") === "prev") show(at - 1);
+      else if (b.getAttribute("data-recs") === "next") show(at + 1);
+      else if (b.classList.contains("recs-dot")) show(dots.indexOf(b));
+      else if (b === playBtn) { stopped = !stopped; playBtn.setAttribute("aria-pressed", stopped ? "true" : "false"); }
+      plan();
+    });
+    root.addEventListener("mouseenter", function () { hold = true; plan(); });
+    root.addEventListener("mouseleave", function () { hold = false; plan(); });
+    root.addEventListener("focusin", function () { hold = true; plan(); });
+    root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) { hold = false; plan(); } });
+    // a sideways swipe moves one dish; an up-and-down one scrolls the page as usual
+    var sx = 0, sy = 0, swiping = false;
+    root.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") return; sx = e.clientX; sy = e.clientY; swiping = true; hold = true; plan(); });
+    root.addEventListener("pointerup", function (e) {
+      if (!swiping) return;
+      swiping = false; hold = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) show(at + (dx < 0 ? 1 : -1));
+      plan();
+    });
+    root.addEventListener("pointercancel", function () { swiping = false; hold = false; plan(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { seen = en[0].isIntersecting; plan(); }, { threshold: 0.35 }).observe(root);
+    } else { seen = true; plan(); }
+    document.addEventListener("visibilitychange", plan);
+  })();
 
   /* ============================================================
      NAV — hide on down, show on up
