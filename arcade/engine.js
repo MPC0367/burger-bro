@@ -12,8 +12,10 @@
 // bb-2 (20 Nov 2026): quicker — level 1 falls a row every 0.5 s (was 0.9 s), soft drop 1 row a tick.
 // bb-3 (21 Nov 2026): each level falls clearly faster than the one before (×0.75 a level, was ×0.8),
 // down to a row every 2 ticks. A run keeps the rules it was created with (createGame/replay take them).
-export const RULES_VERSION = "bb-3";
-const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 } };
+// bb-4 (3 Dec 2026, the owner: "as levels progress make the blocks fall faster"): ×0.68 a level (was ×0.75),
+// so level 2 is 0.34 s a row, level 3 0.23 s, level 4 0.16 s, level 5 0.11 s; still down to a row every 2 ticks.
+export const RULES_VERSION = "bb-4";
+const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 } };
 export const KNOWN_RULES = Object.freeze(Object.keys(GRAVITY));
 
 export const RULES = Object.freeze({

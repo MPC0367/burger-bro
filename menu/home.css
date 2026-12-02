@@ -441,7 +441,7 @@ html:not(.bb-arcade) .mob-act-order { flex: 1 1 auto; }
   transform: translateX(-50%);
 }
 .bb-toast[hidden] { display: none; }
-.btn[hidden] { display: none; } /* a delivery app a branch is not on (Pattanakarn has no Grab) */
+.btn[hidden] { display: none; } /* a delivery app a branch is not on */
 body[data-lang="th"] .bb-toast { font-family: var(--font-th); font-size: 14px; letter-spacing: 0; }
 html.bb-quiet .marquee-track { animation-play-state: paused; } /* the arcade is open: decorative motion rests */
 
@@ -796,6 +796,21 @@ body[data-lang="th"] .mrow-name { font-family: var(--font-display-th); font-weig
   border: 2px solid var(--ink);
   box-shadow: 10px 10px 0 var(--red);
 }
+
+/* a pressed dish opens its photo large (the owner, 3 Dec 2026: tablets held sideways had no way to see it) */
+.mrow[data-img] { cursor: zoom-in; }
+.dish-lb { width: min(900px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; overflow: auto; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--red); }
+.dish-lb::backdrop { background: rgba(34, 21, 17, .84); }
+.dish-lb-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--paper); }
+.dish-lb-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: calc(100dvh - 250px); object-fit: contain; background: var(--paper-deep); border-bottom: 2px solid var(--ink); }
+.dish-lb-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; align-items: baseline; padding: 18px 18px 4px; }
+.dish-lb-t { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
+.dish-lb-p { font-size: 20px; font-weight: 700; white-space: nowrap; }
+.dish-lb-p::before { content: "฿"; font-size: 13px; margin-right: 2px; opacity: .72; }
+.dish-lb-d { grid-column: 1 / -1; color: var(--ink-soft); font-size: 16px; }
+.dish-lb .rev-lb-nav { justify-content: flex-start; padding: 12px 18px 18px; align-items: center; }
+.dish-lb-n { margin-left: 6px; font-size: 12px; letter-spacing: .14em; color: var(--ink-soft); }
+body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 
 .menu-foot { margin-top: clamp(48px, 8vh, 84px); display: flex; flex-direction: column; gap: 34px; }
 .menu-foot > .mono { color: var(--ink-soft); }
@@ -1288,6 +1303,9 @@ body[data-lang="th"] .order-branch-btn, body[data-lang="th"] .order-branch-label
 .order-branch + .order-cta { margin-top: 18px; }
 .order-cta .btn[hidden] { display: none; }
 .order-cta .btn [hidden] { display: none; }
+/* LINE MAN / GrabFood carry their app badge, like the social tiles carry theirs (the owner, 3 Dec 2026) */
+.btn-app { display: inline-flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; }
+.btn-app .app-ico { width: 30px; height: 30px; flex: none; text-transform: none; }
 /* a branch whose Grab page is not confirmed: Grab steps back to an outline, LINE MAN stays the strong choice */
 .order-cta .btn-mustard.is-search { background: transparent; color: var(--white); border-color: var(--white); box-shadow: 6px 6px 0 rgba(255, 249, 238, .28); }
 .order-copy .order-for { margin-top: 18px; font-size: 12px; letter-spacing: .1em; color: var(--mustard); }

@@ -122,6 +122,10 @@
       name.appendChild(btn);
       var desc = el("span", "mrow-desc"), price = el("span", "mrow-price mono");
       li.appendChild(name); li.appendChild(desc); li.appendChild(price);
+      if (it.image) { // pressing a dish with a photo opens it large, as on the homepage (the owner, 3 Dec 2026)
+        li.classList.add("mrow-zoom");
+        li.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("button, a")) return; openItem(it, btn, true); });
+      }
       ul.appendChild(li);
       rows.push({ it: it, li: li, nm: nm, tags: tags, desc: desc, price: price, btn: btn, group: c });
     });
@@ -357,7 +361,7 @@
     lm.href = b.lineman;
     gr.hidden = !b.grab; // a branch that isn't on Grab shows no Grab button
     gr.href = b.grab || S.GRAB_SEARCH;
-    gr.textContent = b.grab ? l.grab : l.grabFind(b);
+    document.getElementById("mpGrabLabel").textContent = b.grab ? l.grab : l.grabFind(b);
     gr.classList.toggle("is-search", !b.grab);
     gr.setAttribute("data-qr", b.grabQr ? "../" + b.grabQr : "");
   }

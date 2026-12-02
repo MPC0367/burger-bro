@@ -32,7 +32,7 @@
       dir: "https://www.google.com/maps/dir/?api=1&destination=Burger+Bro+Pattanakarn%2C+1348+Phatthanakan+Rd%2C+Bangkok",
       embed: "https://maps.google.com/maps?q=Burger+Bro+Pattanakarn,+1348+Phatthanakan+Rd,+Suan+Luang,+Bangkok&z=16&output=embed",
       lineman: "https://lin.ee/nPi5Qzb",
-      grab: null, grabQr: null,       // not on Grab (the owner, 21 Nov 2026): no Grab button for this branch
+      grab: "https://app.grab.com/s/Mwj8lIWD", grabQr: "media/grab-pattanakarn-qr.png", // the shop's own share link (the owner, 3 Dec 2026), merchant 3-C4M1A7CXRJCUGN
       tel: null, telText: null,       // not confirmed
       // daily 11:00–22:00, from the branch's Google Maps listing (21 Nov 2026)
       hours: [[660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320]] }

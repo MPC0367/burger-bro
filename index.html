@@ -34,7 +34,7 @@
 <script src="shared/consent.js" defer></script>
 <script src="shared/build.js" defer></script>
 <!-- O2 visit counter: counts visits and presses for the owner, no cookies (see the cookie page) -->
-<script src="https://o2-site-counter.wild-wind-8d55.workers.dev/count.js" data-site="burger-bro" data-order="lin.ee/OyZp7FP lin.ee/nPi5Qzb" data-targets="lin.ee/OyZp7FP=lineman-rama9 lin.ee/nPi5Qzb=lineman-pattanakarn app.grab.com/s/olrOpBCF=grab-rama9 grab.com/th/food=grab-pattanakarn tel:+66827938855=phone-rama9 maps.google.com/?cid=4340520789969302256=maps-rama9 maps.google.com/?cid=12405364053160930417=maps-pattanakarn google.com/maps/dir/?api=1&amp;destination=burger+bro%2c+rama=maps-rama9 google.com/maps/dir/?api=1&amp;destination=burger+bro+pattanakarn=maps-pattanakarn" defer></script>
+<script src="https://o2-site-counter.wild-wind-8d55.workers.dev/count.js" data-site="burger-bro" data-order="lin.ee/OyZp7FP lin.ee/nPi5Qzb" data-targets="lin.ee/OyZp7FP=lineman-rama9 lin.ee/nPi5Qzb=lineman-pattanakarn app.grab.com/s/olrOpBCF=grab-rama9 app.grab.com/s/Mwj8lIWD=grab-pattanakarn grab.com/th/food=grab-pattanakarn tel:+66827938855=phone-rama9 maps.google.com/?cid=4340520789969302256=maps-rama9 maps.google.com/?cid=12405364053160930417=maps-pattanakarn google.com/maps/dir/?api=1&amp;destination=burger+bro%2c+rama=maps-rama9 google.com/maps/dir/?api=1&amp;destination=burger+bro+pattanakarn=maps-pattanakarn" defer></script>
 <script src="shared/spine-preview.js" defer></script>
 <script>
 /* before first paint: mark JS as available. The brand loader plays on every open and every refresh (1 Dec 2026, the owner:
@@ -498,7 +498,7 @@ html:not(.bb-arcade) .mob-act-order { flex: 1 1 auto; }
   transform: translateX(-50%);
 }
 .bb-toast[hidden] { display: none; }
-.btn[hidden] { display: none; } /* a delivery app a branch is not on (Pattanakarn has no Grab) */
+.btn[hidden] { display: none; } /* a delivery app a branch is not on */
 body[data-lang="th"] .bb-toast { font-family: var(--font-th); font-size: 14px; letter-spacing: 0; }
 html.bb-quiet .marquee-track { animation-play-state: paused; } /* the arcade is open: decorative motion rests */
 
@@ -853,6 +853,21 @@ body[data-lang="th"] .mrow-name { font-family: var(--font-display-th); font-weig
   border: 2px solid var(--ink);
   box-shadow: 10px 10px 0 var(--red);
 }
+
+/* a pressed dish opens its photo large (the owner, 3 Dec 2026: tablets held sideways had no way to see it) */
+.mrow[data-img] { cursor: zoom-in; }
+.dish-lb { width: min(900px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; overflow: auto; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--red); }
+.dish-lb::backdrop { background: rgba(34, 21, 17, .84); }
+.dish-lb-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--paper); }
+.dish-lb-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: calc(100dvh - 250px); object-fit: contain; background: var(--paper-deep); border-bottom: 2px solid var(--ink); }
+.dish-lb-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; align-items: baseline; padding: 18px 18px 4px; }
+.dish-lb-t { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
+.dish-lb-p { font-size: 20px; font-weight: 700; white-space: nowrap; }
+.dish-lb-p::before { content: "฿"; font-size: 13px; margin-right: 2px; opacity: .72; }
+.dish-lb-d { grid-column: 1 / -1; color: var(--ink-soft); font-size: 16px; }
+.dish-lb .rev-lb-nav { justify-content: flex-start; padding: 12px 18px 18px; align-items: center; }
+.dish-lb-n { margin-left: 6px; font-size: 12px; letter-spacing: .14em; color: var(--ink-soft); }
+body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 
 .menu-foot { margin-top: clamp(48px, 8vh, 84px); display: flex; flex-direction: column; gap: 34px; }
 .menu-foot > .mono { color: var(--ink-soft); }
@@ -1345,6 +1360,9 @@ body[data-lang="th"] .order-branch-btn, body[data-lang="th"] .order-branch-label
 .order-branch + .order-cta { margin-top: 18px; }
 .order-cta .btn[hidden] { display: none; }
 .order-cta .btn [hidden] { display: none; }
+/* LINE MAN / GrabFood carry their app badge, like the social tiles carry theirs (the owner, 3 Dec 2026) */
+.btn-app { display: inline-flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; }
+.btn-app .app-ico { width: 30px; height: 30px; flex: none; text-transform: none; }
 /* a branch whose Grab page is not confirmed: Grab steps back to an outline, LINE MAN stays the strong choice */
 .order-cta .btn-mustard.is-search { background: transparent; color: var(--white); border-color: var(--white); box-shadow: 6px 6px 0 rgba(255, 249, 238, .28); }
 .order-copy .order-for { margin-top: 18px; font-size: 12px; letter-spacing: .1em; color: var(--mustard); }
@@ -1978,6 +1996,23 @@ html.shot-full .cinema { height: 980px; }
     </div>
   </div>
 </section>
+<dialog class="dish-lb" id="dishLb" aria-labelledby="dishLbT">
+  <div class="dish-lb-bar mono">
+    <span id="dishLbCat"></span>
+    <button type="button" class="rev-lb-x" id="dishLbX" data-i18n="grab.close">Close</button>
+  </div>
+  <img class="dish-lb-img" id="dishLbImg" src="" alt="" width="1280" height="853">
+  <div class="dish-lb-cap">
+    <h2 class="dish-lb-t" id="dishLbT" lang="en"></h2>
+    <p class="dish-lb-p mono" id="dishLbP"></p>
+    <p class="dish-lb-d" id="dishLbD"></p>
+  </div>
+  <div class="rev-lb-nav">
+    <button type="button" class="rev-btn" id="dishLbPrev" aria-label="Previous photo" data-i18n-aria="a11y.photoPrev">&larr;</button>
+    <button type="button" class="rev-btn" id="dishLbNext" aria-label="Next photo" data-i18n-aria="a11y.photoNext">&rarr;</button>
+    <span class="dish-lb-n mono" id="dishLbN"></span>
+  </div>
+</dialog>
 <dialog class="rev-lb" id="revLb" aria-label="Photo" data-i18n-aria="a11y.photo">
   <div class="rev-lb-bar mono">
     <span id="revLbCap"></span>
@@ -2111,8 +2146,8 @@ html.shot-full .cinema { height: 980px; }
       </div>
       <p class="order-for mono" id="orderFor" aria-live="polite"><span data-i18n="order.forR9" data-order-for="0">ORDERING FROM RAMA 9 · 443 RAMA 9 SOI 49</span><span data-i18n="order.forPk" data-order-for="1" hidden>ORDERING FROM PATTANAKARN · 1348 PHATTHANAKAN RD</span></p>
       <div class="order-cta">
-        <a class="btn btn-mustard" id="orderLineman" href="https://lin.ee/OyZp7FP" target="_blank" rel="noopener" data-i18n="order.lm">Order on LINE MAN</a>
-        <a class="btn btn-mustard" id="orderGrab" href="https://app.grab.com/s/olrOpBCF" data-qr="media/grab-rama9-qr.png" target="_blank" rel="noopener"><span data-i18n="order.grab">Order on GrabFood</span><span data-i18n="order.grabFindPk" hidden>Find Pattanakarn on Grab</span></a>
+        <a class="btn btn-mustard btn-app" id="orderLineman" href="https://lin.ee/OyZp7FP" target="_blank" rel="noopener"><svg class="app-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="26" height="26" rx="7" fill="#06C755" stroke="#221511" stroke-width="1.5"/><text x="14" y="12.6" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="7.6" letter-spacing=".3">LINE</text><text x="14" y="21.4" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="7.6" letter-spacing=".3">MAN</text></svg><span data-i18n="order.lm">Order on LINE MAN</span></a>
+        <a class="btn btn-mustard btn-app" id="orderGrab" href="https://app.grab.com/s/olrOpBCF" data-qr="media/grab-rama9-qr.png" target="_blank" rel="noopener"><svg class="app-ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="26" height="26" rx="7" fill="#00B14F" stroke="#221511" stroke-width="1.5"/><text x="14" y="17.6" text-anchor="middle" fill="#fff" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="9.6" letter-spacing="-.2">Grab</text></svg><span data-i18n="order.grab">Order on GrabFood</span><span data-i18n="order.grabFindPk" hidden>Find Pattanakarn on Grab</span></a>
       </div>
       <div class="order-cta order-cta-alt">
         <a class="btn btn-ghost" id="orderCall" href="tel:+66827938855" data-i18n="order.call">Call 082-793-8855</a>
@@ -3344,6 +3379,54 @@ window.BB_TH = {
   }
   onMotion(function (rm) { if (photoRows.length && !wideScreen.matches) { if (rm) ensureThumbs(); else enableSpotlight(); } });
 
+  /* Pressing a dish opens its photo large, on every screen: a mouse click, a tap on a phone or a
+     tablet held either way (the owner, 3 Dec 2026). Arrows step through the dishes with photos. */
+  var dishLb = document.getElementById("dishLb");
+  if (dishLb && dishLb.showModal && photoRows.length) {
+    var dishAt = 0;
+    var dishImg = document.getElementById("dishLbImg");
+    var dishShow = function (i) {
+      dishAt = (i + photoRows.length) % photoRows.length;
+      var row = photoRows[dishAt];
+      var src = row.getAttribute("data-img");
+      var big = window.innerWidth * (window.devicePixelRatio || 1) > 1100 ? src.replace("-640.", ".") : src.replace("-640.", "-960.");
+      var nameEl = row.querySelector(".mrow-name [data-i18n]");
+      var name = nameEl ? nameEl.textContent.trim() : "";
+      var grp = row.closest(".menu-group");
+      var gt = grp && grp.querySelector(".menu-gtitle");
+      var desc = row.querySelector(".mrow-desc"), price = row.querySelector(".mrow-price");
+      dishImg.src = src; // the small copy is already here: show it at once, then the large one
+      var pre = new Image();
+      pre.onload = function () { if (photoRows[dishAt] === row) dishImg.src = big; };
+      pre.src = big;
+      dishImg.alt = name;
+      document.getElementById("dishLbT").textContent = name;
+      document.getElementById("dishLbCat").textContent = gt ? gt.textContent.trim() : "";
+      document.getElementById("dishLbD").textContent = desc ? desc.textContent.trim() : "";
+      var pr = document.getElementById("dishLbP");
+      pr.textContent = price ? price.textContent.trim() : "";
+      pr.hidden = !pr.textContent;
+      document.getElementById("dishLbN").textContent = (dishAt + 1) + " / " + photoRows.length;
+    };
+    photoRows.forEach(function (row, i) {
+      row.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("button, a")) return; // the keyboard Photo button keeps its own job
+        hideFloat();
+        dishShow(i);
+        if (!dishLb.open) dishLb.showModal();
+      });
+    });
+    document.getElementById("dishLbX").addEventListener("click", function () { dishLb.close(); });
+    document.getElementById("dishLbPrev").addEventListener("click", function () { dishShow(dishAt - 1); });
+    document.getElementById("dishLbNext").addEventListener("click", function () { dishShow(dishAt + 1); });
+    dishLb.addEventListener("click", function (e) { if (e.target === dishLb) dishLb.close(); });
+    dishLb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); dishShow(dishAt - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); dishShow(dishAt + 1); }
+    });
+    window.__dishOpen = function (i) { dishShow(i || 0); if (!dishLb.open) dishLb.showModal(); }; // QA hook
+  }
+
   var menuSec = document.getElementById("menu");
   if (menuSec && "IntersectionObserver" in window) {
     var menuViewIO = new IntersectionObserver(function (entries) {
@@ -3463,7 +3546,7 @@ window.BB_TH = {
       orderGrab.href = b.grab || window.BBSite.GRAB_SEARCH;
       orderGrab.setAttribute("data-qr", b.grabQr || "");
       orderGrab.classList.toggle("is-search", !b.grab);
-      var gl = orderGrab.querySelectorAll("span");
+      var gl = orderGrab.querySelectorAll(":scope > span");
       if (gl.length === 2) { gl[0].hidden = !b.grab; gl[1].hidden = !!b.grab; }
     }
     if (orderNote) orderNote.hidden = !!b.grab;
@@ -3508,6 +3591,29 @@ window.BB_TH = {
     var r = window.BBPrefs.resolve("branch");
     chooseBranch(Math.max(0, window.BBSite.branchIndex(r.value)), r.source);
   })();
+  /* Every "Order" link lands with the delivery buttons in view (the owner, 3 Dec 2026: "scroll
+     down more to see the delivery options"): the footer's top is shown only as far as the
+     branch switch, LINE MAN / GrabFood and Call / Walk in still fit under the header. */
+  (function () {
+    var orderSec = document.getElementById("order");
+    var orderEnd = document.querySelector("#order .order-cta-alt") || document.querySelector("#order .order-cta");
+    if (!orderSec || !orderEnd) return;
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href="#order"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      var stack = parseFloat(getComputedStyle(orderSec).scrollMarginTop) || 0;
+      var top = orderSec.getBoundingClientRect().top + window.scrollY - stack;
+      var need = orderEnd.getBoundingClientRect().bottom + window.scrollY + 28 - window.innerHeight; // buttons fully in view
+      var branch = document.querySelector("#order .order-branch");
+      var cap = branch ? branch.getBoundingClientRect().top + window.scrollY - stack - 16 : need; // never past the branch switch
+      var y = Math.max(top, Math.min(need, cap));
+      window.scrollTo({ top: Math.round(y), behavior: reduceMotion ? "instant" : "smooth" });
+      if (location.hash !== "#order") history.pushState(null, "", "#order");
+    });
+  })();
+
   /* GrabFood on a computer: Grab has no shop pages on the web (its share link lands on Grab's
      general page there), so show the branch's code to scan. A phone goes straight to the app. */
   (function () {
