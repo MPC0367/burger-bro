@@ -2786,8 +2786,9 @@ window.BB_TH = {
       else if (b === playBtn) { stopped = !stopped; playBtn.setAttribute("aria-pressed", stopped ? "true" : "false"); }
       plan();
     });
-    root.addEventListener("mouseenter", function () { hold = true; plan(); });
-    root.addEventListener("mouseleave", function () { hold = false; plan(); });
+    // only a real mouse resting on it pauses it (a tap on a phone fires a mouseenter that never leaves)
+    root.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hold = true; plan(); } });
+    root.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hold = false; plan(); } });
     root.addEventListener("focusin", function () { hold = true; plan(); });
     root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) { hold = false; plan(); } });
     // a sideways swipe moves one dish; an up-and-down one scrolls the page as usual
