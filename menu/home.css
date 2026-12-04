@@ -911,6 +911,41 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 /* ============================================================
    STORY
    ============================================================ */
+/* RECOMMENDED — the dishes the menu itself marks, small and plain, under the hero (the owner, 4 Dec 2026) */
+.picks { padding: clamp(48px, 8vh, 88px) 0 clamp(28px, 5vh, 56px); }
+.picks-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap;
+  border-bottom: 4px solid var(--ink); padding-bottom: 14px; margin-bottom: clamp(18px, 3vh, 28px);
+}
+.picks-t { margin: 0; }
+.picks-star { color: var(--red); }
+.picks-note { color: var(--ink-soft); }
+.picks-row {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px);
+}
+.pick-card {
+  display: flex; flex-direction: column; height: 100%;
+  color: var(--ink); text-decoration: none; background: var(--white);
+  border: 2px solid var(--ink); box-shadow: var(--shadow-press);
+  transition: transform var(--t-hover) var(--e-out), box-shadow var(--t-hover) var(--e-out);
+}
+.pick-card:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--ink); }
+.pick-card:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); transition-duration: var(--t-press); }
+.pick-card:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.pick-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-bottom: 2px solid var(--ink); background: var(--paper-deep); }
+.pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick-body { display: block; padding: 12px 14px 14px; }
+.pick-card .tag { margin-left: 0; transform: rotate(-2deg); }
+.pick-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pick-name { display: block; margin-top: 10px; font-family: var(--font-display); font-size: clamp(20px, 1.7vw, 26px); line-height: 1; text-transform: uppercase; }
+.pick-price { font-size: 14px; font-weight: 700; color: var(--red); }
+@media (max-width: 900px) {
+  .picks-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-body { padding: 10px 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .pick-card { transition: none; } }
+
 /* GALLERY — the owner's own photographs from the shop (4 Dec 2026): a mosaic; a photo opens large */
 .gal { padding: clamp(20px, 4vh, 40px) 0 clamp(90px, 15vh, 160px); }
 .gal-head {

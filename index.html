@@ -968,6 +968,41 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 /* ============================================================
    STORY
    ============================================================ */
+/* RECOMMENDED — the dishes the menu itself marks, small and plain, under the hero (the owner, 4 Dec 2026) */
+.picks { padding: clamp(48px, 8vh, 88px) 0 clamp(28px, 5vh, 56px); }
+.picks-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap;
+  border-bottom: 4px solid var(--ink); padding-bottom: 14px; margin-bottom: clamp(18px, 3vh, 28px);
+}
+.picks-t { margin: 0; }
+.picks-star { color: var(--red); }
+.picks-note { color: var(--ink-soft); }
+.picks-row {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px);
+}
+.pick-card {
+  display: flex; flex-direction: column; height: 100%;
+  color: var(--ink); text-decoration: none; background: var(--white);
+  border: 2px solid var(--ink); box-shadow: var(--shadow-press);
+  transition: transform var(--t-hover) var(--e-out), box-shadow var(--t-hover) var(--e-out);
+}
+.pick-card:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--ink); }
+.pick-card:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); transition-duration: var(--t-press); }
+.pick-card:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.pick-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-bottom: 2px solid var(--ink); background: var(--paper-deep); }
+.pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick-body { display: block; padding: 12px 14px 14px; }
+.pick-card .tag { margin-left: 0; transform: rotate(-2deg); }
+.pick-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pick-name { display: block; margin-top: 10px; font-family: var(--font-display); font-size: clamp(20px, 1.7vw, 26px); line-height: 1; text-transform: uppercase; }
+.pick-price { font-size: 14px; font-weight: 700; color: var(--red); }
+@media (max-width: 900px) {
+  .picks-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-body { padding: 10px 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .pick-card { transition: none; } }
+
 /* GALLERY — the owner's own photographs from the shop (4 Dec 2026): a mosaic; a photo opens large */
 .gal { padding: clamp(20px, 4vh, 40px) 0 clamp(90px, 15vh, 160px); }
 .gal-head {
@@ -1716,55 +1751,56 @@ html.shot-full .cinema { height: 980px; }
       <span class="lm"><span class="l" data-i18n="hero.l1">HUNGRY<em>,</em></span></span>
       <span class="lm"><span class="l l-ind" data-i18n="hero.l2">BRO<em>?</em></span></span>
     </h1>
-    <!-- the recommended dishes, one frame at a time (the owner, 4 Dec 2026): Big Bro first, then the menu's own picks —
-         the two signatures, the must-try and the guests' pick, as in the slideshow under the burger -->
-    <div class="hero-side hero-picks" id="heroPicks" role="region" aria-roledescription="carousel" aria-label="Most recommended" data-i18n-aria="recs.label">
+    <!-- the shop's best-looking photographs, one frame at a time (the owner, 4 Dec 2026): from "BurgerBro! Pictures";
+         a caption names a dish only where the photo is certainly that dish. The recommended dishes have their own
+         section under the hero (#picks) -->
+    <div class="hero-side hero-picks" id="heroPicks" role="region" aria-roledescription="carousel" aria-label="Photos from the shop" data-i18n-aria="hero.picks">
       <figure class="hero-fig frame frame-red">
         <div class="hero-track" id="heroTrack">
           <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 / 5">
-            <img id="heroImg" src="media/big-bro.jpg" srcset="media/big-bro-640.jpg 640w, media/big-bro-960.jpg 960w, media/big-bro.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" fetchpriority="high"
-                 alt="Big Bro double cheeseburger — two beef patties, melted cheddar and bro sauce in a glossy homemade bun, on a wooden board against a deep red wall"
+            <img id="heroImg" src="media/hero-drip.jpg" srcset="media/hero-drip-640.jpg 640w, media/hero-drip-960.jpg 960w, media/hero-drip.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" fetchpriority="high"
+                 alt="A burger in Burger Bro paper on a wooden board — lettuce and orange sauce dripping down a glossy homemade bun"
                  data-i18n-alt="hero.alt">
           </div>
           <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 / 5">
-            <img src="media/hero-burger-bro.jpg" srcset="media/hero-burger-bro-640.jpg 640w, media/hero-burger-bro-960.jpg 960w, media/hero-burger-bro.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
-                 alt="Burger Bro — a patty under melted cheddar, smoked bacon strips and secret sauce in a homemade bun, against a deep red wall"
+            <img src="media/hero-dog.jpg" srcset="media/hero-dog-640.jpg 640w, media/hero-dog-960.jpg 960w, media/hero-dog.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
+                 alt="Cheesy Bacon Dog in Burger Bro paper — a sausage in a soft bun heaped with crispy bacon bits over cheddar"
                  data-i18n-alt="hero.alt2">
           </div>
           <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 / 5">
-            <img src="media/hero-chilli-dog.jpg" srcset="media/hero-chilli-dog-640.jpg 640w, media/hero-chilli-dog-960.jpg 960w, media/hero-chilli-dog.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
-                 alt="Chilli Dog in a red Burger Bro basket — a sausage in a soft bun under melted cheddar and jalapeño slices"
+            <img src="media/hero-shake.jpg" srcset="media/hero-shake-640.jpg 640w, media/hero-shake-960.jpg 960w, media/hero-shake.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
+                 alt="A strawberry milkshake in a Burger Bro cup, topped with whipped cream and strawberry sauce, a charcoal-bun burger beside it"
                  data-i18n-alt="hero.alt3">
           </div>
           <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 / 5">
-            <img src="media/hero-cheesy-bacon-dog.jpg" srcset="media/hero-cheesy-bacon-dog-640.jpg 640w, media/hero-cheesy-bacon-dog-960.jpg 960w, media/hero-cheesy-bacon-dog.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
-                 alt="Cheesy Bacon Dog in a red Burger Bro basket — a sausage in a soft bun heaped with crispy bacon bits over cheddar"
+            <img src="media/hero-burger.jpg" srcset="media/hero-burger-640.jpg 640w, media/hero-burger-960.jpg 960w, media/hero-burger.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
+                 alt="A burger in Burger Bro paper on a wooden board — a thick patty and lettuce in a glossy homemade bun"
                  data-i18n-alt="hero.alt4">
           </div>
           <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 / 5">
-            <img src="media/hero-curly-fries.jpg" srcset="media/hero-curly-fries-640.jpg 640w, media/hero-curly-fries-960.jpg 960w, media/hero-curly-fries.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
-                 alt="Curly Fries in a red Burger Bro basket with a pot of creamy dipping sauce"
+            <img src="media/hero-rings.jpg" srcset="media/hero-rings-640.jpg 640w, media/hero-rings-960.jpg 960w, media/hero-rings.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
+                 alt="Battered onion rings piled in Burger Bro paper"
                  data-i18n-alt="hero.alt5">
           </div>
         </div>
         <div class="hero-ui">
-          <div class="hero-dots" role="group" aria-label="Choose a dish" data-i18n-aria="recs.dots">
-            <button type="button" class="hero-dot" aria-label="Big Bro" aria-current="true"><i></i></button>
-            <button type="button" class="hero-dot" aria-label="Burger Bro"><i></i></button>
-            <button type="button" class="hero-dot" aria-label="Chilli Dog"><i></i></button>
-            <button type="button" class="hero-dot" aria-label="Cheesy Bacon Dog"><i></i></button>
-            <button type="button" class="hero-dot" aria-label="Curly Fries"><i></i></button>
+          <div class="hero-dots" role="group" aria-label="Choose a photo" data-i18n-aria="hero.dots">
+            <button type="button" class="hero-dot" aria-label="Dripping burger" data-i18n-aria="hero.d1" aria-current="true"><i></i></button>
+            <button type="button" class="hero-dot" aria-label="Cheesy Bacon Dog" data-i18n-aria="hero.d2"><i></i></button>
+            <button type="button" class="hero-dot" aria-label="Strawberry milkshake" data-i18n-aria="hero.d3"><i></i></button>
+            <button type="button" class="hero-dot" aria-label="Burger with lettuce" data-i18n-aria="hero.d4"><i></i></button>
+            <button type="button" class="hero-dot" aria-label="Onion rings" data-i18n-aria="hero.d5"><i></i></button>
           </div>
-          <button type="button" class="hero-arrow" data-hp="prev" aria-label="Previous dish" data-i18n-aria="recs.prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
-          <button type="button" class="hero-arrow" data-hp="next" aria-label="Next dish" data-i18n-aria="recs.next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+          <button type="button" class="hero-arrow" data-hp="prev" aria-label="Previous photo" data-i18n-aria="a11y.photoPrev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+          <button type="button" class="hero-arrow" data-hp="next" aria-label="Next photo" data-i18n-aria="a11y.photoNext"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
           <button type="button" class="hero-play mono" aria-pressed="false" data-hp="pause"><span class="recs-play-off" data-i18n="recs.pause">PAUSE</span><span class="recs-play-on" data-i18n="recs.play">PLAY</span></button>
         </div>
       </figure>
-      <p class="hero-cap mono" data-i18n="hero.cap">BIG BRO (BEEF) — ฿200 · DOUBLE PATTY · DOUBLE CHEDDAR · BRO SAUCE</p>
-      <p class="hero-cap mono" data-i18n="hero.cap2" hidden>BURGER BRO — ฿149 · SIGNATURE · SMOKED BACON STRIPS · SECRET SAUCE</p>
-      <p class="hero-cap mono" data-i18n="hero.cap3" hidden>CHILLI DOG — ฿119 · SIGNATURE · CHILLI &amp; MINCED PORK · CHEDDAR · JALAPEÑO</p>
-      <p class="hero-cap mono" data-i18n="hero.cap4" hidden>CHEESY BACON DOG — ฿139 · MUST TRY · BACON BITS · CHEDDAR</p>
-      <p class="hero-cap mono" data-i18n="hero.cap5" hidden>CURLY FRIES — ฿70 · GUESTS' PICK · SEASONED SPIRALS</p>
+      <p class="hero-cap mono" data-i18n="hero.cap">BUILT TO DRIP · BUNS BAKED IN-HOUSE</p>
+      <p class="hero-cap mono" data-i18n="hero.cap2" hidden>CHEESY BACON DOG · BACON BITS · CHEDDAR</p>
+      <p class="hero-cap mono" data-i18n="hero.cap3" hidden>STRAWBERRY MILKSHAKE · WHIPPED CREAM ON TOP</p>
+      <p class="hero-cap mono" data-i18n="hero.cap4" hidden>HAND-FORMED PATTY · FRESH LETTUCE</p>
+      <p class="hero-cap mono" data-i18n="hero.cap5" hidden>ONION RINGS · FRIED TO ORDER</p>
     </div>
     <div class="hero-foot">
       <p class="hero-sub" data-i18n="hero.sub">Hand-formed patties, buns baked in-house, and a sauce bar that takes tom yum as seriously as thousand island. Rama 9's own burger joint — no ceremony, open late.</p>
@@ -1785,6 +1821,57 @@ html.shot-full .cinema { height: 980px; }
         <span data-i18n="mq.4">SAUCE BAR: TOM YUM · WASABI · DILL · THOUSAND ISLAND</span><i>✳</i>
       </p>
     </div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDED ============ -->
+<!-- the dishes the menu itself marks — Signature, Must try, Guests' pick — small and plain under the hero (the owner,
+     4 Dec 2026). Prices here are typed in: change them with the menu rows (and #recs). A card opens its dish in the
+     menu's dish viewer; without it, the link goes to the menu -->
+<section class="picks" id="picks" aria-labelledby="picksTitle">
+  <div class="container">
+    <header class="picks-head">
+      <h2 class="h3 picks-t" id="picksTitle"><span class="picks-star" aria-hidden="true">★</span> <span data-i18n="picks.t">RECOMMENDED</span></h2>
+      <p class="picks-note mono" data-i18n="picks.note">PICKED BY THE SHOP · TAP ONE TO SEE IT</p>
+    </header>
+    <ul class="picks-row">
+      <li class="pick">
+        <a class="pick-card" href="#menu" data-dish="m.b1n">
+          <span class="pick-img"><img src="media/menu-burger-bro-640.jpg" srcset="media/menu-burger-bro-640.jpg 640w, media/menu-burger-bro-960.jpg 960w" sizes="(max-width: 900px) 46vw, 300px" width="640" height="426" loading="lazy" alt=""></span>
+          <span class="pick-body">
+            <span class="pick-top"><i class="tag tag-red" data-i18n="tag.sig">SIGNATURE</i><span class="pick-price mono">฿149</span></span>
+            <span class="pick-name" data-i18n="m.b1n">Burger Bro</span>
+          </span>
+        </a>
+      </li>
+      <li class="pick">
+        <a class="pick-card" href="#menu" data-dish="m.d2n">
+          <span class="pick-img"><img src="media/pick-chilli-dog-640.jpg" srcset="media/pick-chilli-dog-640.jpg 640w, media/pick-chilli-dog-960.jpg 960w" sizes="(max-width: 900px) 46vw, 300px" width="640" height="427" loading="lazy" alt=""></span>
+          <span class="pick-body">
+            <span class="pick-top"><i class="tag tag-red" data-i18n="tag.sig">SIGNATURE</i><span class="pick-price mono">฿119</span></span>
+            <span class="pick-name" data-i18n="m.d2n">Chilli Dog</span>
+          </span>
+        </a>
+      </li>
+      <li class="pick">
+        <a class="pick-card" href="#menu" data-dish="m.d3n">
+          <span class="pick-img"><img src="media/pick-cheesy-bacon-dog-640.jpg" srcset="media/pick-cheesy-bacon-dog-640.jpg 640w, media/pick-cheesy-bacon-dog-960.jpg 960w" sizes="(max-width: 900px) 46vw, 300px" width="640" height="427" loading="lazy" alt=""></span>
+          <span class="pick-body">
+            <span class="pick-top"><i class="tag" data-i18n="tag.try">MUST TRY</i><span class="pick-price mono">฿139</span></span>
+            <span class="pick-name" data-i18n="m.d3n">Cheesy Bacon Dog</span>
+          </span>
+        </a>
+      </li>
+      <li class="pick">
+        <a class="pick-card" href="#menu" data-dish="m.c1n">
+          <span class="pick-img"><img src="media/pick-curly-fries-640.jpg" srcset="media/pick-curly-fries-640.jpg 640w, media/pick-curly-fries-960.jpg 960w" sizes="(max-width: 900px) 46vw, 300px" width="640" height="427" loading="lazy" alt=""></span>
+          <span class="pick-body">
+            <span class="pick-top"><i class="tag" data-i18n="recs.pick">GUESTS' PICK</i><span class="pick-price mono">฿70</span></span>
+            <span class="pick-name" data-i18n="m.c1n">Curly Fries</span>
+          </span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -2311,10 +2398,10 @@ html.shot-full .cinema { height: 980px; }
         </button>
       </li>
       <li class="gal-item">
-        <button type="button" class="gal-tile" data-full="media/gal-drip.jpg">
-          <img src="media/gal-drip-960.jpg" srcset="media/gal-drip-640.jpg 640w, media/gal-drip-960.jpg 960w, media/gal-drip.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
-               alt="Close-up of a burger with lettuce and orange sauce dripping down the homemade bun" data-i18n-alt="gal.a2">
-          <span class="gal-cap mono" data-i18n="gal.c2">Built to drip</span>
+        <button type="button" class="gal-tile" data-full="media/gal-steak.jpg">
+          <img src="media/gal-steak-960.jpg" srcset="media/gal-steak-640.jpg 640w, media/gal-steak-960.jpg 960w, media/gal-steak.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
+               alt="Sliced steak with flakes of salt on a sizzle plate set in a wooden board, malt vinegar and salt and pepper grinders behind" data-i18n-alt="gal.a2">
+          <span class="gal-cap mono" data-i18n="gal.c2">Steak on the sizzle plate</span>
         </button>
       </li>
       <li class="gal-item gal-tall">
@@ -2325,10 +2412,10 @@ html.shot-full .cinema { height: 980px; }
         </button>
       </li>
       <li class="gal-item">
-        <button type="button" class="gal-tile" data-full="media/gal-onion-rings.jpg">
-          <img src="media/gal-onion-rings-960.jpg" srcset="media/gal-onion-rings-640.jpg 640w, media/gal-onion-rings-960.jpg 960w, media/gal-onion-rings.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
-               alt="Battered onion rings piled in a basket lined with Burger Bro paper" data-i18n-alt="gal.a4">
-          <span class="gal-cap mono" data-i18n="gal.c4">Onion rings</span>
+        <button type="button" class="gal-tile" data-full="media/gal-curly-fries.jpg">
+          <img src="media/gal-curly-fries-960.jpg" srcset="media/gal-curly-fries-640.jpg 640w, media/gal-curly-fries-960.jpg 960w, media/gal-curly-fries.jpg 1129w" sizes="(max-width: 900px) 50vw, 25vw" width="1129" height="847" loading="lazy"
+               alt="Curly fries in a basket lined with Burger Bro paper, with a pot of creamy dip" data-i18n-alt="gal.a4">
+          <span class="gal-cap mono" data-i18n="gal.c4">Curly fries</span>
         </button>
       </li>
       <li class="gal-item gal-wide">
@@ -2339,10 +2426,10 @@ html.shot-full .cinema { height: 980px; }
         </button>
       </li>
       <li class="gal-item">
-        <button type="button" class="gal-tile" data-full="media/gal-bacon-dog.jpg">
-          <img src="media/gal-bacon-dog-960.jpg" srcset="media/gal-bacon-dog-640.jpg 640w, media/gal-bacon-dog-960.jpg 960w, media/gal-bacon-dog.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
-               alt="Cheesy Bacon Dog — a sausage in a bun covered in crispy bacon bits over cheddar, on Burger Bro paper" data-i18n-alt="gal.a6">
-          <span class="gal-cap mono" data-i18n="gal.c6">Cheesy Bacon Dog</span>
+        <button type="button" class="gal-tile" data-full="media/gal-sauces.jpg">
+          <img src="media/gal-sauces-960.jpg" srcset="media/gal-sauces-640.jpg 640w, media/gal-sauces-960.jpg 960w, media/gal-sauces.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
+               alt="The shop's dipping sauces in little pots on two black trays" data-i18n-alt="gal.a6">
+          <span class="gal-cap mono" data-i18n="gal.c6">Our sauces</span>
         </button>
       </li>
       <li class="gal-item">
@@ -2697,18 +2784,18 @@ window.BB_TH = {
   "hero.sub": "เนื้อบดปั้นมือทีละก้อน ขนมปังอบเองในร้าน และซอสบาร์ที่จริงจังกับต้มยำพอ ๆ กับเทาซันด์ไอส์แลนด์ — ร้านเบอร์เกอร์ประจำย่านพระราม 9 ไม่มีพิธีรีตอง เปิดถึงดึก",
   "hero.order": "สั่งเดลิเวอรี",
   "hero.menu": "ดูเมนู",
-  "hero.cap": "บิ๊กโบร (เนื้อ) — ฿200 · เนื้อสองชั้น · เชดดาร์สองแผ่น · โบรซอส",
-  "hero.cap2": "เบอร์เกอร์โบร — ฿149 · ซิกเนเจอร์ · เบคอนรมควัน · ซอสสูตรลับ",
-  "hero.cap3": "ชิลลี่ด็อก — ฿119 · ซิกเนเจอร์ · พริก &amp; หมูสับ · เชดดาร์ · ฮาลาเปญโญ",
-  "hero.cap4": "ชีสซี่เบคอนด็อก — ฿139 · ต้องลอง · เบคอนกรอบ · เชดดาร์",
-  "hero.cap5": "เคิร์ลลี่ฟรายส์ — ฿70 · ลูกค้าแนะนำ · เฟรนช์ฟรายส์เกลียวปรุงรส",
+  "hero.cap": "ซอสเยิ้มเต็มคำ · ขนมปังอบเองในร้าน",
+  "hero.cap2": "ชีสซี่เบคอนด็อก · เบคอนกรอบ · เชดดาร์",
+  "hero.cap3": "มิลค์เชคสตรอว์เบอร์รี · ท็อปวิปครีม",
+  "hero.cap4": "เนื้อปั้นมือ · ผักกาดสด",
+  "hero.cap5": "หัวหอมทอด · ทอดสดตอนสั่ง",
   "hero.meta1": "เปิดทุกวัน ตั้งแต่ 11:00<br>ศุกร์ &amp; เสาร์ ถึง 02:00",
   "hero.meta2": "4.4★ TRIPADVISOR<br>฿101–250 ต่อคน",
-  "@alt:hero.alt": "บิ๊กโบร ดับเบิลชีสเบอร์เกอร์ — เนื้อวัวสองชั้น เชดดาร์ละลายและโบรซอสในขนมปังโฮมเมดเงา ๆ บนเขียงไม้ หน้าผนังสีแดงเข้ม",
-  "@alt:hero.alt2": "เบอร์เกอร์โบร — เนื้อบดใต้เชดดาร์ละลาย เบคอนรมควันและซอสสูตรลับในขนมปังโฮมเมด หน้าผนังสีแดงเข้ม",
-  "@alt:hero.alt3": "ชิลลี่ด็อกในตะกร้าแดงของเบอร์เกอร์โบร — ไส้กรอกในขนมปังนุ่ม ราดเชดดาร์ละลายและฮาลาเปญโญหั่นแว่น",
-  "@alt:hero.alt4": "ชีสซี่เบคอนด็อกในตะกร้าแดงของเบอร์เกอร์โบร — ไส้กรอกในขนมปังนุ่ม โรยเบคอนกรอบเต็มหน้าบนเชดดาร์",
-  "@alt:hero.alt5": "เคิร์ลลี่ฟรายส์ในตะกร้าแดงของเบอร์เกอร์โบร พร้อมถ้วยซอสจิ้ม",
+  "@alt:hero.alt": "เบอร์เกอร์ในกระดาษเบอร์เกอร์โบรบนเขียงไม้ — ผักกาดและซอสสีส้มไหลเยิ้มลงขนมปังโฮมเมดเงาวาว",
+  "@alt:hero.alt2": "ชีสซี่เบคอนด็อกในกระดาษเบอร์เกอร์โบร — ไส้กรอกในขนมปังนุ่ม โรยเบคอนกรอบเต็มหน้าบนเชดดาร์",
+  "@alt:hero.alt3": "มิลค์เชคสตรอว์เบอร์รีในแก้วเบอร์เกอร์โบร ท็อปวิปครีมและซอสสตรอว์เบอร์รี ข้าง ๆ เป็นเบอร์เกอร์ขนมปังดำชาร์โคล",
+  "@alt:hero.alt4": "เบอร์เกอร์ในกระดาษเบอร์เกอร์โบรบนเขียงไม้ — เนื้อชิ้นหนาและผักกาดในขนมปังโฮมเมดเงาวาว",
+  "@alt:hero.alt5": "หัวหอมทอดชุบแป้งกองอยู่ในกระดาษเบอร์เกอร์โบร",
 
   "mq.1": "เปิดดึก — ศุกร์ &amp; เสาร์ ถึงตี 2",
   "mq.2": "ป๊อปคอร์นฟรีระหว่างรอ",
@@ -2755,6 +2842,15 @@ window.BB_TH = {
   "recs.pick": "ลูกค้าแนะนำ",
   "recs.pause": "หยุด",
   "recs.play": "เล่นต่อ",
+  "@aria:hero.picks": "ภาพจากร้าน",
+  "@aria:hero.dots": "เลือกรูป",
+  "@aria:hero.d1": "เบอร์เกอร์ซอสเยิ้ม",
+  "@aria:hero.d2": "ชีสซี่เบคอนด็อก",
+  "@aria:hero.d3": "มิลค์เชคสตรอว์เบอร์รี",
+  "@aria:hero.d4": "เบอร์เกอร์กับผักกาด",
+  "@aria:hero.d5": "หัวหอมทอด",
+  "picks.t": "เมนูแนะนำ",
+  "picks.note": "ร้านเลือกให้ · แตะเพื่อดูรายละเอียด",
   "@aria:recs.label": "เมนูแนะนำ",
   "@aria:recs.prev": "เมนูก่อนหน้า",
   "@aria:recs.next": "เมนูถัดไป",
@@ -2787,20 +2883,20 @@ window.BB_TH = {
   "gal.l1": "ส่องใกล้ ๆ",
   "gal.note": "รูปจากร้านเราเอง · แตะรูปเพื่อดูภาพใหญ่",
   "gal.c1": "เบอร์เกอร์สามชิ้นบนเขียงเดียว",
-  "gal.c2": "ซอสเยิ้มเต็มคำ",
+  "gal.c2": "สเต๊กบนกระทะร้อน",
   "gal.c3": "ช็อกโกแลตเชค",
-  "gal.c4": "หัวหอมทอด",
+  "gal.c4": "เคิร์ลลี่ฟรายส์",
   "gal.c5": "ฟิชแอนด์ชิปส์กับถั่วอบ",
-  "gal.c6": "ชีสซี่เบคอนด็อก",
+  "gal.c6": "ซอสของร้านเรา",
   "gal.c7": "ครอฟเฟิลกับไอศกรีม",
   "gal.c8": "ซีซาร์สลัด",
   "gal.c9": "สเต๊ก DIY พร้อมไปทำเอง",
   "@alt:gal.a1": "เบอร์เกอร์สามชิ้นในกระดาษห่อของเบอร์เกอร์โบรบนเขียงไม้ หนึ่งชิ้นเป็นขนมปังชาร์โคล ด้านหลังมีเฟรนช์ฟรายส์และหัวหอมทอด",
-  "@alt:gal.a2": "ภาพใกล้ของเบอร์เกอร์ ผักกาดและซอสสีส้มไหลเยิ้มลงขนมปังโฮมเมด",
+  "@alt:gal.a2": "สเต๊กหั่นชิ้นโรยเกลือเกล็ด บนกระทะร้อนวางบนเขียงไม้ ด้านหลังมีมอลต์วิเนการ์และขวดบดเกลือกับพริกไทย",
   "@alt:gal.a3": "มิลค์เชคช็อกโกแลตกับวิปครีมและซอสช็อกโกแลตในแก้วเบอร์เกอร์โบร",
-  "@alt:gal.a4": "หัวหอมทอดชุบแป้งกองในตะกร้ารองกระดาษเบอร์เกอร์โบร",
+  "@alt:gal.a4": "เคิร์ลลี่ฟรายส์ในตะกร้ารองกระดาษเบอร์เกอร์โบร พร้อมถ้วยซอสครีม",
   "@alt:gal.a5": "ปลาทอดกับเฟรนช์ฟรายส์ ถั่วอบ ซอสครีม และมะนาวฝาน บนกระดาษเบอร์เกอร์โบร",
-  "@alt:gal.a6": "ชีสซี่เบคอนด็อก — ไส้กรอกในขนมปังโรยเบคอนกรอบเต็มหน้าบนเชดดาร์ บนกระดาษเบอร์เกอร์โบร",
+  "@alt:gal.a6": "ซอสจิ้มของร้านในถ้วยเล็ก วางบนถาดสีดำสองถาด",
   "@alt:gal.a7": "ครอฟเฟิลบนจานหินสีดำ ท็อปด้วยไอศกรีม วิปครีม และซอสช็อกโกแลต",
   "@alt:gal.a8": "ซีซาร์สลัดกับครูตองและเบคอนกรอบในชามสีดำ ด้านหลังเป็นกล่องเครื่องปรุง",
   "@alt:gal.a9": "พอร์กช็อปและสันในแพ็กสุญญากาศในตู้แช่ของร้าน พร้อมป้ายกระดานชอล์ก",
@@ -3327,6 +3423,19 @@ window.BB_TH = {
       lb.addEventListener("close", function () { tiles[at].focus(); });
     }
   })();
+
+  /* ============================================================
+     RECOMMENDED — a card opens its dish in the menu's dish viewer (the owner, 4 Dec 2026)
+     ============================================================ */
+  document.querySelectorAll(".pick-card[data-dish]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var nm = document.querySelector('.mrow[data-img] .mrow-name [data-i18n="' + a.getAttribute("data-dish") + '"]');
+      var row = nm && nm.closest(".mrow"), lb = document.getElementById("dishLb");
+      if (!row || !lb || !lb.showModal) return; // no viewer here: the link goes to the menu
+      e.preventDefault();
+      row.click();
+    });
+  });
 
   /* ============================================================
      NAV — hide on down, show on up
