@@ -551,8 +551,39 @@ body[data-lang="th"] .hero-h { font-size: clamp(56px, 11vw, 160px); line-height:
   transform: rotate(1.6deg);
 }
 .hero-fig { overflow: hidden; border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--red); }
-.hero-fig img { aspect-ratio: 1; object-fit: cover; object-position: 66% 47%; transform: scale(1.22); border: 0; box-shadow: none; }
+/* the recommended dishes as a sideways strip inside the frame (the owner, 4 Dec 2026): swipe or scroll it, or use
+   the arrows and dots; it moves on by itself while the hero is on screen */
+.hero-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.hero-fig img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 0; box-shadow: none; }
 .hero-cap { margin-top: 16px; color: var(--ink-soft); max-width: 46ch; }
+.hero-cap[hidden] { display: none; }
+.hero-fig { position: relative; }
+.hero-ui {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: center; gap: 6px; padding: 30px 10px 10px;
+  background: linear-gradient(180deg, transparent, rgba(20, 8, 5, .58)); pointer-events: none;
+}
+.hero-ui > * { pointer-events: auto; }
+.hero-dots { display: flex; gap: 0; margin-right: auto; }
+.hero-dot { display: grid; place-items: center; width: 24px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero-dot i { display: block; width: 14px; height: 4px; background: rgba(255, 249, 238, .55); transition: background var(--t-hover), width var(--t-hover); }
+.hero-dot[aria-current="true"] i { width: 22px; background: var(--mustard); }
+.hero-dot:hover i { background: var(--white); }
+.hero-arrow {
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 2px solid var(--white);
+  background: rgba(20, 8, 5, .3); color: var(--white); cursor: pointer; transition: background var(--t-hover), color var(--t-hover);
+}
+.hero-arrow svg { width: 16px; height: 16px; }
+.hero-arrow:hover { background: var(--white); color: var(--ink); }
+.hero-play { height: 34px; padding: 0 9px; border: 2px solid rgba(255, 249, 238, .6); background: rgba(20, 8, 5, .3); color: var(--white); font-size: 11px; letter-spacing: .12em; cursor: pointer; }
+.hero-play:hover { border-color: var(--white); }
+.hero-play .recs-play-on, .hero-play[aria-pressed="true"] .recs-play-off { display: none; }
+.hero-play[aria-pressed="true"] .recs-play-on { display: inline; }
+body[data-lang="th"] .hero-play { font-size: 13px; letter-spacing: .02em; }
+.hero-arrow:focus-visible, .hero-dot:focus-visible, .hero-play:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hero-track { scroll-behavior: auto; } }
 .hero-foot {
   grid-column: 1 / 7; grid-row: 3;
   display: flex; flex-direction: column; gap: 30px;
@@ -566,6 +597,9 @@ body[data-lang="th"] .hero-h { font-size: clamp(56px, 11vw, 160px); line-height:
   color: var(--ink-soft); line-height: 1.7;
 }
 .hero-meta-a { grid-column: 7 / 9; }
+/* the photo, its caption and the two meta lines share the right side: keep room for the meta lines under the caption
+   (on a 1024 × 768 window they ran into each other; 4 Dec 2026) */
+.hero-side { margin-bottom: calc(clamp(30px, 6vh, 64px) + 64px); }
 .hero-meta-b { grid-column: 11 / 13; text-align: right; }
 
 /* marquee */
@@ -934,6 +968,39 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 /* ============================================================
    STORY
    ============================================================ */
+/* GALLERY — the owner's own photographs from the shop (4 Dec 2026): a mosaic; a photo opens large */
+.gal { padding: clamp(20px, 4vh, 40px) 0 clamp(90px, 15vh, 160px); }
+.gal-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  border-bottom: 4px solid var(--ink); padding-bottom: 22px; margin-bottom: clamp(22px, 4vh, 40px);
+}
+.gal-note { color: var(--ink-soft); }
+.gal-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 16vw, 250px);
+  grid-auto-flow: dense; gap: clamp(8px, 1.2vw, 16px);
+}
+.gal-big { grid-column: span 2; grid-row: span 2; }
+.gal-tall { grid-row: span 2; }
+.gal-wide { grid-column: span 2; }
+.gal-tile {
+  position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden;
+  border: 2px solid var(--ink); background: var(--paper-deep); cursor: zoom-in;
+}
+.gal-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--e-out); }
+.gal-tile:hover img { transform: scale(1.04); }
+.gal-cap {
+  position: absolute; left: 0; bottom: 0; max-width: calc(100% - 12px);
+  padding: 6px 10px 5px; background: var(--ink); color: var(--paper);
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; text-align: left;
+}
+body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
+.gal-tile:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 34vw, 240px); }
+}
+@media (prefers-reduced-motion: reduce) { .gal-tile img { transition: none; } .gal-tile:hover img { transform: none; } }
+
 .story { background: var(--paper-deep); padding: clamp(90px, 15vh, 160px) 0; border-block: 2px solid var(--ink); }
 .story-grid {
   display: grid;
@@ -956,7 +1023,7 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 .cinema-media { position: absolute; inset: 0; }
 .cinema-media img {
   width: 100%; height: 118%;
-  object-fit: cover; object-position: center 38%;
+  object-fit: cover; object-position: 45% 38%; /* the charcoal-bun burger stays in view on a phone (4 Dec 2026) */
   will-change: transform;
 }
 .cinema::after {
@@ -1649,13 +1716,55 @@ html.shot-full .cinema { height: 980px; }
       <span class="lm"><span class="l" data-i18n="hero.l1">HUNGRY<em>,</em></span></span>
       <span class="lm"><span class="l l-ind" data-i18n="hero.l2">BRO<em>?</em></span></span>
     </h1>
-    <div class="hero-side">
+    <!-- the recommended dishes, one frame at a time (the owner, 4 Dec 2026): Big Bro first, then the menu's own picks —
+         the two signatures, the must-try and the guests' pick, as in the slideshow under the burger -->
+    <div class="hero-side hero-picks" id="heroPicks" role="region" aria-roledescription="carousel" aria-label="Most recommended" data-i18n-aria="recs.label">
       <figure class="hero-fig frame frame-red">
-        <img id="heroImg" src="media/big-bro.jpg" srcset="media/big-bro-640.jpg 640w, media/big-bro-960.jpg 960w, media/big-bro.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" fetchpriority="high"
-             alt="Big Bro double cheeseburger — two beef patties, melted cheddar and bro sauce in a glossy homemade bun, on a wooden board against a deep red wall"
-             data-i18n-alt="hero.alt">
+        <div class="hero-track" id="heroTrack">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 / 5">
+            <img id="heroImg" src="media/big-bro.jpg" srcset="media/big-bro-640.jpg 640w, media/big-bro-960.jpg 960w, media/big-bro.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" fetchpriority="high"
+                 alt="Big Bro double cheeseburger — two beef patties, melted cheddar and bro sauce in a glossy homemade bun, on a wooden board against a deep red wall"
+                 data-i18n-alt="hero.alt">
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 / 5">
+            <img src="media/hero-burger-bro.jpg" srcset="media/hero-burger-bro-640.jpg 640w, media/hero-burger-bro-960.jpg 960w, media/hero-burger-bro.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
+                 alt="Burger Bro — a patty under melted cheddar, smoked bacon strips and secret sauce in a homemade bun, against a deep red wall"
+                 data-i18n-alt="hero.alt2">
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 / 5">
+            <img src="media/hero-chilli-dog.jpg" srcset="media/hero-chilli-dog-640.jpg 640w, media/hero-chilli-dog-960.jpg 960w, media/hero-chilli-dog.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
+                 alt="Chilli Dog in a red Burger Bro basket — a sausage in a soft bun under melted cheddar and jalapeño slices"
+                 data-i18n-alt="hero.alt3">
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 / 5">
+            <img src="media/hero-cheesy-bacon-dog.jpg" srcset="media/hero-cheesy-bacon-dog-640.jpg 640w, media/hero-cheesy-bacon-dog-960.jpg 960w, media/hero-cheesy-bacon-dog.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
+                 alt="Cheesy Bacon Dog in a red Burger Bro basket — a sausage in a soft bun heaped with crispy bacon bits over cheddar"
+                 data-i18n-alt="hero.alt4">
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 / 5">
+            <img src="media/hero-curly-fries.jpg" srcset="media/hero-curly-fries-640.jpg 640w, media/hero-curly-fries-960.jpg 960w, media/hero-curly-fries.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" loading="lazy"
+                 alt="Curly Fries in a red Burger Bro basket with a pot of creamy dipping sauce"
+                 data-i18n-alt="hero.alt5">
+          </div>
+        </div>
+        <div class="hero-ui">
+          <div class="hero-dots" role="group" aria-label="Choose a dish" data-i18n-aria="recs.dots">
+            <button type="button" class="hero-dot" aria-label="Big Bro" aria-current="true"><i></i></button>
+            <button type="button" class="hero-dot" aria-label="Burger Bro"><i></i></button>
+            <button type="button" class="hero-dot" aria-label="Chilli Dog"><i></i></button>
+            <button type="button" class="hero-dot" aria-label="Cheesy Bacon Dog"><i></i></button>
+            <button type="button" class="hero-dot" aria-label="Curly Fries"><i></i></button>
+          </div>
+          <button type="button" class="hero-arrow" data-hp="prev" aria-label="Previous dish" data-i18n-aria="recs.prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+          <button type="button" class="hero-arrow" data-hp="next" aria-label="Next dish" data-i18n-aria="recs.next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+          <button type="button" class="hero-play mono" aria-pressed="false" data-hp="pause"><span class="recs-play-off" data-i18n="recs.pause">PAUSE</span><span class="recs-play-on" data-i18n="recs.play">PLAY</span></button>
+        </div>
       </figure>
       <p class="hero-cap mono" data-i18n="hero.cap">BIG BRO (BEEF) — ฿200 · DOUBLE PATTY · DOUBLE CHEDDAR · BRO SAUCE</p>
+      <p class="hero-cap mono" data-i18n="hero.cap2" hidden>BURGER BRO — ฿149 · SIGNATURE · SMOKED BACON STRIPS · SECRET SAUCE</p>
+      <p class="hero-cap mono" data-i18n="hero.cap3" hidden>CHILLI DOG — ฿119 · SIGNATURE · CHILLI &amp; MINCED PORK · CHEDDAR · JALAPEÑO</p>
+      <p class="hero-cap mono" data-i18n="hero.cap4" hidden>CHEESY BACON DOG — ฿139 · MUST TRY · BACON BITS · CHEDDAR</p>
+      <p class="hero-cap mono" data-i18n="hero.cap5" hidden>CURLY FRIES — ฿70 · GUESTS' PICK · SEASONED SPIRALS</p>
     </div>
     <div class="hero-foot">
       <p class="hero-sub" data-i18n="hero.sub">Hand-formed patties, buns baked in-house, and a sauce bar that takes tom yum as seriously as thousand island. Rama 9's own burger joint — no ceremony, open late.</p>
@@ -2185,6 +2294,93 @@ html.shot-full .cinema { height: 980px; }
   <div class="mrow-float" id="mrowFloat" aria-hidden="true"><img id="mrowFloatImg" src="" alt=""></div>
 </section>
 
+<!-- ============ GALLERY ============ -->
+<!-- the owner's own photographs from the shop, the artsier ones (the owner, 4 Dec 2026); a photo opens large -->
+<section class="gal" id="gallery" aria-labelledby="galTitle">
+  <div class="container">
+    <header class="gal-head">
+      <h2 class="h2" id="galTitle"><span class="lm"><span class="l" data-i18n="gal.l1">UP CLOSE.</span></span></h2>
+      <p class="gal-note mono" data-i18n="gal.note">OUR OWN PHOTOS · TAP ONE TO SEE IT BIG</p>
+    </header>
+    <ul class="gal-grid">
+      <li class="gal-item gal-big">
+        <button type="button" class="gal-tile" data-full="media/gal-burger-trio.jpg">
+          <img src="media/gal-burger-trio-960.jpg" srcset="media/gal-burger-trio-640.jpg 640w, media/gal-burger-trio-960.jpg 960w, media/gal-burger-trio.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" loading="lazy"
+               alt="Three burgers in Burger Bro paper on a wooden board — one in a charcoal bun — with fries and onion rings behind" data-i18n-alt="gal.a1">
+          <span class="gal-cap mono" data-i18n="gal.c1">Three burgers, one board</span>
+        </button>
+      </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-drip.jpg">
+          <img src="media/gal-drip-960.jpg" srcset="media/gal-drip-640.jpg 640w, media/gal-drip-960.jpg 960w, media/gal-drip.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
+               alt="Close-up of a burger with lettuce and orange sauce dripping down the homemade bun" data-i18n-alt="gal.a2">
+          <span class="gal-cap mono" data-i18n="gal.c2">Built to drip</span>
+        </button>
+      </li>
+      <li class="gal-item gal-tall">
+        <button type="button" class="gal-tile" data-full="media/gal-shake.jpg">
+          <img src="media/gal-shake-960.jpg" srcset="media/gal-shake-640.jpg 640w, media/gal-shake-960.jpg 960w, media/gal-shake.jpg 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="1600" loading="lazy"
+               alt="Chocolate milkshake with whipped cream and chocolate sauce in a Burger Bro cup" data-i18n-alt="gal.a3">
+          <span class="gal-cap mono" data-i18n="gal.c3">Chocolate shake</span>
+        </button>
+      </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-onion-rings.jpg">
+          <img src="media/gal-onion-rings-960.jpg" srcset="media/gal-onion-rings-640.jpg 640w, media/gal-onion-rings-960.jpg 960w, media/gal-onion-rings.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
+               alt="Battered onion rings piled in a basket lined with Burger Bro paper" data-i18n-alt="gal.a4">
+          <span class="gal-cap mono" data-i18n="gal.c4">Onion rings</span>
+        </button>
+      </li>
+      <li class="gal-item gal-wide">
+        <button type="button" class="gal-tile" data-full="media/gal-fish-plate.jpg">
+          <img src="media/gal-fish-plate-960.jpg" srcset="media/gal-fish-plate-640.jpg 640w, media/gal-fish-plate-960.jpg 960w, media/gal-fish-plate.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" loading="lazy"
+               alt="Fried fish with fries, baked beans, a creamy dip and a lemon wedge on Burger Bro paper" data-i18n-alt="gal.a5">
+          <span class="gal-cap mono" data-i18n="gal.c5">Fish &amp; chips, with beans</span>
+        </button>
+      </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-bacon-dog.jpg">
+          <img src="media/gal-bacon-dog-960.jpg" srcset="media/gal-bacon-dog-640.jpg 640w, media/gal-bacon-dog-960.jpg 960w, media/gal-bacon-dog.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
+               alt="Cheesy Bacon Dog — a sausage in a bun covered in crispy bacon bits over cheddar, on Burger Bro paper" data-i18n-alt="gal.a6">
+          <span class="gal-cap mono" data-i18n="gal.c6">Cheesy Bacon Dog</span>
+        </button>
+      </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-croffles.jpg">
+          <img src="media/gal-croffles-960.jpg" srcset="media/gal-croffles-640.jpg 640w, media/gal-croffles-960.jpg 960w, media/gal-croffles.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
+               alt="Croffles on black slates topped with scoops of ice cream, whipped cream and chocolate sauce" data-i18n-alt="gal.a7">
+          <span class="gal-cap mono" data-i18n="gal.c7">Croffles &amp; ice cream</span>
+        </button>
+      </li>
+      <li class="gal-item gal-wide">
+        <button type="button" class="gal-tile" data-full="media/gal-caesar.jpg">
+          <img src="media/gal-caesar-960.jpg" srcset="media/gal-caesar-640.jpg 640w, media/gal-caesar-960.jpg 960w, media/gal-caesar.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" loading="lazy"
+               alt="Caesar salad with croutons and bacon bits in a black bowl, the condiment caddy behind" data-i18n-alt="gal.a8">
+          <span class="gal-cap mono" data-i18n="gal.c8">Caesar salad</span>
+        </button>
+      </li>
+      <li class="gal-item gal-wide">
+        <button type="button" class="gal-tile" data-full="media/gal-diy-steaks.jpg">
+          <img src="media/gal-diy-steaks-960.jpg" srcset="media/gal-diy-steaks-640.jpg 640w, media/gal-diy-steaks-960.jpg 960w, media/gal-diy-steaks.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" loading="lazy"
+               alt="Vacuum-packed pork chops and tenderloin in the shop's chiller, with chalkboard labels" data-i18n-alt="gal.a9">
+          <span class="gal-cap mono" data-i18n="gal.c9">DIY steaks, ready to cook</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>
+<dialog class="rev-lb gal-lb" id="galLb" aria-labelledby="galLbCap">
+  <div class="rev-lb-bar mono">
+    <span id="galLbCap"></span>
+    <button type="button" class="rev-lb-x" id="galLbX" data-i18n="grab.close">Close</button>
+  </div>
+  <img id="galLbImg" src="" alt="">
+  <div class="rev-lb-nav">
+    <button type="button" class="rev-btn" id="galLbPrev" aria-label="Previous photo" data-i18n-aria="a11y.photoPrev">&larr;</button>
+    <button type="button" class="rev-btn" id="galLbNext" aria-label="Next photo" data-i18n-aria="a11y.photoNext">&rarr;</button>
+  </div>
+</dialog>
+
 <!-- ============ STORY ============ -->
 <section class="story" id="story" aria-labelledby="storyTitle">
   <div class="container story-grid">
@@ -2204,10 +2400,10 @@ html.shot-full .cinema { height: 980px; }
       <figcaption class="mono" data-i18n="story.capa">THE RED BUILDING, SOI 49 — YOU CANNOT MISS IT</figcaption>
     </figure>
     <figure class="story-fig-b frame">
-      <img src="media/shop-popcorn.jpg" srcset="media/shop-popcorn-640.jpg 640w, media/shop-popcorn-960.jpg 960w, media/shop-popcorn.jpg 1440w" sizes="(max-width: 900px) 100vw, 30vw" width="1440" height="1920" loading="lazy"
-           alt="Free popcorn on a black plate at a Burger Bro table, with the branded wooden condiment caddy behind"
+      <img src="media/shop-table.jpg" srcset="media/shop-table-640.jpg 640w, media/shop-table-960.jpg 960w, media/shop-table.jpg 1440w" sizes="(max-width: 900px) 100vw, 30vw" width="1440" height="1800" loading="lazy"
+           alt="A Burger Bro table: two burgers in branded paper on a board, onion rings, a milkshake, and the wooden condiment caddy with malt vinegar"
            data-i18n-alt="story.altb">
-      <figcaption class="mono" data-i18n="story.capb">FREE POPCORN — WHILE YOU WAIT, ALWAYS</figcaption>
+      <figcaption class="mono" data-i18n="story.capb">THE CONDIMENT CADDY — MALT VINEGAR ALREADY WAITING</figcaption>
     </figure>
     <figure class="story-fig-c frame">
       <img src="media/shop-booths.jpg" srcset="media/shop-booths-640.jpg 640w, media/shop-booths-960.jpg 960w, media/shop-booths.jpg 1440w" sizes="(max-width: 900px) 100vw, 30vw" width="1440" height="1920" loading="lazy"
@@ -2221,8 +2417,8 @@ html.shot-full .cinema { height: 980px; }
 <!-- ============ CINEMA BREAK ============ -->
 <section class="cinema" aria-label="Late night at Burger Bro" data-i18n-aria="a11y.cinema">
   <figure class="cinema-media">
-    <img src="media/late-night.jpg" srcset="media/late-night-640.jpg 640w, media/late-night-960.jpg 960w, media/late-night.jpg 1440w" sizes="100vw" width="1440" height="1920" loading="lazy"
-         alt="Low angle of a Burger Bro burger under the red ceiling and warm string lights of the shop"
+    <img src="media/late-night.jpg" srcset="media/late-night-640.jpg 640w, media/late-night-960.jpg 960w, media/late-night.jpg 1920w" sizes="100vw" width="1920" height="1440" loading="lazy"
+         alt="A charcoal-bun burger wrapped in Burger Bro paper, lettuce over the patty, with fried sides and a red basket behind"
          data-i18n-alt="break.alt">
   </figure>
   <div class="cinema-copy container">
@@ -2502,9 +2698,17 @@ window.BB_TH = {
   "hero.order": "สั่งเดลิเวอรี",
   "hero.menu": "ดูเมนู",
   "hero.cap": "บิ๊กโบร (เนื้อ) — ฿200 · เนื้อสองชั้น · เชดดาร์สองแผ่น · โบรซอส",
+  "hero.cap2": "เบอร์เกอร์โบร — ฿149 · ซิกเนเจอร์ · เบคอนรมควัน · ซอสสูตรลับ",
+  "hero.cap3": "ชิลลี่ด็อก — ฿119 · ซิกเนเจอร์ · พริก &amp; หมูสับ · เชดดาร์ · ฮาลาเปญโญ",
+  "hero.cap4": "ชีสซี่เบคอนด็อก — ฿139 · ต้องลอง · เบคอนกรอบ · เชดดาร์",
+  "hero.cap5": "เคิร์ลลี่ฟรายส์ — ฿70 · ลูกค้าแนะนำ · เฟรนช์ฟรายส์เกลียวปรุงรส",
   "hero.meta1": "เปิดทุกวัน ตั้งแต่ 11:00<br>ศุกร์ &amp; เสาร์ ถึง 02:00",
   "hero.meta2": "4.4★ TRIPADVISOR<br>฿101–250 ต่อคน",
   "@alt:hero.alt": "บิ๊กโบร ดับเบิลชีสเบอร์เกอร์ — เนื้อวัวสองชั้น เชดดาร์ละลายและโบรซอสในขนมปังโฮมเมดเงา ๆ บนเขียงไม้ หน้าผนังสีแดงเข้ม",
+  "@alt:hero.alt2": "เบอร์เกอร์โบร — เนื้อบดใต้เชดดาร์ละลาย เบคอนรมควันและซอสสูตรลับในขนมปังโฮมเมด หน้าผนังสีแดงเข้ม",
+  "@alt:hero.alt3": "ชิลลี่ด็อกในตะกร้าแดงของเบอร์เกอร์โบร — ไส้กรอกในขนมปังนุ่ม ราดเชดดาร์ละลายและฮาลาเปญโญหั่นแว่น",
+  "@alt:hero.alt4": "ชีสซี่เบคอนด็อกในตะกร้าแดงของเบอร์เกอร์โบร — ไส้กรอกในขนมปังนุ่ม โรยเบคอนกรอบเต็มหน้าบนเชดดาร์",
+  "@alt:hero.alt5": "เคิร์ลลี่ฟรายส์ในตะกร้าแดงของเบอร์เกอร์โบร พร้อมถ้วยซอสจิ้ม",
 
   "mq.1": "เปิดดึก — ศุกร์ &amp; เสาร์ ถึงตี 2",
   "mq.2": "ป๊อปคอร์นฟรีระหว่างรอ",
@@ -2579,6 +2783,27 @@ window.BB_TH = {
   "rail.g8": "อาหารเช้า",
   "menu.photo": "ดูรูป",
   "menu.full": "ดูเมนูทั้งหมด →",
+
+  "gal.l1": "ส่องใกล้ ๆ",
+  "gal.note": "รูปจากร้านเราเอง · แตะรูปเพื่อดูภาพใหญ่",
+  "gal.c1": "เบอร์เกอร์สามชิ้นบนเขียงเดียว",
+  "gal.c2": "ซอสเยิ้มเต็มคำ",
+  "gal.c3": "ช็อกโกแลตเชค",
+  "gal.c4": "หัวหอมทอด",
+  "gal.c5": "ฟิชแอนด์ชิปส์กับถั่วอบ",
+  "gal.c6": "ชีสซี่เบคอนด็อก",
+  "gal.c7": "ครอฟเฟิลกับไอศกรีม",
+  "gal.c8": "ซีซาร์สลัด",
+  "gal.c9": "สเต๊ก DIY พร้อมไปทำเอง",
+  "@alt:gal.a1": "เบอร์เกอร์สามชิ้นในกระดาษห่อของเบอร์เกอร์โบรบนเขียงไม้ หนึ่งชิ้นเป็นขนมปังชาร์โคล ด้านหลังมีเฟรนช์ฟรายส์และหัวหอมทอด",
+  "@alt:gal.a2": "ภาพใกล้ของเบอร์เกอร์ ผักกาดและซอสสีส้มไหลเยิ้มลงขนมปังโฮมเมด",
+  "@alt:gal.a3": "มิลค์เชคช็อกโกแลตกับวิปครีมและซอสช็อกโกแลตในแก้วเบอร์เกอร์โบร",
+  "@alt:gal.a4": "หัวหอมทอดชุบแป้งกองในตะกร้ารองกระดาษเบอร์เกอร์โบร",
+  "@alt:gal.a5": "ปลาทอดกับเฟรนช์ฟรายส์ ถั่วอบ ซอสครีม และมะนาวฝาน บนกระดาษเบอร์เกอร์โบร",
+  "@alt:gal.a6": "ชีสซี่เบคอนด็อก — ไส้กรอกในขนมปังโรยเบคอนกรอบเต็มหน้าบนเชดดาร์ บนกระดาษเบอร์เกอร์โบร",
+  "@alt:gal.a7": "ครอฟเฟิลบนจานหินสีดำ ท็อปด้วยไอศกรีม วิปครีม และซอสช็อกโกแลต",
+  "@alt:gal.a8": "ซีซาร์สลัดกับครูตองและเบคอนกรอบในชามสีดำ ด้านหลังเป็นกล่องเครื่องปรุง",
+  "@alt:gal.a9": "พอร์กช็อปและสันในแพ็กสุญญากาศในตู้แช่ของร้าน พร้อมป้ายกระดานชอล์ก",
 
   "m.b1d": "เนื้อเกรดดี เบคอนรมควัน ซอสสูตรลับ · B P C",
   "m.b2d": "เนื้อสองชั้น เชดดาร์สองแผ่น โบรซอส · B P C",
@@ -2660,16 +2885,16 @@ window.BB_TH = {
   "story.p1": "หลังตึกแดงที่เสียงดังที่สุดในซอย 49 คือบริษัทครอบครัวเงียบ ๆ ชื่อ ซอล์ท แอนด์ ไลท์ — ที่ตัดสินใจเมื่อหลายปีก่อนว่ากรุงเทพฯ ควรได้กินเบอร์เกอร์อเมริกันที่ทำแบบไม่มีทางลัด ร้านสองชั้นพร้อมเบาะบูธ เครื่องป๊อปคอร์นที่หมุนแจกฟรีทั้งวัน และกล่องเครื่องปรุงประจำทุกโต๊ะที่มีมอลต์วิเนการ์รออยู่ก่อนแล้ว",
   "story.p2": "ชั้นล่างหอมกลิ่นเนื้อย่าง ส่วนชั้นบน — พูดจริง ๆ นะ — มีบาร์ชื่ออินโทรเวิร์ต เด็กมาได้ กลุ่มใหญ่มาได้ และไม่มีใครรู้ว่าทำไม มีตู้ไวน์เล็ก ๆ ด้วย ร้านมันเป็นของมันแบบนี้ และถ้าหายไป คนพระราม 9 คงไม่ยอม",
   "story.capa": "ตึกแดง ซอย 49 — ยังไงก็ไม่พลาด",
-  "story.capb": "ป๊อปคอร์นฟรี — ระหว่างรอ เสมอ",
+  "story.capb": "กล่องเครื่องปรุงประจำโต๊ะ — มอลต์วิเนการ์รออยู่แล้ว",
   "story.capc": "บูธข้างล่าง อินโทรเวิร์ตบาร์ข้างบน",
   "@alt:story.alta": "หน้าร้านเบอร์เกอร์โบรสองชั้นสีแดงเข้มบนซอยพระราม 9 ซอย 49 — ตัวอักษร BURGERBRO! สีขาวขนาดใหญ่ ภาพวาดลายซอสแดงขาว ไฟราวและโต๊ะด้านนอก",
-  "@alt:story.altb": "ป๊อปคอร์นฟรีบนจานสีดำที่โต๊ะของเบอร์เกอร์โบร ด้านหลังเป็นกล่องเครื่องปรุงไม้ของร้าน",
+  "@alt:story.altb": "โต๊ะในร้านเบอร์เกอร์โบร: เบอร์เกอร์สองชิ้นในกระดาษห่อของร้านบนเขียง หัวหอมทอด มิลค์เชค และกล่องเครื่องปรุงไม้ที่มีมอลต์วิเนการ์",
   "@alt:story.altc": "เบาะบูธสีแดงในร้านเบอร์เกอร์โบร เมนูกระดานดำเหนือเคาน์เตอร์ และเครื่องป๊อปคอร์นด้านหลัง",
 
   "break.l1": "กลางคืนของที่นี่",
   "break.l2": "หน้าตาแบบนี้",
   "break.meta": "ครัวเปิดถึงดึก · ศุกร์–เสาร์ ถึง 02:00",
-  "@alt:break.alt": "มุมต่ำของเบอร์เกอร์โบรใต้เพดานสีแดงและไฟราวอุ่น ๆ ของร้าน",
+  "@alt:break.alt": "เบอร์เกอร์ขนมปังชาร์โคลในกระดาษห่อของเบอร์เกอร์โบร ผักกาดบนเนื้อ มีของทอดและตะกร้าแดงอยู่ด้านหลัง",
 
   "find.l1": "มาหาเราสิ โบร",
   "find.hours": "เวลาเปิด — พระราม 9",
@@ -2909,7 +3134,7 @@ window.BB_TH = {
      ============================================================ */
   if (!reduceMotion && !shotMode && "IntersectionObserver" in window) {
     [".man-p", ".man-stats li", ".hero-sub", ".hero-cta", ".bro-meta", ".bro-end-copy p", ".bro-end-copy .btn",
-     ".menu-note", ".menu-gtitle", ".menu-foot > *", ".story-copy p", ".cinema-meta",
+     ".menu-note", ".menu-gtitle", ".menu-foot > *", ".gal-note", ".story-copy p", ".cinema-meta",
      ".find-info > *", ".find-map", ".order-copy p", ".order-branch", ".order-cta", ".order-social", ".receipt"
     ].forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el) { el.classList.add("fade-up"); });
@@ -3000,6 +3225,107 @@ window.BB_TH = {
       new IntersectionObserver(function (en) { seen = en[0].isIntersecting; plan(); }, { threshold: 0.35 }).observe(root);
     } else { seen = true; plan(); }
     document.addEventListener("visibilitychange", plan);
+  })();
+
+  /* ============================================================
+     HERO PICKS — the recommended dishes in the hero frame (the owner, 4 Dec 2026)
+     A real sideways scroller (swipe, trackpad, arrows, dots); the caption follows the dish in view. Moves on every
+     5 s while the hero is on screen; stops for a mouse resting on it, a focus inside it, a finger on it, a hidden
+     tab and the reduced-motion setting. Pause stops it for good.
+     ============================================================ */
+  (function () {
+    var root = document.getElementById("heroPicks");
+    if (!root) return;
+    var track = root.querySelector(".hero-track");
+    var slides = [].slice.call(root.querySelectorAll(".hero-slide"));
+    var caps = [].slice.call(root.querySelectorAll(".hero-cap"));
+    var dots = [].slice.call(root.querySelectorAll(".hero-dot"));
+    var playBtn = root.querySelector(".hero-play");
+    var at = 0, timer = 0, seen = true, hold = false, stopped = !!reduceMotion || shotMode, steering = 0;
+    if (playBtn) playBtn.setAttribute("aria-pressed", stopped ? "true" : "false");
+    function mark(i) {
+      at = i;
+      slides.forEach(function (s, k) { s.setAttribute("aria-hidden", k === at ? "false" : "true"); });
+      caps.forEach(function (c, k) { c.hidden = k !== at; });
+      dots.forEach(function (d, k) { if (k === at) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    }
+    function go(i) {
+      i = (i + slides.length) % slides.length;
+      window.clearTimeout(steering);
+      steering = window.setTimeout(function () { steering = 0; }, 900); // the dish asked for wins over the ones scrolled past
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+      mark(i);
+    }
+    function plan() {
+      window.clearTimeout(timer);
+      if (stopped || hold || !seen || document.hidden) return;
+      timer = window.setTimeout(function () { go(at + 1); plan(); }, 5000);
+    }
+    mark(0);
+    var raf = 0;
+    track.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () {
+        raf = 0;
+        if (steering) return;
+        var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        if (i !== at && i >= 0 && i < slides.length) { mark(i); plan(); }
+      });
+    }, { passive: true });
+    window.addEventListener("resize", function () { track.scrollTo({ left: at * track.clientWidth, behavior: "auto" }); });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b || !root.contains(b)) return;
+      if (b.getAttribute("data-hp") === "prev") go(at - 1);
+      else if (b.getAttribute("data-hp") === "next") go(at + 1);
+      else if (b.classList.contains("hero-dot")) go(dots.indexOf(b));
+      else if (b === playBtn) { stopped = !stopped; playBtn.setAttribute("aria-pressed", stopped ? "true" : "false"); }
+      plan();
+    });
+    // only a real mouse resting on it pauses it (a tap on a phone fires a mouseenter that never leaves)
+    root.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hold = true; plan(); } });
+    root.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hold = false; plan(); } });
+    root.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") { hold = true; plan(); } });
+    root.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") { hold = false; plan(); } });
+    root.addEventListener("pointercancel", function (e) { if (e.pointerType !== "mouse") { hold = false; plan(); } });
+    root.addEventListener("focusin", function () { hold = true; plan(); });
+    root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) { hold = false; plan(); } });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { seen = en[0].isIntersecting; plan(); }, { threshold: 0.35 }).observe(root);
+    } else plan();
+    document.addEventListener("visibilitychange", plan);
+  })();
+
+  /* ============================================================
+     GALLERY — the owner's own photographs; a photo opens large (the owner, 4 Dec 2026)
+     ============================================================ */
+  (function () {
+    var tiles = [].slice.call(document.querySelectorAll(".gal-tile"));
+    var lb = document.getElementById("galLb"), img = document.getElementById("galLbImg"), cap = document.getElementById("galLbCap");
+    if (!tiles.length) return;
+    var at = 0;
+    function show(i) {
+      at = (i + tiles.length) % tiles.length;
+      var t = tiles[at];
+      img.src = t.getAttribute("data-full");
+      img.alt = t.querySelector("img").alt;
+      cap.textContent = t.querySelector(".gal-cap").textContent + " · " + (at + 1) + " / " + tiles.length;
+    }
+    tiles.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        if (!lb || !lb.showModal) { window.open(t.getAttribute("data-full"), "_blank", "noopener"); return; }
+        show(i); lb.showModal();
+      });
+    });
+    if (lb && lb.showModal) {
+      document.getElementById("galLbX").addEventListener("click", function () { lb.close(); });
+      document.getElementById("galLbPrev").addEventListener("click", function () { show(at - 1); });
+      document.getElementById("galLbNext").addEventListener("click", function () { show(at + 1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+      lb.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+      /* back to the photo last shown, so a keyboard visitor keeps their place */
+      lb.addEventListener("close", function () { tiles[at].focus(); });
+    }
   })();
 
   /* ============================================================

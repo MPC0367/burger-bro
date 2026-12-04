@@ -494,8 +494,39 @@ body[data-lang="th"] .hero-h { font-size: clamp(56px, 11vw, 160px); line-height:
   transform: rotate(1.6deg);
 }
 .hero-fig { overflow: hidden; border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--red); }
-.hero-fig img { aspect-ratio: 1; object-fit: cover; object-position: 66% 47%; transform: scale(1.22); border: 0; box-shadow: none; }
+/* the recommended dishes as a sideways strip inside the frame (the owner, 4 Dec 2026): swipe or scroll it, or use
+   the arrows and dots; it moves on by itself while the hero is on screen */
+.hero-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.hero-fig img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 0; box-shadow: none; }
 .hero-cap { margin-top: 16px; color: var(--ink-soft); max-width: 46ch; }
+.hero-cap[hidden] { display: none; }
+.hero-fig { position: relative; }
+.hero-ui {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: center; gap: 6px; padding: 30px 10px 10px;
+  background: linear-gradient(180deg, transparent, rgba(20, 8, 5, .58)); pointer-events: none;
+}
+.hero-ui > * { pointer-events: auto; }
+.hero-dots { display: flex; gap: 0; margin-right: auto; }
+.hero-dot { display: grid; place-items: center; width: 24px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero-dot i { display: block; width: 14px; height: 4px; background: rgba(255, 249, 238, .55); transition: background var(--t-hover), width var(--t-hover); }
+.hero-dot[aria-current="true"] i { width: 22px; background: var(--mustard); }
+.hero-dot:hover i { background: var(--white); }
+.hero-arrow {
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 2px solid var(--white);
+  background: rgba(20, 8, 5, .3); color: var(--white); cursor: pointer; transition: background var(--t-hover), color var(--t-hover);
+}
+.hero-arrow svg { width: 16px; height: 16px; }
+.hero-arrow:hover { background: var(--white); color: var(--ink); }
+.hero-play { height: 34px; padding: 0 9px; border: 2px solid rgba(255, 249, 238, .6); background: rgba(20, 8, 5, .3); color: var(--white); font-size: 11px; letter-spacing: .12em; cursor: pointer; }
+.hero-play:hover { border-color: var(--white); }
+.hero-play .recs-play-on, .hero-play[aria-pressed="true"] .recs-play-off { display: none; }
+.hero-play[aria-pressed="true"] .recs-play-on { display: inline; }
+body[data-lang="th"] .hero-play { font-size: 13px; letter-spacing: .02em; }
+.hero-arrow:focus-visible, .hero-dot:focus-visible, .hero-play:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hero-track { scroll-behavior: auto; } }
 .hero-foot {
   grid-column: 1 / 7; grid-row: 3;
   display: flex; flex-direction: column; gap: 30px;
@@ -509,6 +540,9 @@ body[data-lang="th"] .hero-h { font-size: clamp(56px, 11vw, 160px); line-height:
   color: var(--ink-soft); line-height: 1.7;
 }
 .hero-meta-a { grid-column: 7 / 9; }
+/* the photo, its caption and the two meta lines share the right side: keep room for the meta lines under the caption
+   (on a 1024 × 768 window they ran into each other; 4 Dec 2026) */
+.hero-side { margin-bottom: calc(clamp(30px, 6vh, 64px) + 64px); }
 .hero-meta-b { grid-column: 11 / 13; text-align: right; }
 
 /* marquee */
@@ -877,6 +911,39 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 /* ============================================================
    STORY
    ============================================================ */
+/* GALLERY — the owner's own photographs from the shop (4 Dec 2026): a mosaic; a photo opens large */
+.gal { padding: clamp(20px, 4vh, 40px) 0 clamp(90px, 15vh, 160px); }
+.gal-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  border-bottom: 4px solid var(--ink); padding-bottom: 22px; margin-bottom: clamp(22px, 4vh, 40px);
+}
+.gal-note { color: var(--ink-soft); }
+.gal-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 16vw, 250px);
+  grid-auto-flow: dense; gap: clamp(8px, 1.2vw, 16px);
+}
+.gal-big { grid-column: span 2; grid-row: span 2; }
+.gal-tall { grid-row: span 2; }
+.gal-wide { grid-column: span 2; }
+.gal-tile {
+  position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden;
+  border: 2px solid var(--ink); background: var(--paper-deep); cursor: zoom-in;
+}
+.gal-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--e-out); }
+.gal-tile:hover img { transform: scale(1.04); }
+.gal-cap {
+  position: absolute; left: 0; bottom: 0; max-width: calc(100% - 12px);
+  padding: 6px 10px 5px; background: var(--ink); color: var(--paper);
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; text-align: left;
+}
+body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
+.gal-tile:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 34vw, 240px); }
+}
+@media (prefers-reduced-motion: reduce) { .gal-tile img { transition: none; } .gal-tile:hover img { transform: none; } }
+
 .story { background: var(--paper-deep); padding: clamp(90px, 15vh, 160px) 0; border-block: 2px solid var(--ink); }
 .story-grid {
   display: grid;
@@ -899,7 +966,7 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 .cinema-media { position: absolute; inset: 0; }
 .cinema-media img {
   width: 100%; height: 118%;
-  object-fit: cover; object-position: center 38%;
+  object-fit: cover; object-position: 45% 38%; /* the charcoal-bun burger stays in view on a phone (4 Dec 2026) */
   will-change: transform;
 }
 .cinema::after {
