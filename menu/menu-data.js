@@ -49,6 +49,21 @@ window.BB_MENU = {
    "order": 2
   },
   {
+   "id": "pasta",
+   "anchor": "menu-pasta",
+   "title": {
+    "en": "SALADS &amp; PASTA",
+    "th": "สลัด &amp; พาสต้า",
+    "thMissing": false
+   },
+   "rail": {
+    "en": "Salads &amp; pasta",
+    "th": "สลัด &amp; พาสต้า",
+    "thMissing": false
+   },
+   "order": 3
+  },
+  {
    "id": "steak",
    "anchor": "menu-steak",
    "title": {
@@ -61,7 +76,22 @@ window.BB_MENU = {
     "th": "สเต๊ก &amp; เมนูไฟอ่อน",
     "thMissing": false
    },
-   "order": 3
+   "order": 4
+  },
+  {
+   "id": "breakfast",
+   "anchor": "menu-breakfast",
+   "title": {
+    "en": "ALL-DAY BREAKFAST — PATTANAKARN",
+    "th": "อาหารเช้าทั้งวัน — สาขาพัฒนาการ",
+    "thMissing": false
+   },
+   "rail": {
+    "en": "Breakfast",
+    "th": "อาหารเช้า",
+    "thMissing": false
+   },
+   "order": 5
   },
   {
    "id": "drinks",
@@ -76,7 +106,7 @@ window.BB_MENU = {
     "th": "เชค &amp; เครื่องดื่มเย็น ๆ",
     "thMissing": false
    },
-   "order": 4
+   "order": 6
   }
  ],
  "items": [
@@ -438,10 +468,64 @@ window.BB_MENU = {
    }
   },
   {
+   "id": "smash-brother",
+   "key": "b11",
+   "category": "burgers",
+   "order": 10,
+   "name": {
+    "en": "Smash Brother",
+    "th": "Smash Brother",
+    "thMissing": true
+   },
+   "description": {
+    "en": "One smashed patty",
+    "th": "แพตตี้สแมช 1 ชั้น",
+    "thMissing": false
+   },
+   "price": {
+    "en": "159",
+    "th": "159",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": null,
+   "imageAlt": null
+  },
+  {
+   "id": "double-smash-brother",
+   "key": "b12",
+   "category": "burgers",
+   "order": 11,
+   "name": {
+    "en": "Double Smash Brother",
+    "th": "Double Smash Brother",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Two smashed patties",
+    "th": "แพตตี้สแมช 2 ชั้น",
+    "thMissing": false
+   },
+   "price": {
+    "en": "200",
+    "th": "200",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": null,
+   "imageAlt": null
+  },
+  {
    "id": "hot-dog",
    "key": "d1",
    "category": "dogs",
-   "order": 10,
+   "order": 12,
    "name": {
     "en": "Hot Dog",
     "th": "Hot Dog",
@@ -471,7 +555,7 @@ window.BB_MENU = {
    "id": "chilli-dog",
    "key": "d2",
    "category": "dogs",
-   "order": 11,
+   "order": 13,
    "name": {
     "en": "Chilli Dog",
     "th": "Chilli Dog",
@@ -513,7 +597,7 @@ window.BB_MENU = {
    "id": "cheesy-bacon-dog",
    "key": "d3",
    "category": "dogs",
-   "order": 12,
+   "order": 14,
    "name": {
     "en": "Cheesy Bacon Dog",
     "th": "Cheesy Bacon Dog",
@@ -555,7 +639,7 @@ window.BB_MENU = {
    "id": "hawaiian-dog",
    "key": "d4",
    "category": "dogs",
-   "order": 13,
+   "order": 15,
    "name": {
     "en": "Hawaiian Dog",
     "th": "Hawaiian Dog",
@@ -584,10 +668,102 @@ window.BB_MENU = {
    }
   },
   {
+   "id": "salsa-dog",
+   "key": "d5",
+   "category": "dogs",
+   "order": 16,
+   "name": {
+    "en": "Salsa Dog",
+    "th": "Salsa Dog",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Smoked pork sausage, cheddar, homemade salsa, jalapeño",
+    "th": "ไส้กรอกหมูรมควัน เชดดาร์ ซัลซาโฮมเมด ฮาลาเปญโญ",
+    "thMissing": false
+   },
+   "price": {
+    "en": "119",
+    "th": "119",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-salsa-dog-640.jpg",
+   "imageAlt": {
+    "en": "Salsa Dog",
+    "th": "Salsa Dog"
+   }
+  },
+  {
+   "id": "mixed-sausage",
+   "key": "d6",
+   "category": "dogs",
+   "order": 17,
+   "name": {
+    "en": "Mixed Sausage",
+    "th": "Mixed Sausage",
+    "thMissing": true
+   },
+   "description": {
+    "en": "A board of mixed sausages, with dips",
+    "th": "ไส้กรอกรวมบนเขียง พร้อมซอสจิ้ม",
+    "thMissing": false
+   },
+   "price": {
+    "en": "130",
+    "th": "130",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-mixed-sausage-640.jpg",
+   "imageAlt": {
+    "en": "Mixed Sausage",
+    "th": "Mixed Sausage"
+   }
+  },
+  {
+   "id": "sausage-stix",
+   "key": "d7",
+   "category": "dogs",
+   "order": 18,
+   "name": {
+    "en": "Sausage Stix",
+    "th": "Sausage Stix",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Sausage on a stick",
+    "th": "ไส้กรอกเสียบไม้",
+    "thMissing": false
+   },
+   "price": {
+    "en": "39",
+    "th": "39",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-sausage-stix-640.jpg",
+   "imageAlt": {
+    "en": "Sausage Stix",
+    "th": "Sausage Stix"
+   }
+  },
+  {
    "id": "curly-fries",
    "key": "c1",
    "category": "crunchy",
-   "order": 14,
+   "order": 19,
    "name": {
     "en": "Curly Fries",
     "th": "Curly Fries",
@@ -614,10 +790,100 @@ window.BB_MENU = {
    }
   },
   {
+   "id": "french-fries",
+   "key": "c7",
+   "category": "crunchy",
+   "order": 20,
+   "name": {
+    "en": "French Fries",
+    "th": "French Fries",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Classic straight-cut fries",
+    "th": "เฟรนช์ฟรายส์เส้นตรงแบบคลาสสิก",
+    "thMissing": false
+   },
+   "price": {
+    "en": "70",
+    "th": "70",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-french-fries-640.jpg",
+   "imageAlt": {
+    "en": "French Fries",
+    "th": "French Fries"
+   }
+  },
+  {
+   "id": "steak-cut-fries",
+   "key": "c8",
+   "category": "crunchy",
+   "order": 21,
+   "name": {
+    "en": "Steak Cut Fries",
+    "th": "Steak Cut Fries",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Big-cut fries",
+    "th": "เฟรนช์ฟรายส์ชิ้นใหญ่",
+    "thMissing": false
+   },
+   "price": {
+    "en": "79",
+    "th": "79",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-steak-cut-fries-640.jpg",
+   "imageAlt": {
+    "en": "Steak Cut Fries",
+    "th": "Steak Cut Fries"
+   }
+  },
+  {
+   "id": "sweet-potato-fries",
+   "key": "c9",
+   "category": "crunchy",
+   "order": 22,
+   "name": {
+    "en": "Sweet Potato Fries",
+    "th": "Sweet Potato Fries",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Sweet potato, cut and fried",
+    "th": "มันหวานหั่นเส้นทอด",
+    "thMissing": false
+   },
+   "price": {
+    "en": "99",
+    "th": "99",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-sweet-potato-fries-640.jpg",
+   "imageAlt": {
+    "en": "Sweet Potato Fries",
+    "th": "Sweet Potato Fries"
+   }
+  },
+  {
    "id": "onion-rings",
    "key": "c2",
    "category": "crunchy",
-   "order": 15,
+   "order": 23,
    "name": {
     "en": "Onion Rings",
     "th": "Onion Rings",
@@ -647,7 +913,7 @@ window.BB_MENU = {
    "id": "potato-wedges",
    "key": "c3",
    "category": "crunchy",
-   "order": 16,
+   "order": 24,
    "name": {
     "en": "Potato Wedges",
     "th": "Potato Wedges",
@@ -677,7 +943,7 @@ window.BB_MENU = {
    "id": "fried-corn",
    "key": "c4",
    "category": "crunchy",
-   "order": 17,
+   "order": 25,
    "name": {
     "en": "Fried Corn",
     "th": "Fried Corn",
@@ -707,7 +973,7 @@ window.BB_MENU = {
    "id": "chicken-bro",
    "key": "c5",
    "category": "crunchy",
-   "order": 18,
+   "order": 26,
    "name": {
     "en": "Chicken Bro",
     "th": "Chicken Bro",
@@ -736,10 +1002,168 @@ window.BB_MENU = {
    }
   },
   {
+   "id": "chicken-nuggets",
+   "key": "c10",
+   "category": "crunchy",
+   "order": 27,
+   "name": {
+    "en": "Chicken Nuggets",
+    "th": "Chicken Nuggets",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Bite-size chicken nuggets, with dip",
+    "th": "นักเก็ตไก่ชิ้นพอดีคำ พร้อมซอสจิ้ม",
+    "thMissing": false
+   },
+   "price": {
+    "en": "90",
+    "th": "90",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "chicken"
+   ],
+   "tags": [],
+   "image": "media/menu-chicken-nuggets-640.jpg",
+   "imageAlt": {
+    "en": "Chicken Nuggets",
+    "th": "Chicken Nuggets"
+   }
+  },
+  {
+   "id": "cheesy-puffs",
+   "key": "c11",
+   "category": "crunchy",
+   "order": 28,
+   "name": {
+    "en": "Cheesy Puffs",
+    "th": "Cheesy Puffs",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Crisp pastry filled with cheese, with dip",
+    "th": "แป้งทอดกรอบสอดไส้ชีส พร้อมซอสจิ้ม",
+    "thMissing": false
+   },
+   "price": {
+    "en": "80",
+    "th": "80",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-cheesy-puffs-640.jpg",
+   "imageAlt": {
+    "en": "Cheesy Puffs",
+    "th": "Cheesy Puffs"
+   }
+  },
+  {
+   "id": "cheesy-ham",
+   "key": "c12",
+   "category": "crunchy",
+   "order": 29,
+   "name": {
+    "en": "Cheesy Ham",
+    "th": "Cheesy Ham",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Crisp pastry filled with ham and cheese, with dip",
+    "th": "แป้งทอดกรอบสอดไส้แฮมและชีส พร้อมซอสจิ้ม",
+    "thMissing": false
+   },
+   "price": {
+    "en": "99",
+    "th": "99",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-cheesy-ham-640.jpg",
+   "imageAlt": {
+    "en": "Cheesy Ham",
+    "th": "Cheesy Ham"
+   }
+  },
+  {
+   "id": "crispy-fish",
+   "key": "c13",
+   "category": "crunchy",
+   "order": 30,
+   "name": {
+    "en": "Crispy Fish",
+    "th": "Crispy Fish",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Breaded fish strips, with dip",
+    "th": "ปลาชุบเกล็ดขนมปังทอดเป็นชิ้น พร้อมซอสจิ้ม",
+    "thMissing": false
+   },
+   "price": {
+    "en": "100",
+    "th": "100",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "seafood"
+   ],
+   "tags": [],
+   "image": "media/menu-crispy-fish-640.jpg",
+   "imageAlt": {
+    "en": "Crispy Fish",
+    "th": "Crispy Fish"
+   }
+  },
+  {
+   "id": "fish-and-chips",
+   "key": "c14",
+   "category": "crunchy",
+   "order": 31,
+   "name": {
+    "en": "Fish &amp; Chips",
+    "th": "Fish &amp; Chips",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Crispy fried dory with chips",
+    "th": "ปลาดอรี่ทอดกรอบกับมันฝรั่งทอด",
+    "thMissing": false
+   },
+   "price": {
+    "en": "250",
+    "th": "250",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "seafood"
+   ],
+   "tags": [],
+   "image": "media/menu-fish-and-chips-640.jpg",
+   "imageAlt": {
+    "en": "Fish &amp; Chips",
+    "th": "Fish &amp; Chips"
+   }
+  },
+  {
    "id": "lake-toba-fish-and-chips",
    "key": "c6",
    "category": "crunchy",
-   "order": 19,
+   "order": 32,
    "name": {
     "en": "Lake Toba Fish &amp; Chips",
     "th": "Lake Toba Fish &amp; Chips",
@@ -775,10 +1199,194 @@ window.BB_MENU = {
    "imageAlt": null
   },
   {
+   "id": "sauces-to-go",
+   "key": "c15",
+   "category": "crunchy",
+   "order": 33,
+   "name": {
+    "en": "Sauces to Go",
+    "th": "Sauces to Go",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Our house sauces to take home · 5 oz",
+    "th": "ซอสของร้านใส่กลับบ้าน · 5 ออนซ์",
+    "thMissing": false
+   },
+   "price": {
+    "en": "39",
+    "th": "39",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-sauces-640.jpg",
+   "imageAlt": {
+    "en": "Sauces to Go",
+    "th": "Sauces to Go"
+   }
+  },
+  {
+   "id": "bacon-salad",
+   "key": "p1",
+   "category": "pasta",
+   "order": 34,
+   "name": {
+    "en": "Bacon Salad",
+    "th": "Bacon Salad",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Crisp bacon on greens and tomato, with dressing",
+    "th": "เบคอนกรอบบนผักสดและมะเขือเทศ พร้อมน้ำสลัด",
+    "thMissing": false
+   },
+   "price": {
+    "en": "120",
+    "th": "120",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-bacon-salad-640.jpg",
+   "imageAlt": {
+    "en": "Bacon Salad",
+    "th": "Bacon Salad"
+   }
+  },
+  {
+   "id": "caesar-salad",
+   "key": "p2",
+   "category": "pasta",
+   "order": 35,
+   "name": {
+    "en": "Caesar Salad",
+    "th": "Caesar Salad",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Romaine, croutons, Caesar dressing",
+    "th": "ผักคอส ครูตอง น้ำสลัดซีซาร์",
+    "thMissing": false
+   },
+   "price": {
+    "en": "180",
+    "th": "180",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-caesar-salad-640.jpg",
+   "imageAlt": {
+    "en": "Caesar Salad",
+    "th": "Caesar Salad"
+   }
+  },
+  {
+   "id": "spaghetti-bolognese",
+   "key": "p3",
+   "category": "pasta",
+   "order": 36,
+   "name": {
+    "en": "Spaghetti Bolognese",
+    "th": "Spaghetti Bolognese",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Spaghetti topped with bolognese sauce (pork)",
+    "th": "สปาเก็ตตี้ราดซอสโบลองเนส (หมู)",
+    "thMissing": false
+   },
+   "price": {
+    "en": "159",
+    "th": "159",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-bolognese-640.jpg",
+   "imageAlt": {
+    "en": "Spaghetti Bolognese",
+    "th": "Spaghetti Bolognese"
+   }
+  },
+  {
+   "id": "spaghetti-carbonara",
+   "key": "p4",
+   "category": "pasta",
+   "order": 37,
+   "name": {
+    "en": "Spaghetti Carbonara",
+    "th": "Spaghetti Carbonara",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Creamy carbonara sauce",
+    "th": "ซอสคาโบนาร่าครีมมี่",
+    "thMissing": false
+   },
+   "price": {
+    "en": "159",
+    "th": "159",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-carbonara-640.jpg",
+   "imageAlt": {
+    "en": "Spaghetti Carbonara",
+    "th": "Spaghetti Carbonara"
+   }
+  },
+  {
+   "id": "spaghetti-dried-chilli-sausage",
+   "key": "p5",
+   "category": "pasta",
+   "order": 38,
+   "name": {
+    "en": "Spaghetti Dried Chilli Sausage",
+    "th": "Spaghetti Dried Chilli Sausage",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Spaghetti tossed with dried chilli and sausage",
+    "th": "สปาเก็ตตี้ผัดพริกแห้งกับไส้กรอก",
+    "thMissing": false
+   },
+   "price": {
+    "en": "159",
+    "th": "159",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-chilli-sausage-spaghetti-640.jpg",
+   "imageAlt": {
+    "en": "Spaghetti Dried Chilli Sausage",
+    "th": "Spaghetti Dried Chilli Sausage"
+   }
+  },
+  {
    "id": "rib-eye",
    "key": "s1",
    "category": "steak",
-   "order": 20,
+   "order": 39,
    "name": {
     "en": "Rib Eye",
     "th": "Rib Eye",
@@ -810,7 +1418,7 @@ window.BB_MENU = {
    "id": "bbq-pork-ribs",
    "key": "s2",
    "category": "steak",
-   "order": 21,
+   "order": 40,
    "name": {
     "en": "BBQ Pork Ribs",
     "th": "BBQ Pork Ribs",
@@ -842,7 +1450,7 @@ window.BB_MENU = {
    "id": "bb-pork-knuckle",
    "key": "s3",
    "category": "steak",
-   "order": 22,
+   "order": 41,
    "name": {
     "en": "BB Pork Knuckle",
     "th": "BB Pork Knuckle",
@@ -868,10 +1476,298 @@ window.BB_MENU = {
    "imageAlt": null
   },
   {
+   "id": "diy-rib-eye",
+   "key": "s4",
+   "category": "steak",
+   "order": 42,
+   "name": {
+    "en": "DIY Rib-Eye",
+    "th": "DIY Rib-Eye",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Premium Thai-French beef, packed raw to cook at home",
+    "th": "เนื้อวัวไทย-ฝรั่งเศสพรีเมียม แพ็กดิบไปทำเองที่บ้าน",
+    "thMissing": false
+   },
+   "price": {
+    "en": "632",
+    "th": "632",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "beef"
+   ],
+   "tags": [],
+   "image": "media/menu-diy-rib-eye-640.jpg",
+   "imageAlt": {
+    "en": "DIY Rib-Eye",
+    "th": "DIY Rib-Eye"
+   }
+  },
+  {
+   "id": "diy-tenderloin",
+   "key": "s5",
+   "category": "steak",
+   "order": 43,
+   "name": {
+    "en": "DIY Tenderloin",
+    "th": "DIY Tenderloin",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Premium Thai-French beef, packed raw to cook at home · Rama 9",
+    "th": "เนื้อวัวไทย-ฝรั่งเศสพรีเมียม แพ็กดิบไปทำเองที่บ้าน · สาขาพระราม 9",
+    "thMissing": false
+   },
+   "price": {
+    "en": "766",
+    "th": "766",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "beef"
+   ],
+   "tags": [],
+   "image": "media/menu-diy-tenderloin-640.jpg",
+   "imageAlt": {
+    "en": "DIY Tenderloin",
+    "th": "DIY Tenderloin"
+   }
+  },
+  {
+   "id": "diy-pork-chops",
+   "key": "s6",
+   "category": "steak",
+   "order": 44,
+   "name": {
+    "en": "DIY Pork Chops",
+    "th": "DIY Pork Chops",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Premium-grade pork, packed raw to cook at home",
+    "th": "หมูเกรดพรีเมียม แพ็กดิบไปทำเองที่บ้าน",
+    "thMissing": false
+   },
+   "price": {
+    "en": "359",
+    "th": "359",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-diy-pork-chops-640.jpg",
+   "imageAlt": {
+    "en": "DIY Pork Chops",
+    "th": "DIY Pork Chops"
+   }
+  },
+  {
+   "id": "big-breakfast",
+   "key": "a1",
+   "category": "breakfast",
+   "order": 45,
+   "name": {
+    "en": "Big Breakfast",
+    "th": "Big Breakfast",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Scrambled egg, pork sausage, ham, bacon — with a croissant or croffle",
+    "th": "ไข่คน ไส้กรอกหมู แฮม เบคอน — พร้อมครัวซองต์หรือครอฟเฟิล",
+    "thMissing": false
+   },
+   "price": {
+    "en": "159",
+    "th": "159",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-big-breakfast-640.jpg",
+   "imageAlt": {
+    "en": "Big Breakfast",
+    "th": "Big Breakfast"
+   }
+  },
+  {
+   "id": "egg-and-ham-bun",
+   "key": "a2",
+   "category": "breakfast",
+   "order": 46,
+   "name": {
+    "en": "Egg &amp; Ham Bun",
+    "th": "Egg &amp; Ham Bun",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Fried egg, ham, cheddar, homemade thousand island",
+    "th": "ไข่ดาว แฮม เชดดาร์ เทาซันด์ไอส์แลนด์โฮมเมด",
+    "thMissing": false
+   },
+   "price": {
+    "en": "109",
+    "th": "109",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-egg-ham-bun-640.jpg",
+   "imageAlt": {
+    "en": "Egg &amp; Ham Bun",
+    "th": "Egg &amp; Ham Bun"
+   }
+  },
+  {
+   "id": "egg-and-ham-croffle",
+   "key": "a3",
+   "category": "breakfast",
+   "order": 47,
+   "name": {
+    "en": "Egg &amp; Ham Croffle",
+    "th": "Egg &amp; Ham Croffle",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Croffle with fried egg, ham, cheddar, thousand island",
+    "th": "ครอฟเฟิลกับไข่ดาว แฮม เชดดาร์ เทาซันด์ไอส์แลนด์",
+    "thMissing": false
+   },
+   "price": {
+    "en": "119",
+    "th": "119",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-egg-ham-croffle-640.jpg",
+   "imageAlt": {
+    "en": "Egg &amp; Ham Croffle",
+    "th": "Egg &amp; Ham Croffle"
+   }
+  },
+  {
+   "id": "scrambled-bacon-croffle",
+   "key": "a4",
+   "category": "breakfast",
+   "order": 48,
+   "name": {
+    "en": "Scrambled Bacon Croffle",
+    "th": "Scrambled Bacon Croffle",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Croffle with cheddar, scrambled egg, bacon bits",
+    "th": "ครอฟเฟิลกับเชดดาร์ ไข่คน เบคอนกรอบ",
+    "thMissing": false
+   },
+   "price": {
+    "en": "119",
+    "th": "119",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-bacon-croffle-640.jpg",
+   "imageAlt": {
+    "en": "Scrambled Bacon Croffle",
+    "th": "Scrambled Bacon Croffle"
+   }
+  },
+  {
+   "id": "ham-and-cheese-croissant",
+   "key": "a5",
+   "category": "breakfast",
+   "order": 49,
+   "name": {
+    "en": "Ham &amp; Cheese Croissant",
+    "th": "Ham &amp; Cheese Croissant",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Classic croissant filled with ham and cheese",
+    "th": "ครัวซองต์คลาสสิกสอดไส้แฮมและชีส",
+    "thMissing": false
+   },
+   "price": {
+    "en": "129",
+    "th": "129",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-ham-cheese-croissant-640.jpg",
+   "imageAlt": {
+    "en": "Ham &amp; Cheese Croissant",
+    "th": "Ham &amp; Cheese Croissant"
+   }
+  },
+  {
+   "id": "scrambled-dog",
+   "key": "a6",
+   "category": "breakfast",
+   "order": 50,
+   "name": {
+    "en": "Scrambled Dog",
+    "th": "Scrambled Dog",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Smoked pork sausage topped with scrambled egg",
+    "th": "ไส้กรอกหมูรมควันราดไข่คน",
+    "thMissing": false
+   },
+   "price": {
+    "en": "119",
+    "th": "119",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [
+    "pork"
+   ],
+   "tags": [],
+   "image": "media/menu-scrambled-dog-640.jpg",
+   "imageAlt": {
+    "en": "Scrambled Dog",
+    "th": "Scrambled Dog"
+   }
+  },
+  {
    "id": "milkshakes",
    "key": "k1",
    "category": "drinks",
-   "order": 23,
+   "order": 51,
    "name": {
     "en": "Milkshakes",
     "th": "Milkshakes",
@@ -901,7 +1797,7 @@ window.BB_MENU = {
    "id": "root-beer",
    "key": "k2",
    "category": "drinks",
-   "order": 24,
+   "order": 52,
    "name": {
     "en": "Root Beer",
     "th": "Root Beer",
@@ -931,7 +1827,7 @@ window.BB_MENU = {
    "id": "soft-drinks",
    "key": "k3",
    "category": "drinks",
-   "order": 25,
+   "order": 53,
    "name": {
     "en": "Soft Drinks",
     "th": "Soft Drinks",
@@ -958,10 +1854,40 @@ window.BB_MENU = {
    }
   },
   {
+   "id": "mineral-water",
+   "key": "k5",
+   "category": "drinks",
+   "order": 54,
+   "name": {
+    "en": "Mineral Water",
+    "th": "Mineral Water",
+    "thMissing": true
+   },
+   "description": {
+    "en": "In a Burger Bro bottle",
+    "th": "น้ำแร่ในขวดเบอร์เกอร์โบร",
+    "thMissing": false
+   },
+   "price": {
+    "en": "30",
+    "th": "30",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [],
+   "proteins": [],
+   "tags": [],
+   "image": "media/menu-mineral-water-640.jpg",
+   "imageAlt": {
+    "en": "Mineral Water",
+    "th": "Mineral Water"
+   }
+  },
+  {
    "id": "thai-beers",
    "key": "k4",
    "category": "drinks",
-   "order": 26,
+   "order": 55,
    "name": {
     "en": "Thai Beers",
     "th": "Thai Beers",
@@ -1092,11 +2018,29 @@ window.BB_MENU = {
    }
   },
   {
+   "anchor": "menu-pasta",
+   "key": "rail.g7",
+   "label": {
+    "en": "Salads &amp; pasta",
+    "th": "สลัด &amp; พาสต้า",
+    "thMissing": false
+   }
+  },
+  {
    "anchor": "menu-steak",
    "key": "rail.g4",
    "label": {
     "en": "Steak &amp; slow",
     "th": "สเต๊ก &amp; เมนูไฟอ่อน",
+    "thMissing": false
+   }
+  },
+  {
+   "anchor": "menu-breakfast",
+   "key": "rail.g8",
+   "label": {
+    "en": "Breakfast",
+    "th": "อาหารเช้า",
     "thMissing": false
    }
   },

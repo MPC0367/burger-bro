@@ -1652,7 +1652,7 @@ html.shot-full .cinema { height: 980px; }
     <div class="hero-side">
       <figure class="hero-fig frame frame-red">
         <img id="heroImg" src="media/big-bro.jpg" srcset="media/big-bro-640.jpg 640w, media/big-bro-960.jpg 960w, media/big-bro.jpg 1440w" sizes="(max-width: 900px) min(110vw, 525px), 562px" width="1440" height="1440" fetchpriority="high"
-             alt="Big Bro double cheeseburger — two smashed beef patties with lacy seared edges, melted cheddar and bro sauce on a glossy homemade bun, served on Burger Bro wrapper paper"
+             alt="Big Bro double cheeseburger — two beef patties, melted cheddar and bro sauce in a glossy homemade bun, on a wooden board against a deep red wall"
              data-i18n-alt="hero.alt">
       </figure>
       <p class="hero-cap mono" data-i18n="hero.cap">BIG BRO (BEEF) — ฿200 · DOUBLE PATTY · DOUBLE CHEDDAR · BRO SAUCE</p>
@@ -1836,7 +1836,9 @@ html.shot-full .cinema { height: 980px; }
         <li><a href="#menu-burgers" data-i18n="rail.g1">Burgers</a></li>
         <li><a href="#menu-dogs" data-i18n="rail.g2">Sausage Bro!</a></li>
         <li><a href="#menu-crunchy" data-i18n="rail.g3">Crunchy</a></li>
+        <li><a href="#menu-pasta" data-i18n="rail.g7">Salads &amp; pasta</a></li>
         <li><a href="#menu-steak" data-i18n="rail.g4">Steak &amp; slow</a></li>
+        <li><a href="#menu-breakfast" data-i18n="rail.g8">Breakfast</a></li>
         <li><a href="#menu-drinks" data-i18n="rail.g5">Shakes &amp; cold ones</a></li>
         <li><a href="#menu-sets" data-i18n="rail.g6">Value sets</a></li>
       </ul>
@@ -1895,6 +1897,16 @@ html.shot-full .cinema { height: 980px; }
           <span class="mrow-desc" data-i18n="m.b10d">200 g of tender wagyu — a beef lover's heaven</span>
           <span class="mrow-price mono">319</span>
         </li>
+        <li class="mrow" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.b11n">Smash Brother</span></span>
+          <span class="mrow-desc" data-i18n="m.b11d">One smashed patty</span>
+          <span class="mrow-price mono">159</span>
+        </li>
+        <li class="mrow" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.b12n">Double Smash Brother</span></span>
+          <span class="mrow-desc" data-i18n="m.b12d">Two smashed patties</span>
+          <span class="mrow-price mono">200</span>
+        </li>
       </ul>
     </div>
 
@@ -1921,6 +1933,21 @@ html.shot-full .cinema { height: 980px; }
           <span class="mrow-desc" data-i18n="m.d4d">Grilled ham &amp; pineapple, salsa, cheddar, jalapeño</span>
           <span class="mrow-price mono">139</span>
         </li>
+        <li class="mrow" data-img="media/menu-salsa-dog-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.d5n">Salsa Dog</span></span>
+          <span class="mrow-desc" data-i18n="m.d5d">Smoked pork sausage, cheddar, homemade salsa, jalapeño</span>
+          <span class="mrow-price mono">119</span>
+        </li>
+        <li class="mrow" data-img="media/menu-mixed-sausage-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.d6n">Mixed Sausage</span></span>
+          <span class="mrow-desc" data-i18n="m.d6d">A board of mixed sausages, with dips</span>
+          <span class="mrow-price mono">130</span>
+        </li>
+        <li class="mrow" data-img="media/menu-sausage-stix-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.d7n">Sausage Stix</span></span>
+          <span class="mrow-desc" data-i18n="m.d7d">Sausage on a stick</span>
+          <span class="mrow-price mono">39</span>
+        </li>
       </ul>
     </div>
 
@@ -1931,6 +1958,21 @@ html.shot-full .cinema { height: 980px; }
           <span class="mrow-name"><span data-i18n="m.c1n">Curly Fries</span></span>
           <span class="mrow-desc" data-i18n="m.c1d">Seasoned spirals, basket-sized</span>
           <span class="mrow-price mono">70</span>
+        </li>
+        <li class="mrow" data-img="media/menu-french-fries-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.c7n">French Fries</span></span>
+          <span class="mrow-desc" data-i18n="m.c7d">Classic straight-cut fries</span>
+          <span class="mrow-price mono">70</span>
+        </li>
+        <li class="mrow" data-img="media/menu-steak-cut-fries-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.c8n">Steak Cut Fries</span></span>
+          <span class="mrow-desc" data-i18n="m.c8d">Big-cut fries</span>
+          <span class="mrow-price mono">79</span>
+        </li>
+        <li class="mrow" data-img="media/menu-sweet-potato-fries-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.c9n">Sweet Potato Fries</span></span>
+          <span class="mrow-desc" data-i18n="m.c9d">Sweet potato, cut and fried</span>
+          <span class="mrow-price mono">99</span>
         </li>
         <li class="mrow" data-img="media/menu-onion-rings-640.jpg" data-protein="">
           <span class="mrow-name"><span data-i18n="m.c2n">Onion Rings</span></span>
@@ -1952,10 +1994,71 @@ html.shot-full .cinema { height: 980px; }
           <span class="mrow-desc" data-i18n="m.c5d">Fried chicken, house brine</span>
           <span class="mrow-price mono">119</span>
         </li>
+        <li class="mrow" data-img="media/menu-chicken-nuggets-640.jpg" data-protein="chicken">
+          <span class="mrow-name"><span data-i18n="m.c10n">Chicken Nuggets</span></span>
+          <span class="mrow-desc" data-i18n="m.c10d">Bite-size chicken nuggets, with dip</span>
+          <span class="mrow-price mono">90</span>
+        </li>
+        <li class="mrow" data-img="media/menu-cheesy-puffs-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.c11n">Cheesy Puffs</span></span>
+          <span class="mrow-desc" data-i18n="m.c11d">Crisp pastry filled with cheese, with dip</span>
+          <span class="mrow-price mono">80</span>
+        </li>
+        <li class="mrow" data-img="media/menu-cheesy-ham-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.c12n">Cheesy Ham</span></span>
+          <span class="mrow-desc" data-i18n="m.c12d">Crisp pastry filled with ham and cheese, with dip</span>
+          <span class="mrow-price mono">99</span>
+        </li>
+        <li class="mrow" data-img="media/menu-crispy-fish-640.jpg" data-protein="seafood">
+          <span class="mrow-name"><span data-i18n="m.c13n">Crispy Fish</span></span>
+          <span class="mrow-desc" data-i18n="m.c13d">Breaded fish strips, with dip</span>
+          <span class="mrow-price mono">100</span>
+        </li>
+        <li class="mrow" data-img="media/menu-fish-and-chips-640.jpg" data-protein="seafood">
+          <span class="mrow-name"><span data-i18n="m.c14n">Fish &amp; Chips</span></span>
+          <span class="mrow-desc" data-i18n="m.c14d">Crispy fried dory with chips</span>
+          <span class="mrow-price mono">250</span>
+        </li>
         <li class="mrow" data-protein="seafood">
           <span class="mrow-name"><span data-i18n="m.c6n">Lake Toba Fish &amp; Chips</span><i class="tag" data-i18n="tag.try">MUST TRY</i></span>
           <span class="mrow-desc" data-i18n="m.c6d">The big one — for the table</span>
           <span class="mrow-price mono">300</span>
+        </li>
+        <li class="mrow" data-img="media/menu-sauces-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.c15n">Sauces to Go</span></span>
+          <span class="mrow-desc" data-i18n="m.c15d">Our house sauces to take home · 5 oz</span>
+          <span class="mrow-price mono">39</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="menu-group" id="menu-pasta" data-group="pasta">
+      <h3 class="menu-gtitle mono" data-i18n="menu.g6">SALADS &amp; PASTA</h3>
+      <ul class="menu-list">
+        <li class="mrow" data-img="media/menu-bacon-salad-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.p1n">Bacon Salad</span></span>
+          <span class="mrow-desc" data-i18n="m.p1d">Crisp bacon on greens and tomato, with dressing</span>
+          <span class="mrow-price mono">120</span>
+        </li>
+        <li class="mrow" data-img="media/menu-caesar-salad-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.p2n">Caesar Salad</span></span>
+          <span class="mrow-desc" data-i18n="m.p2d">Romaine, croutons, Caesar dressing</span>
+          <span class="mrow-price mono">180</span>
+        </li>
+        <li class="mrow" data-img="media/menu-bolognese-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.p3n">Spaghetti Bolognese</span></span>
+          <span class="mrow-desc" data-i18n="m.p3d">Spaghetti topped with bolognese sauce (pork)</span>
+          <span class="mrow-price mono">159</span>
+        </li>
+        <li class="mrow" data-img="media/menu-carbonara-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.p4n">Spaghetti Carbonara</span></span>
+          <span class="mrow-desc" data-i18n="m.p4d">Creamy carbonara sauce</span>
+          <span class="mrow-price mono">159</span>
+        </li>
+        <li class="mrow" data-img="media/menu-chilli-sausage-spaghetti-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.p5n">Spaghetti Dried Chilli Sausage</span></span>
+          <span class="mrow-desc" data-i18n="m.p5d">Spaghetti tossed with dried chilli and sausage</span>
+          <span class="mrow-price mono">159</span>
         </li>
       </ul>
     </div>
@@ -1978,6 +2081,57 @@ html.shot-full .cinema { height: 980px; }
           <span class="mrow-desc" data-i18n="m.s3d">Crackling on, bring friends</span>
           <span class="mrow-price mono">450</span>
         </li>
+        <li class="mrow" data-img="media/menu-diy-rib-eye-640.jpg" data-protein="beef">
+          <span class="mrow-name"><span data-i18n="m.s4n">DIY Rib-Eye</span></span>
+          <span class="mrow-desc" data-i18n="m.s4d">Premium Thai-French beef, packed raw to cook at home</span>
+          <span class="mrow-price mono">632</span>
+        </li>
+        <li class="mrow" data-img="media/menu-diy-tenderloin-640.jpg" data-protein="beef">
+          <span class="mrow-name"><span data-i18n="m.s5n">DIY Tenderloin</span></span>
+          <span class="mrow-desc" data-i18n="m.s5d">Premium Thai-French beef, packed raw to cook at home · Rama 9</span>
+          <span class="mrow-price mono">766</span>
+        </li>
+        <li class="mrow" data-img="media/menu-diy-pork-chops-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.s6n">DIY Pork Chops</span></span>
+          <span class="mrow-desc" data-i18n="m.s6d">Premium-grade pork, packed raw to cook at home</span>
+          <span class="mrow-price mono">359</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="menu-group" id="menu-breakfast" data-group="breakfast">
+      <h3 class="menu-gtitle mono" data-i18n="menu.g7">ALL-DAY BREAKFAST — PATTANAKARN</h3>
+      <ul class="menu-list">
+        <li class="mrow" data-img="media/menu-big-breakfast-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.a1n">Big Breakfast</span></span>
+          <span class="mrow-desc" data-i18n="m.a1d">Scrambled egg, pork sausage, ham, bacon — with a croissant or croffle</span>
+          <span class="mrow-price mono">159</span>
+        </li>
+        <li class="mrow" data-img="media/menu-egg-ham-bun-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.a2n">Egg &amp; Ham Bun</span></span>
+          <span class="mrow-desc" data-i18n="m.a2d">Fried egg, ham, cheddar, homemade thousand island</span>
+          <span class="mrow-price mono">109</span>
+        </li>
+        <li class="mrow" data-img="media/menu-egg-ham-croffle-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.a3n">Egg &amp; Ham Croffle</span></span>
+          <span class="mrow-desc" data-i18n="m.a3d">Croffle with fried egg, ham, cheddar, thousand island</span>
+          <span class="mrow-price mono">119</span>
+        </li>
+        <li class="mrow" data-img="media/menu-bacon-croffle-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.a4n">Scrambled Bacon Croffle</span></span>
+          <span class="mrow-desc" data-i18n="m.a4d">Croffle with cheddar, scrambled egg, bacon bits</span>
+          <span class="mrow-price mono">119</span>
+        </li>
+        <li class="mrow" data-img="media/menu-ham-cheese-croissant-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.a5n">Ham &amp; Cheese Croissant</span></span>
+          <span class="mrow-desc" data-i18n="m.a5d">Classic croissant filled with ham and cheese</span>
+          <span class="mrow-price mono">129</span>
+        </li>
+        <li class="mrow" data-img="media/menu-scrambled-dog-640.jpg" data-protein="pork">
+          <span class="mrow-name"><span data-i18n="m.a6n">Scrambled Dog</span></span>
+          <span class="mrow-desc" data-i18n="m.a6d">Smoked pork sausage topped with scrambled egg</span>
+          <span class="mrow-price mono">119</span>
+        </li>
       </ul>
     </div>
 
@@ -1998,6 +2152,11 @@ html.shot-full .cinema { height: 980px; }
           <span class="mrow-name"><span data-i18n="m.k3n">Soft Drinks</span></span>
           <span class="mrow-desc" data-i18n="m.k3d">Coke, Coke Zero, Sprite, Fanta — large / jumbo</span>
           <span class="mrow-price mono">40/55</span>
+        </li>
+        <li class="mrow" data-img="media/menu-mineral-water-640.jpg" data-protein="">
+          <span class="mrow-name"><span data-i18n="m.k5n">Mineral Water</span></span>
+          <span class="mrow-desc" data-i18n="m.k5d">In a Burger Bro bottle</span>
+          <span class="mrow-price mono">30</span>
         </li>
         <li class="mrow" data-protein="">
           <span class="mrow-name"><span data-i18n="m.k4n">Thai Beers</span></span>
@@ -2345,7 +2504,7 @@ window.BB_TH = {
   "hero.cap": "บิ๊กโบร (เนื้อ) — ฿200 · เนื้อสองชั้น · เชดดาร์สองแผ่น · โบรซอส",
   "hero.meta1": "เปิดทุกวัน ตั้งแต่ 11:00<br>ศุกร์ &amp; เสาร์ ถึง 02:00",
   "hero.meta2": "4.4★ TRIPADVISOR<br>฿101–250 ต่อคน",
-  "@alt:hero.alt": "บิ๊กโบร ดับเบิลชีสเบอร์เกอร์ — เนื้อบดย่างขอบกรอบสองชั้น เชดดาร์ละลายและโบรซอสในขนมปังโฮมเมดเงา ๆ บนกระดาษห่อของเบอร์เกอร์โบร",
+  "@alt:hero.alt": "บิ๊กโบร ดับเบิลชีสเบอร์เกอร์ — เนื้อวัวสองชั้น เชดดาร์ละลายและโบรซอสในขนมปังโฮมเมดเงา ๆ บนเขียงไม้ หน้าผนังสีแดงเข้ม",
 
   "mq.1": "เปิดดึก — ศุกร์ &amp; เสาร์ ถึงตี 2",
   "mq.2": "ป๊อปคอร์นฟรีระหว่างรอ",
@@ -2408,12 +2567,16 @@ window.BB_TH = {
   "menu.g3": "ของกรอบ",
   "menu.g4": "สเต๊ก &amp; เมนูไฟอ่อน",
   "menu.g5": "เชค &amp; เครื่องดื่มเย็น ๆ",
+  "menu.g6": "สลัด &amp; พาสต้า",
+  "menu.g7": "อาหารเช้าทั้งวัน — สาขาพัฒนาการ",
   "rail.g1": "เบอร์เกอร์",
   "rail.g2": "ซอสเซจโบร!",
   "rail.g3": "ของกรอบ",
   "rail.g4": "สเต๊ก &amp; เมนูไฟอ่อน",
   "rail.g5": "เชค &amp; เครื่องดื่มเย็น ๆ",
   "rail.g6": "ชุดคุ้มค่า",
+  "rail.g7": "สลัด &amp; พาสต้า",
+  "rail.g8": "อาหารเช้า",
   "menu.photo": "ดูรูป",
   "menu.full": "ดูเมนูทั้งหมด →",
 
@@ -2427,11 +2590,16 @@ window.BB_TH = {
   "m.b8d": "เนื้อแพลนต์เบส ซอสเผ็ดอมเปรี้ยว",
   "m.b9d": "เนื้อแองกัส USDA ในขนมปังชาร์โคล ซอสโบรเผ็ด",
   "m.b10d": "วากิว 200 กรัม — สวรรค์ของคนรักเนื้อ",
+  "m.b11d": "แพตตี้สแมช 1 ชั้น",
+  "m.b12d": "แพตตี้สแมช 2 ชั้น",
 
   "m.d1d": "ไส้กรอกรมควันในขนมปังโฮมเมด",
   "m.d2d": "พริก &amp; หมูสับ เชดดาร์ ฮาลาเปญโญ",
   "m.d3d": "หอมหัวใหญ่คาราเมล เบคอนกรอบ เชดดาร์",
   "m.d4d": "แฮมย่าง &amp; สับปะรด ซัลซา เชดดาร์ ฮาลาเปญโญ",
+  "m.d5d": "ไส้กรอกหมูรมควัน เชดดาร์ ซัลซาโฮมเมด ฮาลาเปญโญ",
+  "m.d6d": "ไส้กรอกรวมบนเขียง พร้อมซอสจิ้ม",
+  "m.d7d": "ไส้กรอกเสียบไม้",
 
   "m.c1d": "เฟรนช์ฟรายส์เกลียวปรุงรส เต็มตะกร้า",
   "m.c2d": "ทอดสดตอนสั่ง ยังร้อนฉ่า",
@@ -2439,16 +2607,42 @@ window.BB_TH = {
   "m.c4d": "ข้าวโพดหวานทอดกรอบ",
   "m.c5d": "ไก่ทอด หมักน้ำเกลือสูตรร้าน",
   "m.c6d": "จานใหญ่ — สำหรับทั้งโต๊ะ",
+  "m.c7d": "เฟรนช์ฟรายส์เส้นตรงแบบคลาสสิก",
+  "m.c8d": "เฟรนช์ฟรายส์ชิ้นใหญ่",
+  "m.c9d": "มันหวานหั่นเส้นทอด",
+  "m.c10d": "นักเก็ตไก่ชิ้นพอดีคำ พร้อมซอสจิ้ม",
+  "m.c11d": "แป้งทอดกรอบสอดไส้ชีส พร้อมซอสจิ้ม",
+  "m.c12d": "แป้งทอดกรอบสอดไส้แฮมและชีส พร้อมซอสจิ้ม",
+  "m.c13d": "ปลาชุบเกล็ดขนมปังทอดเป็นชิ้น พร้อมซอสจิ้ม",
+  "m.c14d": "ปลาดอรี่ทอดกรอบกับมันฝรั่งทอด",
+  "m.c15d": "ซอสของร้านใส่กลับบ้าน · 5 ออนซ์",
+
+  "m.p1d": "เบคอนกรอบบนผักสดและมะเขือเทศ พร้อมน้ำสลัด",
+  "m.p2d": "ผักคอส ครูตอง น้ำสลัดซีซาร์",
+  "m.p3d": "สปาเก็ตตี้ราดซอสโบลองเนส (หมู)",
+  "m.p4d": "ซอสคาโบนาร่าครีมมี่",
+  "m.p5d": "สปาเก็ตตี้ผัดพริกแห้งกับไส้กรอก",
 
   "m.s1d": "250–350 กรัม คิดตามน้ำหนัก · ซอสเกรวี แชมปิญอง หรือพริกไทยดำ",
   "m.s1p": "ตามน้ำหนัก",
   "m.s2d": "ย่างไฟอ่อน ช้า ๆ ซอสเหนียวเคลือบ",
   "m.s3d": "หนังกรอบ ชวนเพื่อนมาช่วยกัน",
+  "m.s4d": "เนื้อวัวไทย-ฝรั่งเศสพรีเมียม แพ็กดิบไปทำเองที่บ้าน",
+  "m.s5d": "เนื้อวัวไทย-ฝรั่งเศสพรีเมียม แพ็กดิบไปทำเองที่บ้าน · สาขาพระราม 9",
+  "m.s6d": "หมูเกรดพรีเมียม แพ็กดิบไปทำเองที่บ้าน",
+
+  "m.a1d": "ไข่คน ไส้กรอกหมู แฮม เบคอน — พร้อมครัวซองต์หรือครอฟเฟิล",
+  "m.a2d": "ไข่ดาว แฮม เชดดาร์ เทาซันด์ไอส์แลนด์โฮมเมด",
+  "m.a3d": "ครอฟเฟิลกับไข่ดาว แฮม เชดดาร์ เทาซันด์ไอส์แลนด์",
+  "m.a4d": "ครอฟเฟิลกับเชดดาร์ ไข่คน เบคอนกรอบ",
+  "m.a5d": "ครัวซองต์คลาสสิกสอดไส้แฮมและชีส",
+  "m.a6d": "ไส้กรอกหมูรมควันราดไข่คน",
 
   "m.k1d": "วานิลลา · ช็อกโกแลต · สตรอว์เบอร์รี — วิปหรือไม่วิปก็ได้",
   "m.k2d": "โซดาที่ถูกต้องของเบอร์เกอร์",
   "m.k3d": "โค้ก โค้กซีโร่ สไปรท์ แฟนต้า — แก้วใหญ่ / จัมโบ้",
   "m.k4d": "ลีโอ 59 · สิงห์ 65 · ไฮเนเก้นสด 60",
+  "m.k5d": "น้ำแร่ในขวดเบอร์เกอร์โบร",
 
   "tag.sig": "ซิกเนเจอร์",
   "tag.bkk": "กรุงเทพฯ แท้ ๆ",
