@@ -351,7 +351,7 @@ const VIEWS = {
     ${!run ? `<p>${esc(t("verifyingScore"))}</p>` : run.state === "rejected" ? `<p class="bba-err">${esc(t("rejected"))}</p>` : `
       <p class="bba-lab">${esc(t("finalScore"))}</p><p class="bba-score">${fmt(run.result.score)}</p>
       <p class="bba-mono">${esc(t("verified"))} · ${esc(t("level"))} ${run.result.level} · ${run.result.lines} ${esc(t("lines"))}</p>
-      ${run.reward && run.reward.coupon ? `<div class="bba-card bba-won"><p class="bba-h2">${esc(t("couponWon", { benefit: pick(run.reward.coupon, "benefit") }))}</p><p>${esc(t("couponWonLead"))}</p>
+      ${(run.wheels || []).length ? "" : run.reward && run.reward.coupon ? `<div class="bba-card bba-won"><p class="bba-h2">${esc(t("couponWon", { benefit: pick(run.reward.coupon, "benefit") }))}</p><p>${esc(t("couponWonLead"))}</p>
         ${isGuest() ? `<p class="bba-fine">${esc(t("couponWonGuest"))}</p>` : ""}<p><button type="button" class="bba-btn bba-mustard" data-act="toWallet">${esc(t("viewCoupon"))}</button></p></div>`
         : run.reward ? `<p class="bba-mono">${esc(t("goal", { benefit: pick(run.reward, "benefit") }))}</p>` : ""}
       ${wheelsBox(run)}
@@ -699,13 +699,14 @@ function hud(h) {
   hud.last = h.score;
   set("score", fmt(h.score)); set("score2", fmt(h.score));
   set("level", h.level); set("level2", h.level);
-  set("lines", t("linesOf", { n: h.lines, m: h.target })); set("lines2", t("linesOf", { n: h.lines, m: h.target }));
+  const linesTxt = h.nextAt ? t("nextAt", { m: fmt(h.nextAt) }) : t("linesOf", { n: h.lines, m: h.target });
+  set("lines", linesTxt); set("lines2", linesTxt);
   const p = m.querySelector('[data-hud="prog"]'); if (p) p.style.transform = `scaleX(${h.progress.toFixed(3)})`;
   set("runlab", reward() ? "" : state.run && state.run.choice === "continue" ? t("runKeep") : t("runLevel1"));
   const rw = state.run && state.run.reward;
   if (rw) {
     const score = h.score || 0, ws = rw.wheels || [];
-    const l1 = !!rw.coupon || (h.lines || 0) >= (rw.lines || 5);
+    const l1 = !!rw.coupon || !!h.l1; // Level 1 cleared, by lines or (bb-6) by points
     const next = ws.find((w) => score < w.score);
     let txt, done = false;
     if (!l1) txt = t("goal", { benefit: pick(rw, "benefit") });

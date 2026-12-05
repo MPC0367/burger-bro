@@ -18,8 +18,12 @@
 // level 1 falls a row every 0.7 s, ×0.85 a level (level 3 0.5 s, level 5 0.37 s), never faster than 4 ticks;
 // a new level every 7 lines (was 10); lines pay 150/400/700/1100 × level (was 100/300/500/800); 40 ticks to slide
 // a landed block (was 30). About 15 lines reach 5,000 and 20 lines reach 8,000 (was about 19 and 27).
-export const RULES_VERSION = "bb-5";
-const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 } };
+// bb-6 (5 Dec 2026, the owner: "level up every 2000 points", "reduce the speed ... drastically as each level
+// progresses"): a new level every 2,000 points (line and drop points), Level 1 cleared at 2,000 points; level 1 a row
+// every 0.7 s and only ×0.95 a level (level 5 0.57 s, level 10 0.45 s), never faster than 8 ticks. Line scores and the
+// slide time as bb-5.
+export const RULES_VERSION = "bb-6";
+const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 } };
 export const KNOWN_RULES = Object.freeze(Object.keys(GRAVITY));
 
 export const RULES = Object.freeze({
@@ -109,6 +113,18 @@ export function linesForNextLevel(level, rules = RULES_VERSION) {
 export // Per-rules extras (bb-5 on); older rules fall back to the shared RULES, so their replays never change.
 function perLevelOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).perLevel || 10; }
 function lineScoresOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).lineScores || RULES.lineScores; }
+// bb-6 on: the level comes from the score (a new level every levelScore points), and Level 1 is cleared at levelScore.
+export function levelScoreOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).levelScore || 0; }
+function scoreLevel(st) {
+  const lv = 1 + Math.floor(st.score / levelScoreOf(st.rules));
+  if (lv > st.level) st.level = lv;
+  if (!st.milestoneReached && st.level >= 2) {
+    st.milestoneReached = true;
+    st.milestone = { tick: st.tick, score: st.score, lines: st.lines, level: st.level };
+    st.phase = "milestone";
+    st.events.push({ type: "milestone" });
+  }
+}
 function lockDelayOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).lockDelay || RULES.lockDelayTicks; }
 function gravityTicks(level, rules = RULES_VERSION) {
   const g = GRAVITY[rules] || GRAVITY[RULES_VERSION];
@@ -247,15 +263,16 @@ function lock(st) {
     st.score += lineScoresOf(st.rules)[full.length] * st.level;
     const before = st.lines;
     st.lines += full.length;
-    st.level = levelForLines(st.lines, st.rules);
+    if (!levelScoreOf(st.rules)) st.level = levelForLines(st.lines, st.rules);
     st.events.push({ type: "clear", rows: full, n: full.length });
-    if (!st.milestoneReached && before < RULES.milestoneLines && st.lines >= RULES.milestoneLines) {
+    if (!levelScoreOf(st.rules) && !st.milestoneReached && before < RULES.milestoneLines && st.lines >= RULES.milestoneLines) {
       st.milestoneReached = true;
       st.milestone = { tick: st.tick, score: st.score, lines: st.lines, level: st.level };
       st.phase = "milestone";
       st.events.push({ type: "milestone" });
     }
   }
+  if (levelScoreOf(st.rules)) scoreLevel(st); // line and drop points both count
   st.events.push({ type: "lock", t: type });
   if (allHidden && !full.length) { endGame(st, "lock_out"); return; }
   st.holdUsed = false;

@@ -1,6 +1,6 @@
 // One run of Block Party in the browser: the fixed-step loop, keyboard and touch input
 // (recorded as timed inputs), drawing, and checkpoints to the server, which replays them.
-import { createGame, applyInput, step, resume, replay, digest, previewQueue, linesForNextLevel, INPUT, RULES } from "./engine.js";
+import { createGame, applyInput, step, resume, replay, digest, previewQueue, linesForNextLevel, levelScoreOf, INPUT, RULES } from "./engine.js";
 import { sizeCanvas, drawBoard, drawPreview, LIP } from "./render.js";
 import { api, ApiError } from "./api.js";
 import { sfx, music, setAudioEnabled } from "./sound.js";
@@ -234,11 +234,13 @@ export class Game {
 
   hud() {
     const st = this.st;
-    const target = linesForNextLevel(st.level, st.rules);
-    const from = st.level <= 1 ? 0 : linesForNextLevel(st.level - 1, st.rules);
+    const per = levelScoreOf(st.rules); // bb-6 on: levels by points
+    const target = per ? st.level * per : linesForNextLevel(st.level, st.rules);
+    const from = per ? (st.level - 1) * per : st.level <= 1 ? 0 : linesForNextLevel(st.level - 1, st.rules);
+    const have = per ? st.score : st.lines;
     return {
-      score: st.score, level: st.level, lines: st.lines, target,
-      progress: Math.max(0, Math.min(1, (st.lines - from) / (target - from))),
+      score: st.score, level: st.level, lines: st.lines, target, nextAt: per ? target : null, l1: !!st.milestoneReached,
+      progress: Math.max(0, Math.min(1, (have - from) / (target - from))),
       next: previewQueue(st, 3), hold: st.hold, holdUsed: st.holdUsed, phase: st.phase,
     };
   }
