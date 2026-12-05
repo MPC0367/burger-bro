@@ -9,7 +9,8 @@ const VIS = RULES.visibleRows;
 // The spawn rows, drawn as a dark lip above the playfield (5 Dec 2026). A new block starts with its top row in them, so
 // until then a block turned near the top showed with squares missing (an L looked like a flat bar), as if it could not
 // turn every way. Drawing only: the rules, and so the server's replay, are unchanged.
-export const LIP = HID;
+// Taken out again the same day (the owner, 5 Dec 2026: no black box above the board), so LIP is 0 rows.
+export const LIP = 0;
 
 // One look per shape. Value, pattern and outline differ as well as hue, so the
 // pieces stay distinguishable without colour.
