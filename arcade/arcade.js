@@ -549,7 +549,8 @@ const actions = {
   async spinTier(b) {
     const run = state.overRun;
     const tier = b && b.dataset.tier;
-    if (!run || !tier) return;
+    if (!run || !tier || this.spinBusy) return; // the wheel and its button both spin: one press only
+    this.spinBusy = true; setTimeout(() => (this.spinBusy = false), 4000);
     main().querySelectorAll("[data-act=spinTier]").forEach((x) => (x.disabled = true));
     try {
       const r = await api("POST", `runs/${run.id}/spin`, { tier });
@@ -574,16 +575,20 @@ const actions = {
   },
 };
 
-// The wheels this finished run reached: a Spin button each, or what it won, or why not.
+// The wheels this finished run reached: the wheel itself, ready to spin (the owner, 5 Dec 2026: show the wheel
+// right away, not only a button), or what it won, or why not. Spinning goes to the wheel view, which looks the same.
 function wheelsBox(run) {
   const ws = (run && run.wheels) || [];
   if (!ws.length) return "";
   const card = (w) => {
     const name = t("wheelName", { n: fmt(w.score) });
+    const ready = !w.spin && !w.blocked && w.wheel && (w.wheel.segments || []).length;
     const body = w.spin ? `<p class="bba-prize">${esc(t("wheelWon", { benefit: pick(w.spin.coupon, "benefit") }))}</p>`
       : w.blocked ? `<p class="bba-note" role="note">${esc(t("wheelBlocked_" + w.blocked))}</p>`
+      : ready ? `<div class="bba-wheel-box bba-wheel-ready" data-act="spinTier" data-tier="${esc(w.tier)}" aria-hidden="true">${wheelFrame()}<div class="bba-wspin">${wheelSvg({ wheel: w.wheel })}</div><div class="bba-wgloss"></div><div class="bba-whub"><span>BURGER</span><b>BRO!</b></div><div class="bba-flapper"></div></div>
+        <button type="button" class="bba-btn bba-red bba-wide bba-spin-go" data-act="spinTier" data-tier="${esc(w.tier)}" aria-label="${esc(t("spinNow", { n: fmt(w.score) }))}" data-autofocus>${esc(t("spinGo"))}</button>`
       : `<button type="button" class="bba-btn bba-mustard bba-wide" data-act="spinTier" data-tier="${esc(w.tier)}">${esc(t("spinNow", { n: fmt(w.score) }))}</button>`;
-    return `<div class="bba-card bba-opt"><p class="bba-kick">${esc(name)}</p>${body}</div>`;
+    return `<div class="bba-card bba-opt${ready ? " bba-wheelnow" : ""}"><p class="bba-kick">${esc(name)}</p>${body}</div>`;
   };
   return `<div class="bba-wheels"><h2 class="bba-h3">${esc(t("wheelsTitle"))}</h2><div class="bba-choices">${ws.map(card).join("")}</div>
     <p class="bba-fine">${esc(t("wheelOnce"))}</p><div class="bba-msg"></div></div>`;

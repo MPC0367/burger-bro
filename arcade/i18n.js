@@ -33,7 +33,7 @@ export const STR = {
     keys: "Keys: ← → move · ↓ soft drop · ↑ or X rotate · Z rotate back · Space hard drop · C hold · P or Esc pause",
     signOut: "Sign out",
     // game
-    player: "Player", score: "Score", level: "Level", linesOf: "{n} / {m} lines", nextAt: "Next level at {m}", lines: "Lines",
+    player: "Player", score: "Score", level: "Level", linesOf: "{n} / {m} lines", nextAt: "Next level at {m}", spinGo: "Spin!", lines: "Lines",
     next: "Next", hold: "Hold", pause: "Pause", resumeGame: "Resume", paused: "Paused", sound: "Sound", on: "On", off: "Off",
     pop1: "Nice!", pop2: "Double stack!", pop3: "Triple stack!", pop4: "BIG BRO!", popCombo: "Combo ×{n}", popLevel: "Level {n}!", popFaster: "Faster!",
     endRun: "End run", endRunQ: "End this run? Your score so far is saved.", keepPlaying: "Keep playing",
@@ -176,7 +176,7 @@ export const STR = {
     howToBody: "เคลียร์ให้ครบ 5 แถวเพื่อผ่านเลเวล 1 จากนั้นเลือก: หมุนวงล้อรับคูปอง หรือเล่นต่อเพื่อลุ้นท็อป 3 ประจำสัปดาห์ ทุกแต้มที่ตรวจแล้วจะบันทึกในประวัติของคุณ",
     keys: "ปุ่ม: ← → ขยับ · ↓ ลงเร็ว · ↑ หรือ X หมุน · Z หมุนกลับ · Space ทิ้งลงทันที · C เก็บไว้ · P หรือ Esc หยุดพัก",
     signOut: "ออกจากระบบ",
-    player: "ผู้เล่น", score: "แต้ม", level: "เลเวล", linesOf: "{n} / {m} แถว", nextAt: "เลเวลถัดไปที่ {m} แต้ม", lines: "แถว",
+    player: "ผู้เล่น", score: "แต้ม", level: "เลเวล", linesOf: "{n} / {m} แถว", nextAt: "เลเวลถัดไปที่ {m} แต้ม", spinGo: "หมุนเลย!", lines: "แถว",
     next: "ชิ้นต่อไป", hold: "เก็บไว้", pause: "หยุดพัก", resumeGame: "เล่นต่อ", paused: "หยุดพักอยู่", sound: "เสียง", on: "เปิด", off: "ปิด",
     pop1: "เยี่ยม!", pop2: "ซ้อนสองชั้น!", pop3: "ซ้อนสามชั้น!", pop4: "บิ๊กโบร!", popCombo: "คอมโบ ×{n}", popLevel: "เลเวล {n}!", popFaster: "เร็วขึ้นแล้ว!",
     endRun: "จบรอบนี้", endRunQ: "จบรอบนี้เลยไหม แต้มที่ทำได้ถึงตอนนี้จะถูกบันทึก", keepPlaying: "เล่นต่อ",
