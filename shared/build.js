@@ -23,7 +23,7 @@
   root.classList.add("bb-build");
 
   var KINDS = [
-    ["b-img", ".story-fig-a, .story-fig-b, .story-fig-c, .cinema-media, .gal-tile, .find-map-embed, .mp-hero-img, main img.ck-img"],
+    ["b-img", ".story-fig-a, .story-fig-b, .story-fig-c, .cinema-media, .gal-film, .find-map-embed, .mp-hero-img, main img.ck-img"],
     ["b-pop", ".btn, .soc-btn, .find-map-tab, .rev-btn, .mp-branch-b, .mp-chips button, .order-branch-btn, .tag"],
     ["b-draw", ".receipt-line"],
     ["b-rise", ".pick, .mrow, .set-stub, .menu-sets-t, .hours, .find-sub, .find-addr, .find-now, .amen > li, .receipt-row, .receipt-head, .receipt-foot, .rev-head, .rev-cards > *, .soc-txt, .order-social-label, .ck section > *, .mp-back, .mp-branch, .mp-tools, .mp-head > *"]

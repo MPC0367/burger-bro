@@ -946,26 +946,50 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .pick-card { transition: none; } }
 
-/* GALLERY — the owner's own photographs from the shop (4 Dec 2026): a mosaic; a photo opens large */
+/* UP CLOSE — the owner's artsiest food photographs on a film strip that runs on its own and scrolls by hand
+   (the owner, 5 Dec 2026); a photo opens large. The strip reaches both edges of the screen. */
 .gal { padding: clamp(20px, 4vh, 40px) 0 clamp(90px, 15vh, 160px); }
 .gal-head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap;
   border-bottom: 4px solid var(--ink); padding-bottom: 22px; margin-bottom: clamp(22px, 4vh, 40px);
 }
+.gal-side { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
 .gal-note { color: var(--ink-soft); }
-.gal-grid {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 16vw, 250px);
-  grid-auto-flow: dense; gap: clamp(8px, 1.2vw, 16px);
+.gal-ctl { display: flex; gap: 10px; }
+.gal-film {
+  --gal-h: clamp(260px, 30vw, 430px);
+  position: relative; background: var(--ink); padding: 36px 0;
 }
-.gal-big { grid-column: span 2; grid-row: span 2; }
-.gal-tall { grid-row: span 2; }
-.gal-wide { grid-column: span 2; }
+/* sprocket holes along both edges of the strip */
+.gal-film::before, .gal-film::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 12px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(245, 238, 223, .82) 12px 28px, transparent 28px 40px);
+}
+.gal-film::before { top: 12px; }
+.gal-film::after { bottom: 12px; }
+.gal-reel {
+  position: relative; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scrollbar-width: none; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.gal-reel::-webkit-scrollbar { display: none; }
+.gal-reel.is-drag { cursor: grabbing; }
+.gal-reel.is-drag .gal-tile { pointer-events: none; }
+.gal-reel:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.gal-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; width: max-content; }
+.gal-track::after { content: ""; flex: none; width: 0; } /* keeps the gap after the last photo, so the loop is even */
+.gal-item { flex: none; height: var(--gal-h); aspect-ratio: 4 / 3; }
+.gal-item.is-wide { aspect-ratio: 3 / 2; }
+.gal-item.is-tall { aspect-ratio: 3 / 4; }
 .gal-tile {
   position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden;
-  border: 2px solid var(--ink); background: var(--paper-deep); cursor: zoom-in;
+  border: 0; background: #2d211c; cursor: zoom-in;
 }
-.gal-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--e-out); }
+.gal-tile img {
+  display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--e-out);
+  -webkit-user-drag: none; user-select: none;
+}
 .gal-tile:hover img { transform: scale(1.04); }
 .gal-cap {
   position: absolute; left: 0; bottom: 0; max-width: calc(100% - 12px);
@@ -973,9 +997,13 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
   font-size: 11px; letter-spacing: .12em; text-transform: uppercase; text-align: left;
 }
 body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
-.gal-tile:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.gal-tile:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 @media (max-width: 900px) {
-  .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 34vw, 240px); }
+  .gal-film { --gal-h: clamp(210px, 58vw, 330px); padding: 28px 0; }
+  .gal-film::before, .gal-film::after { height: 9px; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(245, 238, 223, .82) 9px 21px, transparent 21px 30px); }
+  .gal-film::before { top: 10px; }
+  .gal-film::after { bottom: 10px; }
+  .gal-track { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .gal-tile img { transition: none; } .gal-tile:hover img { transform: none; } }
 

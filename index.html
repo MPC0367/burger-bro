@@ -1003,26 +1003,50 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .pick-card { transition: none; } }
 
-/* GALLERY — the owner's own photographs from the shop (4 Dec 2026): a mosaic; a photo opens large */
+/* UP CLOSE — the owner's artsiest food photographs on a film strip that runs on its own and scrolls by hand
+   (the owner, 5 Dec 2026); a photo opens large. The strip reaches both edges of the screen. */
 .gal { padding: clamp(20px, 4vh, 40px) 0 clamp(90px, 15vh, 160px); }
 .gal-head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap;
   border-bottom: 4px solid var(--ink); padding-bottom: 22px; margin-bottom: clamp(22px, 4vh, 40px);
 }
+.gal-side { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
 .gal-note { color: var(--ink-soft); }
-.gal-grid {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 16vw, 250px);
-  grid-auto-flow: dense; gap: clamp(8px, 1.2vw, 16px);
+.gal-ctl { display: flex; gap: 10px; }
+.gal-film {
+  --gal-h: clamp(260px, 30vw, 430px);
+  position: relative; background: var(--ink); padding: 36px 0;
 }
-.gal-big { grid-column: span 2; grid-row: span 2; }
-.gal-tall { grid-row: span 2; }
-.gal-wide { grid-column: span 2; }
+/* sprocket holes along both edges of the strip */
+.gal-film::before, .gal-film::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 12px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(245, 238, 223, .82) 12px 28px, transparent 28px 40px);
+}
+.gal-film::before { top: 12px; }
+.gal-film::after { bottom: 12px; }
+.gal-reel {
+  position: relative; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scrollbar-width: none; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.gal-reel::-webkit-scrollbar { display: none; }
+.gal-reel.is-drag { cursor: grabbing; }
+.gal-reel.is-drag .gal-tile { pointer-events: none; }
+.gal-reel:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.gal-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; width: max-content; }
+.gal-track::after { content: ""; flex: none; width: 0; } /* keeps the gap after the last photo, so the loop is even */
+.gal-item { flex: none; height: var(--gal-h); aspect-ratio: 4 / 3; }
+.gal-item.is-wide { aspect-ratio: 3 / 2; }
+.gal-item.is-tall { aspect-ratio: 3 / 4; }
 .gal-tile {
   position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden;
-  border: 2px solid var(--ink); background: var(--paper-deep); cursor: zoom-in;
+  border: 0; background: #2d211c; cursor: zoom-in;
 }
-.gal-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--e-out); }
+.gal-tile img {
+  display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--e-out);
+  -webkit-user-drag: none; user-select: none;
+}
 .gal-tile:hover img { transform: scale(1.04); }
 .gal-cap {
   position: absolute; left: 0; bottom: 0; max-width: calc(100% - 12px);
@@ -1030,9 +1054,13 @@ body[data-lang="th"] .dish-lb-bar { letter-spacing: .02em; font-size: 13px; }
   font-size: 11px; letter-spacing: .12em; text-transform: uppercase; text-align: left;
 }
 body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
-.gal-tile:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.gal-tile:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 @media (max-width: 900px) {
-  .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 34vw, 240px); }
+  .gal-film { --gal-h: clamp(210px, 58vw, 330px); padding: 28px 0; }
+  .gal-film::before, .gal-film::after { height: 9px; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(245, 238, 223, .82) 9px 21px, transparent 21px 30px); }
+  .gal-film::before { top: 10px; }
+  .gal-film::after { bottom: 10px; }
+  .gal-track { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .gal-tile img { transition: none; } .gal-tile:hover img { transform: none; } }
 
@@ -2382,78 +2410,105 @@ html.shot-full .cinema { height: 980px; }
 </section>
 
 <!-- ============ GALLERY ============ -->
-<!-- the owner's own photographs from the shop, the artsier ones (the owner, 4 Dec 2026); a photo opens large -->
+<!-- "Up close": the owner's artsiest food photographs on a film strip that runs on its own, loops and scrolls by
+     hand; a photo opens large (the owner, 5 Dec 2026). The script adds one copy of the photos so the strip can loop.
+     Captions name a dish only where the photo is certainly that dish. -->
 <section class="gal" id="gallery" aria-labelledby="galTitle">
   <div class="container">
     <header class="gal-head">
       <h2 class="h2" id="galTitle"><span class="lm"><span class="l" data-i18n="gal.l1">UP CLOSE.</span></span></h2>
-      <p class="gal-note mono" data-i18n="gal.note">OUR OWN PHOTOS · TAP ONE TO SEE IT BIG</p>
+      <div class="gal-side">
+        <p class="gal-note mono" data-i18n="gal.note">OUR OWN PHOTOS · SCROLL ALONG · TAP ONE TO SEE IT BIG</p>
+        <div class="gal-ctl">
+          <button type="button" class="rev-btn" id="galPrev" aria-label="Previous photo" data-i18n-aria="a11y.photoPrev">&larr;</button>
+          <button type="button" class="rev-btn rev-pause" id="galPause" aria-pressed="false" aria-label="Pause the photos" data-i18n-aria="a11y.galPause"><span aria-hidden="true"></span></button>
+          <button type="button" class="rev-btn" id="galNext" aria-label="Next photo" data-i18n-aria="a11y.photoNext">&rarr;</button>
+        </div>
+      </div>
     </header>
-    <ul class="gal-grid">
-      <li class="gal-item gal-big">
+  </div>
+  <div class="gal-film">
+    <div class="gal-reel" id="galReel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos of our food" data-i18n-aria="gal.reel">
+      <ul class="gal-track" id="galTrack">
+      <li class="gal-item is-wide">
+        <button type="button" class="gal-tile" data-full="media/gal-charcoal.jpg">
+          <img src="media/gal-charcoal-960.jpg" srcset="media/gal-charcoal-640.jpg 640w, media/gal-charcoal-960.jpg 960w, media/gal-charcoal.jpg 1800w" sizes="(max-width: 900px) 87vw, 650px" width="1800" height="1200" loading="lazy"
+               alt="A tall burger in a black charcoal bun — patty, melted cheese, tomato, onion and lettuce — on a dark wooden board, a pickle and garlic beside it" data-i18n-alt="gal.a10">
+          <span class="gal-cap mono" data-i18n="gal.c10">Charcoal bun, stacked tall</span>
+        </button>
+      </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-shakes.jpg">
+          <img src="media/gal-shakes-960.jpg" srcset="media/gal-shakes-640.jpg 640w, media/gal-shakes-960.jpg 960w, media/gal-shakes.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
+               alt="Three milkshakes in Burger Bro cups under whipped cream — one plain, one with strawberry sauce, one with chocolate sauce — on a wooden board" data-i18n-alt="gal.a11">
+          <span class="gal-cap mono" data-i18n="gal.c11">Milkshakes, three ways</span>
+        </button>
+      </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-steak.jpg">
+          <img src="media/gal-steak-960.jpg" srcset="media/gal-steak-640.jpg 640w, media/gal-steak-960.jpg 960w, media/gal-steak.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
+               alt="Sliced steak with flakes of salt on a sizzle plate set in a wooden board, malt vinegar and salt and pepper grinders behind" data-i18n-alt="gal.a2">
+          <span class="gal-cap mono" data-i18n="gal.c2">Steak on the sizzle plate</span>
+        </button>
+      </li>
+      <li class="gal-item is-wide">
+        <button type="button" class="gal-tile" data-full="media/gal-red-burger.jpg">
+          <img src="media/gal-red-burger-960.jpg" srcset="media/gal-red-burger-640.jpg 640w, media/gal-red-burger-960.jpg 960w, media/gal-red-burger.jpg 1080w" sizes="(max-width: 900px) 87vw, 650px" width="1080" height="720" loading="lazy"
+               alt="A burger in Burger Bro paper on a wooden board — lettuce and melted cheese over the patty — another burger and a hot dog with jalapeños behind, against a red wall" data-i18n-alt="gal.a12">
+          <span class="gal-cap mono" data-i18n="gal.c12">Melted cheese, fresh lettuce</span>
+        </button>
+      </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-croffles.jpg">
+          <img src="media/gal-croffles-960.jpg" srcset="media/gal-croffles-640.jpg 640w, media/gal-croffles-960.jpg 960w, media/gal-croffles.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
+               alt="Croffles on black slates topped with scoops of ice cream, whipped cream and chocolate sauce" data-i18n-alt="gal.a7">
+          <span class="gal-cap mono" data-i18n="gal.c7">Croffles &amp; ice cream</span>
+        </button>
+      </li>
+      <li class="gal-item is-wide">
+        <button type="button" class="gal-tile" data-full="media/gal-jalapeno-dog.jpg">
+          <img src="media/gal-jalapeno-dog-960.jpg" srcset="media/gal-jalapeno-dog-640.jpg 640w, media/gal-jalapeno-dog-960.jpg 960w, media/gal-jalapeno-dog.jpg 1080w" sizes="(max-width: 900px) 87vw, 650px" width="1080" height="720" loading="lazy"
+               alt="A hot dog in a wicker basket under melted cheddar and jalapeño slices, a burger behind" data-i18n-alt="gal.a14">
+          <span class="gal-cap mono" data-i18n="gal.c14">Jalapeños on melted cheddar</span>
+        </button>
+      </li>
+      <li class="gal-item">
         <button type="button" class="gal-tile" data-full="media/gal-burger-trio.jpg">
-          <img src="media/gal-burger-trio-960.jpg" srcset="media/gal-burger-trio-640.jpg 640w, media/gal-burger-trio-960.jpg 960w, media/gal-burger-trio.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" loading="lazy"
+          <img src="media/gal-burger-trio-960.jpg" srcset="media/gal-burger-trio-640.jpg 640w, media/gal-burger-trio-960.jpg 960w, media/gal-burger-trio.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
                alt="Three burgers in Burger Bro paper on a wooden board — one in a charcoal bun — with fries and onion rings behind" data-i18n-alt="gal.a1">
           <span class="gal-cap mono" data-i18n="gal.c1">Three burgers, one board</span>
         </button>
       </li>
       <li class="gal-item">
-        <button type="button" class="gal-tile" data-full="media/gal-steak.jpg">
-          <img src="media/gal-steak-960.jpg" srcset="media/gal-steak-640.jpg 640w, media/gal-steak-960.jpg 960w, media/gal-steak.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
-               alt="Sliced steak with flakes of salt on a sizzle plate set in a wooden board, malt vinegar and salt and pepper grinders behind" data-i18n-alt="gal.a2">
-          <span class="gal-cap mono" data-i18n="gal.c2">Steak on the sizzle plate</span>
+        <button type="button" class="gal-tile" data-full="media/gal-curly-fries.jpg">
+          <img src="media/gal-curly-fries-960.jpg" srcset="media/gal-curly-fries-640.jpg 640w, media/gal-curly-fries-960.jpg 960w, media/gal-curly-fries.jpg 1129w" sizes="(max-width: 900px) 78vw, 580px" width="1129" height="847" loading="lazy"
+               alt="Curly fries in a basket lined with Burger Bro paper, with a pot of creamy dip" data-i18n-alt="gal.a4">
+          <span class="gal-cap mono" data-i18n="gal.c4">Curly fries</span>
         </button>
       </li>
-      <li class="gal-item gal-tall">
+      <li class="gal-item is-tall">
         <button type="button" class="gal-tile" data-full="media/gal-shake.jpg">
-          <img src="media/gal-shake-960.jpg" srcset="media/gal-shake-640.jpg 640w, media/gal-shake-960.jpg 960w, media/gal-shake.jpg 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="1600" loading="lazy"
+          <img src="media/gal-shake-960.jpg" srcset="media/gal-shake-640.jpg 640w, media/gal-shake-960.jpg 960w, media/gal-shake.jpg 1200w" sizes="(max-width: 900px) 44vw, 330px" width="1200" height="1600" loading="lazy"
                alt="Chocolate milkshake with whipped cream and chocolate sauce in a Burger Bro cup" data-i18n-alt="gal.a3">
           <span class="gal-cap mono" data-i18n="gal.c3">Chocolate shake</span>
         </button>
       </li>
       <li class="gal-item">
-        <button type="button" class="gal-tile" data-full="media/gal-curly-fries.jpg">
-          <img src="media/gal-curly-fries-960.jpg" srcset="media/gal-curly-fries-640.jpg 640w, media/gal-curly-fries-960.jpg 960w, media/gal-curly-fries.jpg 1129w" sizes="(max-width: 900px) 50vw, 25vw" width="1129" height="847" loading="lazy"
-               alt="Curly fries in a basket lined with Burger Bro paper, with a pot of creamy dip" data-i18n-alt="gal.a4">
-          <span class="gal-cap mono" data-i18n="gal.c4">Curly fries</span>
-        </button>
-      </li>
-      <li class="gal-item gal-wide">
         <button type="button" class="gal-tile" data-full="media/gal-fish-plate.jpg">
-          <img src="media/gal-fish-plate-960.jpg" srcset="media/gal-fish-plate-640.jpg 640w, media/gal-fish-plate-960.jpg 960w, media/gal-fish-plate.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" loading="lazy"
+          <img src="media/gal-fish-plate-960.jpg" srcset="media/gal-fish-plate-640.jpg 640w, media/gal-fish-plate-960.jpg 960w, media/gal-fish-plate.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
                alt="Fried fish with fries, baked beans, a creamy dip and a lemon wedge on Burger Bro paper" data-i18n-alt="gal.a5">
           <span class="gal-cap mono" data-i18n="gal.c5">Fish &amp; chips, with beans</span>
         </button>
       </li>
       <li class="gal-item">
         <button type="button" class="gal-tile" data-full="media/gal-sauces.jpg">
-          <img src="media/gal-sauces-960.jpg" srcset="media/gal-sauces-640.jpg 640w, media/gal-sauces-960.jpg 960w, media/gal-sauces.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
+          <img src="media/gal-sauces-960.jpg" srcset="media/gal-sauces-640.jpg 640w, media/gal-sauces-960.jpg 960w, media/gal-sauces.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
                alt="The shop's dipping sauces in little pots on two black trays" data-i18n-alt="gal.a6">
           <span class="gal-cap mono" data-i18n="gal.c6">Our sauces</span>
         </button>
       </li>
-      <li class="gal-item">
-        <button type="button" class="gal-tile" data-full="media/gal-croffles.jpg">
-          <img src="media/gal-croffles-960.jpg" srcset="media/gal-croffles-640.jpg 640w, media/gal-croffles-960.jpg 960w, media/gal-croffles.jpg 1600w" sizes="(max-width: 900px) 50vw, 25vw" width="1600" height="1200" loading="lazy"
-               alt="Croffles on black slates topped with scoops of ice cream, whipped cream and chocolate sauce" data-i18n-alt="gal.a7">
-          <span class="gal-cap mono" data-i18n="gal.c7">Croffles &amp; ice cream</span>
-        </button>
-      </li>
-      <li class="gal-item gal-wide">
-        <button type="button" class="gal-tile" data-full="media/gal-caesar.jpg">
-          <img src="media/gal-caesar-960.jpg" srcset="media/gal-caesar-640.jpg 640w, media/gal-caesar-960.jpg 960w, media/gal-caesar.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" loading="lazy"
-               alt="Caesar salad with croutons and bacon bits in a black bowl, the condiment caddy behind" data-i18n-alt="gal.a8">
-          <span class="gal-cap mono" data-i18n="gal.c8">Caesar salad</span>
-        </button>
-      </li>
-      <li class="gal-item gal-wide">
-        <button type="button" class="gal-tile" data-full="media/gal-diy-steaks.jpg">
-          <img src="media/gal-diy-steaks-960.jpg" srcset="media/gal-diy-steaks-640.jpg 640w, media/gal-diy-steaks-960.jpg 960w, media/gal-diy-steaks.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" loading="lazy"
-               alt="Vacuum-packed pork chops and tenderloin in the shop's chiller, with chalkboard labels" data-i18n-alt="gal.a9">
-          <span class="gal-cap mono" data-i18n="gal.c9">DIY steaks, ready to cook</span>
-        </button>
-      </li>
-    </ul>
+      </ul>
+    </div>
   </div>
 </section>
 <dialog class="rev-lb gal-lb" id="galLb" aria-labelledby="galLbCap">
@@ -2881,7 +2936,7 @@ window.BB_TH = {
   "menu.full": "ดูเมนูทั้งหมด →",
 
   "gal.l1": "ส่องใกล้ ๆ",
-  "gal.note": "รูปจากร้านเราเอง · แตะรูปเพื่อดูภาพใหญ่",
+  "gal.note": "รูปจากร้านเราเอง · เลื่อนดูได้ · แตะรูปเพื่อดูภาพใหญ่",
   "gal.c1": "เบอร์เกอร์สามชิ้นบนเขียงเดียว",
   "gal.c2": "สเต๊กบนกระทะร้อน",
   "gal.c3": "ช็อกโกแลตเชค",
@@ -2889,8 +2944,6 @@ window.BB_TH = {
   "gal.c5": "ฟิชแอนด์ชิปส์กับถั่วอบ",
   "gal.c6": "ซอสของร้านเรา",
   "gal.c7": "ครอฟเฟิลกับไอศกรีม",
-  "gal.c8": "ซีซาร์สลัด",
-  "gal.c9": "สเต๊ก DIY พร้อมไปทำเอง",
   "@alt:gal.a1": "เบอร์เกอร์สามชิ้นในกระดาษห่อของเบอร์เกอร์โบรบนเขียงไม้ หนึ่งชิ้นเป็นขนมปังชาร์โคล ด้านหลังมีเฟรนช์ฟรายส์และหัวหอมทอด",
   "@alt:gal.a2": "สเต๊กหั่นชิ้นโรยเกลือเกล็ด บนกระทะร้อนวางบนเขียงไม้ ด้านหลังมีมอลต์วิเนการ์และขวดบดเกลือกับพริกไทย",
   "@alt:gal.a3": "มิลค์เชคช็อกโกแลตกับวิปครีมและซอสช็อกโกแลตในแก้วเบอร์เกอร์โบร",
@@ -2898,8 +2951,16 @@ window.BB_TH = {
   "@alt:gal.a5": "ปลาทอดกับเฟรนช์ฟรายส์ ถั่วอบ ซอสครีม และมะนาวฝาน บนกระดาษเบอร์เกอร์โบร",
   "@alt:gal.a6": "ซอสจิ้มของร้านในถ้วยเล็ก วางบนถาดสีดำสองถาด",
   "@alt:gal.a7": "ครอฟเฟิลบนจานหินสีดำ ท็อปด้วยไอศกรีม วิปครีม และซอสช็อกโกแลต",
-  "@alt:gal.a8": "ซีซาร์สลัดกับครูตองและเบคอนกรอบในชามสีดำ ด้านหลังเป็นกล่องเครื่องปรุง",
-  "@alt:gal.a9": "พอร์กช็อปและสันในแพ็กสุญญากาศในตู้แช่ของร้าน พร้อมป้ายกระดานชอล์ก",
+  "gal.c10": "ขนมปังชาร์โคล ซ้อนสูงจัดเต็ม",
+  "gal.c11": "มิลค์เชคสามแบบ",
+  "gal.c12": "ชีสละลาย ผักกาดสด",
+  "gal.c14": "ฮาลาเปญโญบนเชดดาร์ละลาย",
+  "@alt:gal.a10": "เบอร์เกอร์ขนมปังชาร์โคลสีดำซ้อนสูง มีเนื้อ ชีสละลาย มะเขือเทศ หอมใหญ่ และผักกาด บนเขียงไม้สีเข้ม มีแตงกวาดองและกระเทียมวางข้าง ๆ",
+  "@alt:gal.a11": "มิลค์เชคสามแก้วในแก้วเบอร์เกอร์โบร ท็อปวิปครีม แก้วหนึ่งไม่ราดซอส แก้วหนึ่งราดซอสสตรอว์เบอร์รี อีกแก้วราดซอสช็อกโกแลต บนเขียงไม้",
+  "@alt:gal.a12": "เบอร์เกอร์ห่อกระดาษเบอร์เกอร์โบรบนเขียงไม้ ผักกาดและชีสละลายบนเนื้อ ด้านหลังมีเบอร์เกอร์อีกชิ้นและฮอทดอกใส่ฮาลาเปญโญ ฉากหลังผนังสีแดง",
+  "@alt:gal.a14": "ฮอทดอกในตะกร้าหวาย ราดเชดดาร์ละลายและฮาลาเปญโญฝาน ด้านหลังมีเบอร์เกอร์",
+  "@aria:gal.reel": "รูปอาหารของร้าน",
+  "@aria:a11y.galPause": "หยุดการเลื่อนรูป",
 
   "m.b1d": "เนื้อเกรดดี เบคอนรมควัน ซอสสูตรลับ · B P C",
   "m.b2d": "เนื้อสองชั้น เชดดาร์สองแผ่น โบรซอส · B P C",
@@ -3393,24 +3454,178 @@ window.BB_TH = {
   })();
 
   /* ============================================================
-     GALLERY — the owner's own photographs; a photo opens large (the owner, 4 Dec 2026)
+     UP CLOSE — a film strip of the owner's photos that runs on its own, loops, and scrolls by hand;
+     a photo opens large (the owner, 5 Dec 2026). One copy of the photos follows the originals so the
+     strip can loop; the copy is hidden from screen readers and the Tab key and opens the same photos.
+     It rests while a mouse is over it, the keyboard is in it, a finger is on it, a few seconds after the
+     visitor scrolled it, while a photo is open, off screen, in a hidden tab, while the arcade is open,
+     under reduced motion and in screenshot mode. Pause stops it until pressed again.
      ============================================================ */
   (function () {
-    var tiles = [].slice.call(document.querySelectorAll(".gal-tile"));
+    var reel = document.getElementById("galReel"), track = document.getElementById("galTrack");
     var lb = document.getElementById("galLb"), img = document.getElementById("galLbImg"), cap = document.getElementById("galLbCap");
-    if (!tiles.length) return;
-    var at = 0;
+    var pauseBtn = document.getElementById("galPause");
+    if (!reel || !track || !track.children.length) return;
+    var items = [].slice.call(track.children);
+    var tiles = items.map(function (li) { return li.querySelector(".gal-tile"); });
+    var n = items.length;
+    items.forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      c.querySelector(".gal-tile").tabIndex = -1;
+      track.appendChild(c);
+    });
+    var all = [].slice.call(track.children);
+    var SPEED = 32;                 // px a second
+    var period = 0;                 // the width of one set of photos, gap included
+    var pos = 0, raf = 0, last = 0, held = false, finger = false, seen = false, idleUntil = 0, idleTimer = 0;
+    var paused = reduceMotion || shotMode, autoPaused = paused;
+    var dragging = false, smooth = false;
+    function measure() { period = all[n].offsetLeft - all[0].offsetLeft; }
+    measure();
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(track);
+    else window.addEventListener("resize", measure);
+    /* the strip lives between 1 and period + 1, where every place has a twin one period on */
+    function wrapped(x) { return !period ? x : x < 1 ? x + period : x >= period + 1 ? x - period : x; }
+    function jumpTo(x) { reel.scrollLeft = x; pos = reel.scrollLeft; }
+    /* a smooth move (the arrows) is left to finish before the strip is put back between 1 and period + 1 */
+    var smoothTo = 0, smoothTimer = 0;
+    function endSmooth() {
+      if (!smooth) return;
+      smooth = false; clearTimeout(smoothTimer);
+      var x = reel.scrollLeft, w = wrapped(x);
+      if (w !== x) jumpTo(w); else pos = x;
+      tick();
+    }
+    reel.addEventListener("scroll", function () {
+      if (dragging) return;
+      if (smooth) { if (Math.abs(reel.scrollLeft - smoothTo) < 2) endSmooth(); return; }
+      var x = reel.scrollLeft, w = wrapped(x);
+      if (w !== x) jumpTo(w);
+    }, { passive: true });
+    reel.addEventListener("scrollend", function () { if (smooth && Math.abs(reel.scrollLeft - smoothTo) < 2) endSmooth(); }); // not the jump before it
+
+    function running() {
+      return !paused && !held && !finger && !dragging && !smooth && !quiet && seen && !document.hidden &&
+        !(lb && lb.open) && Date.now() >= idleUntil && period > reel.clientWidth;
+    }
+    function frame(t) {
+      raf = 0;
+      if (!running()) { last = 0; return; }
+      if (last) {
+        if (Math.abs(reel.scrollLeft - pos) > 2) pos = reel.scrollLeft; // moved by hand: carry on from there
+        pos = wrapped(pos + SPEED * Math.min(t - last, 250) / 1000); // the same speed on a slow screen; no leap after a stall
+        reel.scrollLeft = pos;
+      } else pos = reel.scrollLeft;
+      last = t;
+      raf = requestAnimationFrame(frame);
+    }
+    function tick() {
+      if (running()) { if (!raf) raf = requestAnimationFrame(frame); }
+      else if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
+    }
+    function rest(ms) {               // the visitor moved it: let it be for a moment
+      idleUntil = Date.now() + ms;
+      clearTimeout(idleTimer); idleTimer = setTimeout(tick, ms + 30);
+      tick();
+    }
+    jumpTo(1);
+
+    /* previous / next: to the start of the next photo along */
+    function step(dir) {
+      var x = reel.scrollLeft;
+      if (period && dir < 0 && x < reel.clientWidth) { jumpTo(x + period); x = reel.scrollLeft; } // to the twin place first
+      var target = null;
+      for (var i = 0; i < all.length; i++) {
+        var left = all[i].offsetLeft;
+        if (dir > 0 && left > x + 4) { target = left; break; }
+        if (dir < 0 && left < x - 4) target = left;
+      }
+      if (target == null) return;
+      rest(4000);
+      if (reduceMotion) { jumpTo(wrapped(target)); return; }
+      smooth = true; smoothTo = target;
+      clearTimeout(smoothTimer); smoothTimer = setTimeout(endSmooth, 2000);
+      reel.scrollTo({ left: target, behavior: "smooth" });
+    }
+    document.getElementById("galPrev").addEventListener("click", function () { step(-1); });
+    document.getElementById("galNext").addEventListener("click", function () { step(1); });
+    reel.addEventListener("keydown", function (e) {
+      if (e.target !== reel) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.addEventListener("click", function () { paused = !paused; autoPaused = false; pauseBtn.setAttribute("aria-pressed", String(paused)); tick(); });
+    onMotion(function (rm) { // reduced motion pauses it; turning motion back on resumes it only if the visitor had not paused it
+      if (rm && !paused) { paused = true; autoPaused = true; }
+      else if (!rm && autoPaused && !shotMode) { paused = false; autoPaused = false; }
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      tick();
+    });
+    onQuiet(tick);
+    document.addEventListener("visibilitychange", tick);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { seen = en.some(function (e) { return e.isIntersecting; }); tick(); }, { threshold: 0.15 }).observe(reel);
+    } else { seen = true; tick(); }
+
+    /* hands on: a mouse over it, the keyboard in it, a finger on it, a sideways wheel or trackpad on it */
+    reel.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { held = true; tick(); } });
+    reel.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { held = false; rest(600); } });
+    reel.addEventListener("focusin", function (e) {
+      var kb = true; try { kb = e.target.matches(":focus-visible"); } catch (err) {}
+      if (kb) { held = true; tick(); }
+    });
+    reel.addEventListener("focusout", function (e) { if (!reel.contains(e.relatedTarget)) { held = false; rest(600); } });
+    reel.addEventListener("touchstart", function () { finger = true; tick(); }, { passive: true });
+    reel.addEventListener("touchend", function () { finger = false; rest(2500); }, { passive: true });
+    reel.addEventListener("touchcancel", function () { finger = false; rest(2500); }, { passive: true });
+    reel.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) rest(2500); }, { passive: true });
+
+    /* drag with a mouse, as a finger would */
+    var downX = 0, downLeft = 0, moved = false, pid = null;
+    reel.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      pid = e.pointerId; downX = e.clientX; downLeft = reel.scrollLeft; moved = false;
+    });
+    reel.addEventListener("pointermove", function (e) {
+      if (pid !== e.pointerId) return;
+      var dx = e.clientX - downX;
+      if (!dragging && Math.abs(dx) > 5) {
+        dragging = moved = true; reel.classList.add("is-drag");
+        try { reel.setPointerCapture(pid); } catch (err) {}
+        tick();
+      }
+      if (!dragging) return;
+      e.preventDefault();
+      var x = downLeft - dx, w = wrapped(x);
+      if (w !== x) downLeft += w - x;
+      reel.scrollLeft = w; pos = reel.scrollLeft;
+    });
+    function dragEnd(e) {
+      if (pid !== e.pointerId) return;
+      pid = null;
+      if (dragging) { dragging = false; reel.classList.remove("is-drag"); rest(2500); }
+    }
+    reel.addEventListener("pointerup", dragEnd);
+    reel.addEventListener("pointercancel", dragEnd);
+    reel.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    /* a photo opens large; the copy opens the same photo */
+    var at = 0, opener = null;
     function show(i) {
-      at = (i + tiles.length) % tiles.length;
+      at = (i + n) % n;
       var t = tiles[at];
       img.src = t.getAttribute("data-full");
       img.alt = t.querySelector("img").alt;
-      cap.textContent = t.querySelector(".gal-cap").textContent + " · " + (at + 1) + " / " + tiles.length;
+      cap.textContent = t.querySelector(".gal-cap").textContent + " · " + (at + 1) + " / " + n;
     }
-    tiles.forEach(function (t, i) {
-      t.addEventListener("click", function () {
-        if (!lb || !lb.showModal) { window.open(t.getAttribute("data-full"), "_blank", "noopener"); return; }
-        show(i); lb.showModal();
+    all.forEach(function (li, i) {
+      var b = li.querySelector(".gal-tile");
+      b.addEventListener("click", function () {
+        if (!lb || !lb.showModal) { window.open(b.getAttribute("data-full"), "_blank", "noopener"); return; }
+        opener = b; show(i % n); lb.showModal(); tick();
       });
     });
     if (lb && lb.showModal) {
@@ -3419,8 +3634,12 @@ window.BB_TH = {
       document.getElementById("galLbNext").addEventListener("click", function () { show(at + 1); });
       lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
       lb.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
-      /* back to the photo last shown, so a keyboard visitor keeps their place */
-      lb.addEventListener("close", function () { tiles[at].focus(); });
+      /* back to where the visitor was, without moving the strip; a copy hands focus to the strip itself */
+      lb.addEventListener("close", function () {
+        var back = opener && opener.tabIndex >= 0 ? opener : reel;
+        try { back.focus({ preventScroll: true }); } catch (err) { back.focus(); }
+        rest(1500);
+      });
     }
   })();
 
