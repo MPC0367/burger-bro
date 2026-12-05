@@ -14,8 +14,12 @@
 // down to a row every 2 ticks. A run keeps the rules it was created with (createGame/replay take them).
 // bb-4 (3 Dec 2026, the owner: "as levels progress make the blocks fall faster"): ×0.68 a level (was ×0.75),
 // so level 2 is 0.34 s a row, level 3 0.23 s, level 4 0.16 s, level 5 0.11 s; still down to a row every 2 ticks.
-export const RULES_VERSION = "bb-4";
-const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 } };
+// bb-5 (5 Dec 2026, the owner: "make the game easier, the blocks slower, the levels easier to progress"):
+// level 1 falls a row every 0.7 s, ×0.85 a level (level 3 0.5 s, level 5 0.37 s), never faster than 4 ticks;
+// a new level every 7 lines (was 10); lines pay 150/400/700/1100 × level (was 100/300/500/800); 40 ticks to slide
+// a landed block (was 30). About 15 lines reach 5,000 and 20 lines reach 8,000 (was about 19 and 27).
+export const RULES_VERSION = "bb-5";
+const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 } };
 export const KNOWN_RULES = Object.freeze(Object.keys(GRAVITY));
 
 export const RULES = Object.freeze({
@@ -94,15 +98,19 @@ function kicks(type, from, to) {
 }
 
 // ---------- level and gravity ----------
-// Level 1: 0–4 lines · 2: 5–14 · 3: 15–24 · 4: 25–34 · then 10 more lines per level.
-export function levelForLines(lines) {
+// Level 1: 0–4 lines, then 10 more lines per level (bb-5: 7 more lines per level: 2 at 5, 3 at 12, 4 at 19, 5 at 26).
+export function levelForLines(lines, rules = RULES_VERSION) {
   if (lines < RULES.milestoneLines) return 1;
-  return 2 + Math.floor((lines - RULES.milestoneLines) / 10);
+  return 2 + Math.floor((lines - RULES.milestoneLines) / perLevelOf(rules));
 }
-export function linesForNextLevel(level) {
-  return level <= 1 ? RULES.milestoneLines : RULES.milestoneLines + (level - 1) * 10;
+export function linesForNextLevel(level, rules = RULES_VERSION) {
+  return level <= 1 ? RULES.milestoneLines : RULES.milestoneLines + (level - 1) * perLevelOf(rules);
 }
-export function gravityTicks(level, rules = RULES_VERSION) {
+export // Per-rules extras (bb-5 on); older rules fall back to the shared RULES, so their replays never change.
+function perLevelOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).perLevel || 10; }
+function lineScoresOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).lineScores || RULES.lineScores; }
+function lockDelayOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).lockDelay || RULES.lockDelayTicks; }
+function gravityTicks(level, rules = RULES_VERSION) {
   const g = GRAVITY[rules] || GRAVITY[RULES_VERSION];
   return Math.max(g.min, Math.round(g.base * Math.pow(g.factor, level - 1)));
 }
@@ -236,10 +244,10 @@ function lock(st) {
     for (let i = 0; i < full.length; i++) fresh.push(new Array(W).fill(""));
     st.board = [].concat(...fresh, ...kept);
     // Score with the level at lock, then update lines and level.
-    st.score += RULES.lineScores[full.length] * st.level;
+    st.score += lineScoresOf(st.rules)[full.length] * st.level;
     const before = st.lines;
     st.lines += full.length;
-    st.level = levelForLines(st.lines);
+    st.level = levelForLines(st.lines, st.rules);
     st.events.push({ type: "clear", rows: full, n: full.length });
     if (!st.milestoneReached && before < RULES.milestoneLines && st.lines >= RULES.milestoneLines) {
       st.milestoneReached = true;
@@ -337,7 +345,7 @@ export function step(st) {
   }
   if (st.piece && grounded(st)) {
     st.lockTimer++;
-    if (st.lockTimer >= RULES.lockDelayTicks) lock(st);
+    if (st.lockTimer >= lockDelayOf(st.rules)) lock(st);
   } else {
     st.lockTimer = 0;
   }

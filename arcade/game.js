@@ -234,8 +234,8 @@ export class Game {
 
   hud() {
     const st = this.st;
-    const target = linesForNextLevel(st.level);
-    const from = st.level <= 1 ? 0 : linesForNextLevel(st.level - 1);
+    const target = linesForNextLevel(st.level, st.rules);
+    const from = st.level <= 1 ? 0 : linesForNextLevel(st.level - 1, st.rules);
     return {
       score: st.score, level: st.level, lines: st.lines, target,
       progress: Math.max(0, Math.min(1, (st.lines - from) / (target - from))),
