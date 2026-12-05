@@ -662,7 +662,8 @@ body[data-lang="th"] .hero-play { font-size: 13px; letter-spacing: .02em; }
   color: var(--ink);
   border-top: 2px solid var(--ink);
 }
-/* the track: only a pinned story is taller than its stage (height set by the script, about three usable screens) */
+/* about one screen, like any other section: nobody has to scroll through it, and the burger comes apart
+   only when the visitor presses Play or picks an ingredient (the owner, 5 Dec 2026) */
 .bro-zone { position: relative; }
 .bro-stage { position: relative; }
 .bro-grid {
@@ -672,21 +673,12 @@ body[data-lang="th"] .hero-play { font-size: 13px; letter-spacing: .02em; }
   align-items: center;
   padding-block: clamp(56px, 9vh, 110px);
 }
-/* pinned (wide, tall enough, motion allowed, content fits): the stage holds still under the header */
-.bro.is-pinned .bro-stage {
-  position: sticky; top: 0;
-  height: 100vh; height: 100svh;
-  padding-top: var(--stack-h);
-  display: flex; align-items: stretch;
-}
-.bro.is-pinned .bro-grid { width: min(100% - (var(--gutter) * 2), 1800px); height: 100%; padding-block: clamp(14px, 2.4vh, 28px); }
 .bro-media {
   position: relative;
   min-width: 0; min-height: 0;
   height: var(--bro-media-h, min(78vh, 900px));
   display: grid; place-items: center;
 }
-.bro.is-pinned .bro-media { height: 100%; }
 /* light: a soft, static cream-and-mustard glow behind the burger; texture: the page's own paper grain */
 .bro-glow {
   position: absolute; inset: -6% -4%;
@@ -716,7 +708,6 @@ body[data-lang="th"] .hero-play { font-size: 13px; letter-spacing: .02em; }
   pointer-events: none;
 }
 .bro-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.bro.is-pinned .bro-copy { max-height: 100%; }
 .bro-kicker { color: var(--red); font-weight: 700; }
 .bro-h {
   margin-top: 10px;
@@ -786,7 +777,6 @@ body[data-lang="th"] .bro-step h4 { font-family: var(--font-display-th); font-we
 .bro-step p { margin-top: 4px; max-width: 44ch; font-size: 16px; line-height: 1.55; }
 .bro-acts { margin-top: clamp(14px, 2.6vh, 24px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
 .bro-full { padding: 13px 20px 11px; }
-.bro.is-pinned .bro-all[open] { max-height: none; }
 
 /* normal flow, narrow: media above copy */
 .bro.is-stack .bro-grid { grid-template-columns: minmax(0, 1fr); }
@@ -797,8 +787,8 @@ body[data-lang="th"] .bro-step h4 { font-family: var(--font-display-th); font-we
    the page itself scrolls normally and no text is ever held inside it */
 .bro.is-stack .bro-media { position: sticky; top: var(--stack-h); z-index: 2; background: var(--paper); transition: top var(--t-ui) var(--e-out); }
 html.nav-hidden .bro.is-stack .bro-media { top: var(--act-h); }
-.bro:not(.is-pinned):not(.is-stack) .bro-media { position: sticky; top: calc(var(--stack-h) + 8px); align-self: start; }
-html.nav-hidden .bro:not(.is-pinned):not(.is-stack) .bro-media { top: calc(var(--act-h) + 8px); }
+.bro:not(.is-stack) .bro-media { position: sticky; top: calc(var(--stack-h) + 8px); align-self: start; }
+html.nav-hidden .bro:not(.is-stack) .bro-media { top: calc(var(--act-h) + 8px); }
 .bro.is-stack .bro-ch, .bro.is-stack .bro-play, .bro.is-stack .bro-all summary { scroll-margin-top: calc(var(--stack-h) + var(--bro-media-h, 300px) + 12px); }
 .bro.is-stack .bro-grid { padding-top: clamp(28px, 5vh, 48px); row-gap: 16px; }
 .bro.is-stack .bro-kicker, .bro.is-stack .bro-h { order: 0; }
@@ -1926,8 +1916,9 @@ html.shot-full .cinema { height: 980px; }
 <!-- ============ THE BRO — TOP TO BOTTOM (signature) ============ -->
 <section class="bro" id="bro" aria-labelledby="broTitle">
   <!-- The story: one state (normalised progress 0…1) drives the frame, the active ingredient, the counter
-       and the chapter buttons. Pinned to scroll on tall wide screens; normal flow elsewhere (see the script). -->
-  <div class="bro-zone" id="broZone">
+       and the chapter buttons. It sits in the page like any other section; the burger comes apart only when
+       the visitor presses Play or picks an ingredient (the owner, 5 Dec 2026; see the script). -->
+  <div class="bro-zone">
     <div class="bro-stage" id="broStage">
       <div class="bro-grid container">
         <div class="bro-media" id="broMedia">
@@ -1956,7 +1947,7 @@ html.shot-full .cinema { height: 980px; }
             <li><button type="button" class="bro-ch" data-ch="3"><span class="bro-ch-n mono">04</span><span class="bro-ch-t" data-i18n="bro.s4t">The patty</span></button></li>
             <li><button type="button" class="bro-ch" data-ch="4"><span class="bro-ch-n mono">05</span><span class="bro-ch-t" data-i18n="bro.s5t">The sauce &amp; heel</span></button></li>
           </ol>
-          <button type="button" class="bro-play mono" id="broPlay" aria-pressed="false" hidden><span class="bro-play-i" aria-hidden="true"></span><span data-i18n="bro.play">Play</span></button>
+          <button type="button" class="bro-play mono" id="broPlay" aria-pressed="false" hidden><span class="bro-play-i" aria-hidden="true"></span><span data-i18n="bro.play">Watch it come apart</span></button>
           <details class="bro-all" id="broAll">
             <summary class="mono" data-i18n="bro.all">Read all ingredients</summary>
             <ol class="bro-list">
@@ -2874,7 +2865,7 @@ window.BB_TH = {
   "bro.l2": "จากบนลงล่าง",
   "bro.meta": "เมนูซิกเนเจอร์ — ฿149",
   "bro.explore": "ดูทีละส่วนผสม",
-  "bro.play": "เล่น",
+  "bro.play": "ดูเบอร์เกอร์แยกชั้น",
   "bro.pause": "หยุด",
   "bro.all": "อ่านส่วนผสมทั้งหมด",
   "bro.fullmenu": "ดูเมนูทั้งหมด",
@@ -3755,19 +3746,16 @@ window.BB_TH = {
 
   /* ============================================================
      THE BRO — the story. ONE state, story.p (0…1), drives the frame, the active ingredient,
-     the counter and the chapter buttons. Modes:
-       pinned — wide, tall enough, motion allowed and the copy fits: the stage holds still under the
-                header and the page scroll (never intercepted) moves story.p; a chapter button scrolls
-                to its point on the track;
-       flow   — everything else (phones, short or narrow windows, 200% zoom, large text, reduced
-                motion, data saver): normal document flow; a chapter button sets story.p directly
-                (a short glide to it, or a jump under reduced motion). An optional Play previews the
-                sequence back and forth — never a jump from the last frame to the first.
+     the counter and the chapter buttons. The section sits in normal document flow on every screen,
+     about one screen tall: scrolling the page never moves the burger, so nobody has to scroll through
+     it (the owner, 5 Dec 2026 — it used to hold the page for about three screens on wide windows).
+     The visitor chooses: a chapter button sets story.p (a short glide to it, or a jump under reduced
+     motion), and Play runs the sequence back and forth until Pause — never a jump from the last frame
+     to the first. Wide windows put the copy beside the picture; narrow ones put it below.
      The 49 frames load lazily (first and nearby frames first, a few at a time). Until a frame has
      really decoded, the poster (a still) stays; a missing frame keeps the last good one on screen.
      ============================================================ */
   var bro = document.getElementById("bro");
-  var broZone = document.getElementById("broZone");
   var broMedia = document.getElementById("broMedia");
   var broPhoto = document.getElementById("broPhoto");
   var broPoster = document.getElementById("broPoster");
@@ -3907,7 +3895,7 @@ window.BB_TH = {
   }
   function broStill() {
     if (seqOn || !broPoster) return;
-    var want = reduceMotion || broData || story.mode === "pinned" || !seqWanted ? BRO_CH[story.ch] : 0;
+    var want = reduceMotion || broData || !seqWanted ? BRO_CH[story.ch] : 0;
     if (want === story.still) return;
     story.still = want;
     broPoster.src = frameUrl(want);
@@ -3943,32 +3931,13 @@ window.BB_TH = {
     broSrc.forEach(function (s, i) { paintActive(i, false); tallest = Math.max(tallest, broActive.offsetHeight); });
     paintActive(cur, false);
     broActive.style.setProperty("--bro-active-h", tallest + "px");
-    /* try pinned; keep it only if the copy column fits the stage */
-    var canPin = !stackMode && vw >= 1100 && vh >= 700 && !reduceMotion && !broData && !shotMode;
-    bro.classList.remove("is-pinned");
-    broZone.style.height = "";
-    var mode = "flow";
-    if (canPin) {
-      bro.classList.add("is-pinned");
-      var grid = broCopy.parentNode, cs = window.getComputedStyle(grid);
-      var room = grid.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      if (broCopy.scrollHeight <= room + 1 && room > 360) {
-        mode = "pinned";
-        broZone.style.height = Math.round(vh + usable * 2.2) + "px"; // a track of about 3.2 usable screens
-      } else {
-        bro.classList.remove("is-pinned");
-      }
-    }
-    story.mode = mode;
-    if (mode !== "pinned") {
-      var mh = stackMode ? Math.min(usable * 0.48, vw * 1.15, 620) : Math.min(usable * 0.88, 900);
-      var mhpx = Math.max(stackMode ? 170 : 220, Math.round(mh)) + "px";
-      broMedia.style.setProperty("--bro-media-h", mhpx);
-      bro.style.setProperty("--bro-media-h", mhpx);
-    }
+    var mh = stackMode ? Math.min(usable * 0.48, vw * 1.15, 620) : Math.min(usable * 0.88, 900);
+    var mhpx = Math.max(stackMode ? 170 : 220, Math.round(mh)) + "px";
+    broMedia.style.setProperty("--bro-media-h", mhpx);
+    bro.style.setProperty("--bro-media-h", mhpx);
     broFit();
     broPlayVisible();
-    if (mode === "pinned") broOnScroll(); else setProgress(story.p, false);
+    setProgress(story.p, false);
   }
   /* contain fit: one scale from both axes; the canvas backing store follows the CSS size × capped DPR */
   function broFit() {
@@ -3989,21 +3958,7 @@ window.BB_TH = {
   }
   window.__broFit = function () { return { slotW: broMedia.clientWidth, slotH: broMedia.clientHeight, w: broCssW, h: broCssH, bw: broCanvas.width, bh: broCanvas.height, ratio: broCssW / broCssH }; }; // QA hook
 
-  /* ---- pinned: the page scroll moves story.p (one rAF per change; nothing runs when idle) */
-  var broScrollRaf = false;
-  function broOnScroll() {
-    if (story.mode !== "pinned" || broScrollRaf) return;
-    broScrollRaf = true;
-    requestAnimationFrame(function () {
-      broScrollRaf = false;
-      var span = broZone.offsetHeight - window.innerHeight;
-      if (span <= 0) return;
-      setProgress(-broZone.getBoundingClientRect().top / span, false);
-    });
-  }
-  window.addEventListener("scroll", broOnScroll, { passive: true });
-
-  /* ---- flow: a short glide to a chosen point (or a jump under reduced motion) */
+  /* ---- a short glide to a chosen point (or a jump under reduced motion) */
   var glideRaf = 0;
   function glideTo(target, announce) {
     cancelAnimationFrame(glideRaf);
@@ -4026,14 +3981,7 @@ window.BB_TH = {
   broChs.forEach(function (b, i) {
     b.addEventListener("click", function () {
       playStop(true);
-      if (story.mode === "pinned") {
-        var span = broZone.offsetHeight - window.innerHeight;
-        var top = broZone.getBoundingClientRect().top + window.scrollY + chP(i) * span;
-        setChapter(i, true);
-        window.scrollTo({ top: Math.round(top), behavior: reduceMotion ? "instant" : "smooth" });
-      } else {
-        glideTo(chP(i), true);
-      }
+      glideTo(chP(i), true);
     });
     b.addEventListener("keydown", function (e) {
       var d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
@@ -4043,14 +3991,14 @@ window.BB_TH = {
     });
   });
 
-  /* ---- optional Play (flow mode only): back and forth, never a jump from the last frame to the first;
+  /* ---- optional Play: back and forth, never a jump from the last frame to the first;
      a persistent Pause; stops on any manual choice; rests offscreen, in a hidden tab or under the arcade */
   var playing = false, playRaf = 0, playDir = 1, playLast = 0, broInView = false;
   function playLabel() {
     if (!broPlay) return;
     broPlay.setAttribute("aria-pressed", String(playing));
     var l = broPlay.querySelector("[data-i18n]");
-    if (l) { l.setAttribute("data-i18n", playing ? "bro.pause" : "bro.play"); l.innerHTML = tr(playing ? "bro.pause" : "bro.play", playing ? "Pause" : "Play"); }
+    if (l) { l.setAttribute("data-i18n", playing ? "bro.pause" : "bro.play"); l.innerHTML = tr(playing ? "bro.pause" : "bro.play", playing ? "Pause" : "Watch it come apart"); }
   }
   function playTick(ts) {
     if (!playing) return;
@@ -4065,7 +4013,7 @@ window.BB_TH = {
   }
   function playResume() { if (playing && !playRaf) { playLast = 0; playRaf = requestAnimationFrame(playTick); } }
   function playStart() {
-    if (reduceMotion || story.mode === "pinned") return;
+    if (reduceMotion) return;
     broSeqStart();
     playing = true; playDir = story.p >= 1 ? -1 : 1;
     playLabel(); playResume();
@@ -4078,7 +4026,7 @@ window.BB_TH = {
   }
   function broPlayVisible() {
     if (!broPlay) return;
-    var show = story.mode !== "pinned" && !reduceMotion && !broData && !shotMode;
+    var show = !reduceMotion && !broData && !shotMode;
     broPlay.hidden = !show;
     if (!show && playing) playStop();
   }
@@ -4087,7 +4035,7 @@ window.BB_TH = {
   onQuiet(function (q) { if (!q) playResume(); }); // playTick itself rests while quiet
 
   /* ---- start: poster now; frames once the story is near; layout on every real change */
-  if (bro && broZone && broCanvas && broPhoto) {
+  if (bro && broCanvas && broPhoto) {
     paintActive(0, false);
     if ("IntersectionObserver" in window) {
       var broNear = new IntersectionObserver(function (en) {
