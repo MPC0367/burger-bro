@@ -1,7 +1,7 @@
 // One run of Block Party in the browser: the fixed-step loop, keyboard and touch input
 // (recorded as timed inputs), drawing, and checkpoints to the server, which replays them.
 import { createGame, applyInput, step, resume, replay, digest, previewQueue, linesForNextLevel, INPUT, RULES } from "./engine.js";
-import { sizeCanvas, drawBoard, drawPreview } from "./render.js";
+import { sizeCanvas, drawBoard, drawPreview, LIP } from "./render.js";
 import { api, ApiError } from "./api.js";
 import { sfx, music, setAudioEnabled } from "./sound.js";
 import { t } from "./i18n.js";
@@ -57,10 +57,10 @@ export class Game {
   // ---------- size: a square cell from both axes ----------
   layout() {
     const r = this.els.wrap.getBoundingClientRect();
-    const cell = Math.max(8, Math.floor(Math.min(r.width / RULES.width, r.height / VIS)));
+    const cell = Math.max(8, Math.floor(Math.min(r.width / RULES.width, r.height / (VIS + LIP))));
     if (cell === this.cell) { this.draw(); return; }
     this.cell = cell;
-    const s = sizeCanvas(this.els.board, cell * RULES.width, cell * VIS);
+    const s = sizeCanvas(this.els.board, cell * RULES.width, cell * (VIS + LIP)); // the playfield and the lip above it
     this.ctx = s.ctx;
     this.dpr = s.dpr;
     this.prevKey = "";
@@ -249,6 +249,8 @@ export class Game {
     drawBoard(this.ctx, this.dpr, this.st, this.cell, { flash: this.flash, now });
     if (this.sparks.length) {
       const ctx = this.ctx;
+      ctx.save();
+      ctx.translate(0, LIP * this.cell);
       this.sparks = this.sparks.filter((p) => now - p.born < p.life);
       for (const p of this.sparks) {
         const k = (now - p.born) / 1000;
@@ -258,6 +260,7 @@ export class Game {
         ctx.fillRect(Math.round(x), Math.round(y), p.s, p.s);
       }
       ctx.globalAlpha = 1;
+      ctx.restore();
     }
     const board = this.els.board;
     if (this.shake && now < this.shake.until) {

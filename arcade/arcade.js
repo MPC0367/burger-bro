@@ -308,6 +308,7 @@ const VIEWS = {
       <button type="button" class="bba-pb bba-pb-rot" data-in="${INPUT.CW}" aria-label="${esc(t("rotate"))}">${ICON.rot}<span class="bba-pl">${esc(t("rotate"))}</span></button>
       <button type="button" class="bba-pb bba-pb-drop" data-in="${INPUT.HARD}" aria-label="${esc(t("drop"))}">${ICON.drop}<span class="bba-pl">${esc(t("drop"))}</span></button>
       <button type="button" class="bba-pb bba-pb-s bba-pb-hold" data-in="${INPUT.HOLD}">${ICON.hold}<span>${esc(t("hold"))}</span></button>
+      <button type="button" class="bba-pb bba-pb-s bba-pb-ccw" data-in="${INPUT.CCW}" aria-label="${esc(t("rotateBack"))}">${ICON.rotb}</button>
       <button type="button" class="bba-pb bba-pb-s bba-pb-p" data-act="pauseGame">${ICON.pause}<span>${esc(t("pause"))}</span></button>
     </div>
   </section>`,
@@ -596,7 +597,7 @@ function howToText() {
 const svg = (d) => `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter">${d}</svg>`;
 const ICON = {
   left: svg('<path d="M15 4l-8 8 8 8"/>'), right: svg('<path d="M9 4l8 8-8 8"/>'), down: svg('<path d="M4 9l8 8 8-8"/>'),
-  drop: svg('<path d="M5 4l7 7 7-7M5 11l7 7 7-7M4 22h16"/>'), rot: svg('<path d="M19 12a7 7 0 1 1-2-5"/><path d="M19 3v5h-5"/>'),
+  drop: svg('<path d="M5 4l7 7 7-7M5 11l7 7 7-7M4 22h16"/>'), rot: svg('<path d="M19 12a7 7 0 1 1-2-5"/><path d="M19 3v5h-5"/>'), rotb: svg('<path d="M5 12a7 7 0 1 0 2-5"/><path d="M5 3v5h5"/>'),
   hold: svg('<rect x="4" y="6" width="16" height="12"/><path d="M9 12h6"/>'), pause: svg('<path d="M9 5v14M15 5v14"/>'),
 };
 

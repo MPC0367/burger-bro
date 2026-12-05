@@ -6,6 +6,10 @@ import { RULES, SHAPES, ghostY, pieceCells } from "./engine.js";
 const W = RULES.width;
 const HID = RULES.hiddenRows;
 const VIS = RULES.visibleRows;
+// The spawn rows, drawn as a dark lip above the playfield (5 Dec 2026). A new block starts with its top row in them, so
+// until then a block turned near the top showed with squares missing (an L looked like a flat bar), as if it could not
+// turn every way. Drawing only: the rules, and so the server's replay, are unchanged.
+export const LIP = HID;
 
 // One look per shape. Value, pattern and outline differ as well as hue, so the
 // pieces stay distinguishable without colour.
@@ -94,7 +98,10 @@ export function sizeCanvas(canvas, cssW, cssH) {
 
 // flash: { rows: [visible row indexes], until: ms } or null
 export function drawBoard(ctx, dpr, st, cell, { flash = null, now = 0 } = {}) {
-  const w = cell * W, h = cell * VIS;
+  const w = cell * W, h = cell * VIS, lip = LIP * cell;
+  px(ctx, 0, 0, w, lip, "#120A07");
+  ctx.save();
+  ctx.translate(0, lip); // from here on, y = 0 is the top of the playfield
   px(ctx, 0, 0, w, h, "#1C110D");
   // faint grid, kept off the cell edges' seams
   ctx.fillStyle = "rgba(255,240,220,0.045)";
@@ -119,7 +126,7 @@ export function drawBoard(ctx, dpr, st, cell, { flash = null, now = 0 } = {}) {
       }
     }
     for (const [x, y] of pieceCells(st.piece)) {
-      if (y < HID) continue;
+      if (y < HID - LIP) continue;
       ctx.drawImage(tileCanvas(st.piece.t, cell, dpr), x * cell, (y - HID) * cell, cell, cell);
     }
   }
@@ -128,6 +135,10 @@ export function drawBoard(ctx, dpr, st, cell, { flash = null, now = 0 } = {}) {
     ctx.fillStyle = `rgba(255,236,190,${0.75 * a})`;
     for (const r of flash.rows) ctx.fillRect(0, r * cell, w, cell);
   }
+  // the top of the playfield
+  ctx.fillStyle = "rgba(255,240,220,0.22)";
+  ctx.fillRect(0, 0, w, Math.max(1, Math.round(cell / 16)));
+  ctx.restore();
 }
 
 // A piece shape centred in a small box (next / hold previews).
