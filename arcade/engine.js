@@ -22,8 +22,10 @@
 // progresses"): a new level every 2,000 points (line and drop points), Level 1 cleared at 2,000 points; level 1 a row
 // every 0.7 s and only ×0.95 a level (level 5 0.57 s, level 10 0.45 s), never faster than 8 ticks. Line scores and the
 // slide time as bb-5.
-export const RULES_VERSION = "bb-6";
-const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 } };
+// bb-7 (5 Dec 2026, the owner: "make the scores increase faster"): every point source doubled: lines pay
+// 300/800/1400/2200 × level, a hard drop 4 a cell, a soft drop 2 a cell. Speed, 2,000-point levels and the slide time as bb-6.
+export const RULES_VERSION = "bb-7";
+const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-7": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 4, softDrop: 2 } };
 export const KNOWN_RULES = Object.freeze(Object.keys(GRAVITY));
 
 export const RULES = Object.freeze({
@@ -125,6 +127,8 @@ function scoreLevel(st) {
     st.events.push({ type: "milestone" });
   }
 }
+function hardDropOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).hardDrop || RULES.hardDropPoints; }
+function softDropOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).softDrop || RULES.softDropPoints; }
 function lockDelayOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).lockDelay || RULES.lockDelayTicks; }
 function gravityTicks(level, rules = RULES_VERSION) {
   const g = GRAVITY[rules] || GRAVITY[RULES_VERSION];
@@ -314,7 +318,7 @@ function shift(st, dx) {
 function hardDrop(st) {
   let n = 0;
   while (moveDown(st)) n++;
-  st.score += n * RULES.hardDropPoints;
+  st.score += n * hardDropOf(st.rules);
   st.events.push({ type: "hard", n });
   lock(st);
 }
@@ -357,7 +361,7 @@ export function step(st) {
   if (st.gravityCounter >= interval) {
     st.gravityCounter = 0;
     if (moveDown(st)) {
-      if (st.soft) st.score += RULES.softDropPoints;
+      if (st.soft) st.score += softDropOf(st.rules);
     }
   }
   if (st.piece && grounded(st)) {
