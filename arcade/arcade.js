@@ -667,7 +667,7 @@ function gameHooks() {
       } else if (r.blocked && !state.celebrated.has("b:" + run.id)) {
         state.celebrated.add("b:" + run.id);
         const s = main().querySelector(".bba-status");
-        if (s) s.textContent = t(r.blocked === "network" ? "couponNetwork" : r.blocked === "month" ? "couponMonth" : "couponDaily");
+        if (s) s.textContent = t(r.blocked === "network" ? "couponNetwork" : r.blocked === "month" ? "couponMonth" : r.blocked === "have" ? "couponHave" : "couponDaily");
       }
       hud(state.game ? state.game.hud() : {});
     },
