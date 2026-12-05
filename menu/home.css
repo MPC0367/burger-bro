@@ -774,7 +774,7 @@ html.nav-hidden .bro:not(.is-pinned):not(.is-stack) .bro-media { top: calc(var(-
 .recs-slide { position: relative; flex: 0 0 100%; min-width: 0; }
 .recs-slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 52%, rgba(20, 8, 5, .9) 100%); }
 .recs-slide:not(:first-child)::after { background: linear-gradient(180deg, transparent 40%, rgba(20, 8, 5, .92) 100%), linear-gradient(90deg, rgba(20, 8, 5, .62) 0%, rgba(20, 8, 5, .18) 46%, transparent 64%); }
-.recs-slide:not(:first-child) .bro-end-fig img { object-position: center 58%; }
+.recs-slide .bro-end-fig img { object-position: center 58%; }
 .recs-copy {
   position: absolute; bottom: clamp(40px, 9vh, 100px); left: 50%; transform: translateX(-50%); z-index: 2;
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;

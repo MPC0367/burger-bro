@@ -52,10 +52,10 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://burgerbrobangkok.com/#website","name":"Burger Bro!","alternateName":["Burger Bro","เบอร์เกอร์โบร"],"url":"https://burgerbrobangkok.com/","inLanguage":["en","th"],"publisher":{"@id":"https://burgerbrobangkok.com/#brand"}},
 {"@type":"Organization","@id":"https://burgerbrobangkok.com/#brand","name":"Burger Bro!","alternateName":["Burger Bro","เบอร์เกอร์โบร"],"legalName":"Salt & Light Co., Ltd.","url":"https://burgerbrobangkok.com/","logo":{"@type":"ImageObject","url":"https://burgerbrobangkok.com/favicon-burger-bro.png","width":192,"height":192},"sameAs":["https://www.facebook.com/BurgerbroThailand/","https://www.instagram.com/burgerbro_original/"]},
-{"@type":"Restaurant","@id":"https://burgerbrobangkok.com/#rama9","url":"https://burgerbrobangkok.com/","name":"Burger Bro! Rama 9","alternateName":"เบอร์เกอร์โบร พระราม 9","servesCuisine":["American","Burgers"],"priceRange":"฿101–250","image":["https://burgerbrobangkok.com/media/big-bro.jpg","https://burgerbrobangkok.com/media/bro-inside.jpg"],"hasMenu":"https://burgerbrobangkok.com/menu/","parentOrganization":{"@id":"https://burgerbrobangkok.com/#brand"},"acceptsReservations":false,"telephone":"+66-82-793-8855","address":{"@type":"PostalAddress","streetAddress":"443 Rama 9 Soi 49 (Seri 6 Rd), Suan Luang","addressLocality":"Bangkok","postalCode":"10250","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":13.7437797,"longitude":100.6320785},"hasMap":"https://maps.google.com/?cid=4340520789969302256","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Sunday"],"opens":"11:00","closes":"00:00"},
+{"@type":"Restaurant","@id":"https://burgerbrobangkok.com/#rama9","url":"https://burgerbrobangkok.com/","name":"Burger Bro! Rama 9","alternateName":"เบอร์เกอร์โบร พระราม 9","servesCuisine":["American","Burgers"],"priceRange":"฿101–250","image":["https://burgerbrobangkok.com/media/big-bro.jpg","https://burgerbrobangkok.com/media/menu-burger-bro.jpg"],"hasMenu":"https://burgerbrobangkok.com/menu/","parentOrganization":{"@id":"https://burgerbrobangkok.com/#brand"},"acceptsReservations":false,"telephone":"+66-82-793-8855","address":{"@type":"PostalAddress","streetAddress":"443 Rama 9 Soi 49 (Seri 6 Rd), Suan Luang","addressLocality":"Bangkok","postalCode":"10250","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":13.7437797,"longitude":100.6320785},"hasMap":"https://maps.google.com/?cid=4340520789969302256","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Sunday"],"opens":"11:00","closes":"00:00"},
 {"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"11:00","closes":"23:30"},
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"02:00"}]},
-{"@type":"Restaurant","@id":"https://burgerbrobangkok.com/#pattanakarn","url":"https://burgerbrobangkok.com/","name":"Burger Bro! Pattanakarn","alternateName":"เบอร์เกอร์โบร พัฒนาการ","servesCuisine":["American","Burgers"],"priceRange":"฿101–250","image":["https://burgerbrobangkok.com/media/big-bro.jpg","https://burgerbrobangkok.com/media/bro-inside.jpg"],"hasMenu":"https://burgerbrobangkok.com/menu/","parentOrganization":{"@id":"https://burgerbrobangkok.com/#brand"},"acceptsReservations":false,"address":{"@type":"PostalAddress","streetAddress":"1348 Phatthanakan Rd, Suan Luang","addressLocality":"Bangkok","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":13.7360497,"longitude":100.6234688},"hasMap":"https://maps.google.com/?cid=12405364053160930417","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"22:00"}]}]}
+{"@type":"Restaurant","@id":"https://burgerbrobangkok.com/#pattanakarn","url":"https://burgerbrobangkok.com/","name":"Burger Bro! Pattanakarn","alternateName":"เบอร์เกอร์โบร พัฒนาการ","servesCuisine":["American","Burgers"],"priceRange":"฿101–250","image":["https://burgerbrobangkok.com/media/big-bro.jpg","https://burgerbrobangkok.com/media/menu-burger-bro.jpg"],"hasMenu":"https://burgerbrobangkok.com/menu/","parentOrganization":{"@id":"https://burgerbrobangkok.com/#brand"},"acceptsReservations":false,"address":{"@type":"PostalAddress","streetAddress":"1348 Phatthanakan Rd, Suan Luang","addressLocality":"Bangkok","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":13.7360497,"longitude":100.6234688},"hasMap":"https://maps.google.com/?cid=12405364053160930417","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"22:00"}]}]}
 </script>
 <style>
 /* ============================================================
@@ -831,7 +831,7 @@ html.nav-hidden .bro:not(.is-pinned):not(.is-stack) .bro-media { top: calc(var(-
 .recs-slide { position: relative; flex: 0 0 100%; min-width: 0; }
 .recs-slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 52%, rgba(20, 8, 5, .9) 100%); }
 .recs-slide:not(:first-child)::after { background: linear-gradient(180deg, transparent 40%, rgba(20, 8, 5, .92) 100%), linear-gradient(90deg, rgba(20, 8, 5, .62) 0%, rgba(20, 8, 5, .18) 46%, transparent 64%); }
-.recs-slide:not(:first-child) .bro-end-fig img { object-position: center 58%; }
+.recs-slide .bro-end-fig img { object-position: center 58%; }
 .recs-copy {
   position: absolute; bottom: clamp(40px, 9vh, 100px); left: 50%; transform: translateX(-50%); z-index: 2;
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
@@ -1982,13 +1982,13 @@ html.shot-full .cinema { height: 980px; }
     <div class="recs-track">
       <div class="recs-slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
         <figure class="bro-end-fig">
-          <img src="media/bro-inside.jpg" srcset="media/bro-inside-640.jpg 640w, media/bro-inside-960.jpg 960w, media/bro-inside.jpg 1440w" sizes="100vw" width="1440" height="1440" loading="lazy"
-               alt="Cross-section of a double Burger Bro burger showing two juicy patties, melted cheddar and greens inside the homemade bun"
-               data-i18n-alt="bro.endalt">
+          <img src="media/menu-burger-bro.jpg" srcset="media/menu-burger-bro-640.jpg 640w, media/menu-burger-bro-960.jpg 960w, media/menu-burger-bro.jpg 1280w" sizes="100vw" width="1280" height="853" loading="lazy"
+               alt="Burger Bro: a beef patty under melted cheese, smoked bacon strips and the orange secret sauce in a soft bun, on a wooden board against a dark red wall"
+               data-i18n-alt="recs.d1alt">
         </figure>
         <div class="bro-end-copy container">
           <p class="recs-kicker mono"><span data-i18n="tag.sig">SIGNATURE</span> · ฿149</p>
-          <h3 class="h3 h3-light"><span class="lm"><span class="l" data-i18n="bro.endt">THIS IS THE INSIDE.</span></span></h3>
+          <h3 class="h3 h3-light"><span data-i18n="m.b1n">Burger Bro</span></h3>
           <p data-i18n="bro.endp">No assembly line stacks a burger like this. ฿149, built when you order it — beef, pork or chicken.</p>
           <a class="btn btn-mustard" href="#order" data-i18n="bro.cta">Order the signature</a>
         </div>
@@ -2889,7 +2889,6 @@ window.BB_TH = {
   "bro.s4p": "เนื้อเกรดดีปั้นมือ กดจนขอบกรอบเป็นลูกไม้ มีเบคอนรมควันรองอยู่ข้างใต้",
   "bro.s5t": "ซอส &amp; ฐาน",
   "bro.s5p": "ซอสสูตรลับของเบอร์เกอร์โบร ซึมลงขนมปังฐาน — ส่วนที่คุณจะคิดถึงในวันพรุ่งนี้",
-  "bro.endt": "ข้างในเป็นแบบนี้",
   "bro.endp": "ไม่มีสายพานไหนวางเบอร์เกอร์ได้แบบนี้ ฿149 ทำสดตอนสั่ง — เลือกเนื้อ หมู หรือไก่ได้",
   "bro.cta": "สั่งซิกเนเจอร์เลย",
   "bro.skip": "ข้ามไปที่เมนู ↓",
@@ -2910,10 +2909,10 @@ window.BB_TH = {
   "@aria:recs.prev": "เมนูก่อนหน้า",
   "@aria:recs.next": "เมนูถัดไป",
   "@aria:recs.dots": "เลือกเมนู",
+  "@alt:recs.d1alt": "เบอร์เกอร์โบร เนื้อวัวใต้ชีสละลาย เบคอนรมควัน และซอสสูตรลับสีส้ม ในขนมปังนุ่ม บนเขียงไม้ ฉากหลังผนังสีแดงเข้ม",
   "@alt:recs.d2alt": "ชิลลี่ด็อกในตะกร้าแดงของเบอร์เกอร์โบร ไส้กรอกในขนมปังนุ่ม ราดเชดดาร์ละลาย หมูสับพริก และฮาลาเปญโญ",
   "@alt:recs.d3alt": "ชีสซี่เบคอนด็อกในตะกร้าแดงของเบอร์เกอร์โบร ไส้กรอกในขนมปังนุ่ม โรยเบคอนกรอบเต็มหน้าบนเชดดาร์และหอมหัวใหญ่คาราเมล",
   "@alt:recs.c1alt": "เคิร์ลลี่ฟรายส์ในตะกร้าแดงของเบอร์เกอร์โบร พร้อมถ้วยซอสจิ้ม",
-  "@alt:bro.endalt": "ภาพผ่าครึ่งดับเบิลเบอร์เกอร์ของเบอร์เกอร์โบร เห็นเนื้อฉ่ำสองชั้น เชดดาร์ละลาย และผักในขนมปังโฮมเมด",
 
   "menu.l1": "เมนู",
   "menu.meta": "ราคาเป็นบาท · ยังไม่รวม VAT 7% · <b>B</b> เนื้อ / <b>P</b> หมู / <b>C</b> ไก่ ตามที่ระบุ",
