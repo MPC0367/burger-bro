@@ -667,7 +667,7 @@ function gameHooks() {
       } else if (r.blocked && !state.celebrated.has("b:" + run.id)) {
         state.celebrated.add("b:" + run.id);
         const s = main().querySelector(".bba-status");
-        if (s) s.textContent = t(r.blocked === "network" ? "couponNetwork" : "couponDaily");
+        if (s) s.textContent = t(r.blocked === "network" ? "couponNetwork" : r.blocked === "month" ? "couponMonth" : "couponDaily");
       }
       hud(state.game ? state.game.hud() : {});
     },
@@ -909,7 +909,9 @@ async function loadWallet() {
       const list = w.coupons.filter((c) => c.status === g);
       return list.length ? `<h2 class="bba-lab">${esc(t(g))}</h2><ul class="bba-coupons">${list.map(card).join("")}</ul>` : "";
     }).join("");
-    box.innerHTML = `<div class="bba-walletgrid"><div class="bba-card bba-mine">${sections || `<p>${esc(reward() ? t("noRewardsScore", rv()) : t("noRewards"))}</p>`}
+    // one reward a month: say when the next one can be won
+    const lock = w.monthLock ? `<p class="bba-note" role="note">${esc(t("monthLock", { d: new Date(w.monthLock.until + "T00:00:00+07:00").toLocaleDateString(lang() === "th" ? "th-TH" : "en-GB", { day: "numeric", month: "long", timeZone: "Asia/Bangkok" }) }))}</p>` : "";
+    box.innerHTML = `<div class="bba-walletgrid"><div class="bba-card bba-mine">${lock}${sections || lock ? sections : `<p>${esc(reward() ? t("noRewardsScore", rv()) : t("noRewards"))}</p>`}
         <hr><p class="bba-lab">${esc(t("points"))}</p>${w.points.entries.length ? `<p class="bba-mono">${esc(t("pointsBalance", { n: fmt(w.points.balance) }))}</p>` : `<p class="bba-fine">${esc(t("pointsNone"))}</p>`}</div>
       <div class="bba-receiptbox" data-receipt></div></div>`;
     const showReceipt = (c, focus = true) => {

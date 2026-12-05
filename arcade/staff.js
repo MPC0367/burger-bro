@@ -9,7 +9,7 @@ const ERR = {
   staff_login_failed: "Username or password not recognised.", rate_limited: "Too many attempts. Wait a while and try again.",
   coupon_not_found: "No coupon with that code. Check the code, or ask the customer to open it again in the arcade.",
   already_redeemed: "Already used. Do not give the benefit again.", coupon_expired: "This coupon has expired.",
-  coupon_void: "This coupon was withdrawn by Burger Bro.", wrong_branch: "This coupon isn't valid at this branch.",
+  coupon_void: "This coupon was withdrawn by Burger Bro.", wrong_branch: "This coupon isn't valid at this branch.", monthly_limit: "This player has already used a reward this month. Do not give the benefit.",
   reason_required: "Please write a reason (at least 3 characters).", network: "No connection. Try again.",
 };
 const errText = (e) => ERR[e.code] || "Something went wrong (" + (e.code || "error") + ").";
@@ -61,8 +61,8 @@ $("#lookForm").addEventListener("submit", (e) => { e.preventDefault(); lookUp($(
 // ---------- 02 inspect ----------
 function showCoupon(c, done = null) {
   const branch = $("#branch").value;
-  const ok = c.status === "available" && c.branchOk;
-  const reason = c.status !== "available" ? ERR[{ redeemed: "already_redeemed", expired: "coupon_expired", void: "coupon_void" }[c.status]] : !c.branchOk ? ERR.wrong_branch : "";
+  const ok = c.status === "available" && c.branchOk && !c.monthUsed;
+  const reason = c.status !== "available" ? ERR[{ redeemed: "already_redeemed", expired: "coupon_expired", void: "coupon_void" }[c.status]] : !c.branchOk ? ERR.wrong_branch : c.monthUsed ? ERR.monthly_limit : "";
   const box = $("#result");
   box.hidden = false;
   box.innerHTML = `
