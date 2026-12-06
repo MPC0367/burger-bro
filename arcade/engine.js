@@ -28,8 +28,11 @@
 // fewer points per block landed): the run ends at 50,000 points. From 20,000 (level 11) each level falls ×0.8 faster (was
 // ×0.95), down to a row every 3 ticks, and the line multiplier stays at 10. Soft drop a row every 2 ticks (was 1);
 // a hard drop 3 a cell (was 4), a soft drop 1 a cell (was 2). Below 20,000 the speed is as bb-7.
-export const RULES_VERSION = "bb-8";
-const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-7": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 4, softDrop: 2 }, "bb-8": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 3, softDrop: 1, softInterval: 2, hardFrom: 20000, hardFactor: 0.8, hardMin: 3, maxScore: 50000 } };
+// bb-9 (6 Dec 2026, the owner: "instead of capping it at 50,000 make it insanely hard after 50,000"): no top score.
+// From 50,000 points (level 26) a block falls a row every tick (the whole board in a third of a second) and locks
+// 12 ticks (0.2 s) after it lands (was 40). Everything below 50,000 as bb-8.
+export const RULES_VERSION = "bb-9";
+const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-7": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 4, softDrop: 2 }, "bb-8": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 3, softDrop: 1, softInterval: 2, hardFrom: 20000, hardFactor: 0.8, hardMin: 3, maxScore: 50000 }, "bb-9": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 3, softDrop: 1, softInterval: 2, hardFrom: 20000, hardFactor: 0.8, hardMin: 3, insaneFrom: 50000, insaneGravity: 1, insaneLock: 12 } };
 export const KNOWN_RULES = Object.freeze(Object.keys(GRAVITY));
 
 export const RULES = Object.freeze({
@@ -139,8 +142,11 @@ function maxScoreOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).m
 function lineMult(st) { const g = GRAVITY[st.rules] || GRAVITY[RULES_VERSION]; return g.hardFrom && g.levelScore ? Math.min(st.level, Math.floor(g.hardFrom / g.levelScore)) : st.level; }
 function capScore(st) { const m = maxScoreOf(st.rules); if (m && st.score > m) st.score = m; }
 function lockDelayOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).lockDelay || RULES.lockDelayTicks; }
+// bb-9 on: past insaneFrom points a landed block locks after insaneLock ticks.
+function lockDelayFor(st) { const g = GRAVITY[st.rules] || GRAVITY[RULES_VERSION]; return g.insaneFrom && g.levelScore && st.level >= 1 + Math.floor(g.insaneFrom / g.levelScore) ? g.insaneLock : lockDelayOf(st.rules); }
 function gravityTicks(level, rules = RULES_VERSION) {
   const g = GRAVITY[rules] || GRAVITY[RULES_VERSION];
+  if (g.insaneFrom && g.levelScore && level >= 1 + Math.floor(g.insaneFrom / g.levelScore)) return g.insaneGravity; // bb-9 on: past insaneFrom
   if (g.hardFrom && g.levelScore) {
     const hl = 1 + Math.floor(g.hardFrom / g.levelScore); // the level reached at hardFrom points
     if (level >= hl) return Math.max(g.hardMin, Math.round(g.base * Math.pow(g.factor, hl - 2) * Math.pow(g.hardFactor, level - hl + 1)));
@@ -382,7 +388,7 @@ export function step(st) {
   }
   if (st.piece && grounded(st)) {
     st.lockTimer++;
-    if (st.lockTimer >= lockDelayOf(st.rules)) lock(st);
+    if (st.lockTimer >= lockDelayFor(st)) lock(st);
   } else {
     st.lockTimer = 0;
   }
