@@ -58,7 +58,7 @@ export const STR = {
     spin: "Spin", niceOne: "Nice one, bro.", savedToRewards: "Saved to My rewards. Show the coupon to staff to redeem.",
     viewCoupon: "View my coupon", testReward: "Test reward — no redemption value", playAgain: "Play again",
     // finish
-    gameOver: "Game over", runSaved: "Run saved", finalScore: "Final score", verifyingScore: "Checking your score…",
+    gameOver: "Game over", maxScoreTitle: "Top score! 50,000", runSaved: "Run saved", finalScore: "Final score", verifyingScore: "Checking your score…",
     verified: "Verified", weeklyEntry: "Counts for this week", notWeekly: "Saved to your history (not a weekly entry)",
     heldReview: "This score is being reviewed before prizes are confirmed.",
     rejected: "This run couldn't be verified, so it wasn't saved to the leaderboard.",
@@ -198,7 +198,7 @@ export const STR = {
     wheelTitle: "หมุน ลุ้น แล้วเก็บรางวัลไว้", wheelLead: "ระบบเลือกและบันทึกรางวัลไว้ก่อน วงล้อแค่เผยผลนั้นให้เห็น",
     spin: "หมุน", niceOne: "เยี่ยมเลย!", savedToRewards: "บันทึกไว้ในรางวัลของฉันแล้ว ยื่นคูปองให้พนักงานเพื่อใช้สิทธิ์",
     viewCoupon: "ดูคูปองของฉัน", testReward: "รางวัลทดสอบ ใช้แลกจริงไม่ได้", playAgain: "เล่นอีกรอบ",
-    gameOver: "จบเกม", runSaved: "บันทึกรอบนี้แล้ว", finalScore: "แต้มรวม", verifyingScore: "กำลังตรวจแต้ม…",
+    gameOver: "จบเกม", maxScoreTitle: "ทำแต้มสูงสุดแล้ว! 50,000", runSaved: "บันทึกรอบนี้แล้ว", finalScore: "แต้มรวม", verifyingScore: "กำลังตรวจแต้ม…",
     verified: "ตรวจแล้ว", weeklyEntry: "นับเข้าการแข่งขันสัปดาห์นี้", notWeekly: "บันทึกในประวัติ (ไม่นับเข้าการแข่งขันประจำสัปดาห์)",
     heldReview: "แต้มนี้อยู่ระหว่างตรวจสอบก่อนยืนยันรางวัล",
     rejected: "ตรวจรอบนี้ไม่ผ่าน จึงไม่ได้บันทึกลงกระดานอันดับ",

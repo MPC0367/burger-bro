@@ -24,8 +24,12 @@
 // slide time as bb-5.
 // bb-7 (5 Dec 2026, the owner: "make the scores increase faster"): every point source doubled: lines pay
 // 300/800/1400/2200 × level, a hard drop 4 a cell, a soft drop 2 a cell. Speed, 2,000-point levels and the slide time as bb-6.
-export const RULES_VERSION = "bb-7";
-const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-7": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 4, softDrop: 2 } };
+// bb-8 (6 Dec 2026, the owner: "cap the score at 50,000 and significantly harder after 20,000", soft drop "too fast",
+// fewer points per block landed): the run ends at 50,000 points. From 20,000 (level 11) each level falls ×0.8 faster (was
+// ×0.95), down to a row every 3 ticks, and the line multiplier stays at 10. Soft drop a row every 2 ticks (was 1);
+// a hard drop 3 a cell (was 4), a soft drop 1 a cell (was 2). Below 20,000 the speed is as bb-7.
+export const RULES_VERSION = "bb-8";
+const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-7": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 4, softDrop: 2 }, "bb-8": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 3, softDrop: 1, softInterval: 2, hardFrom: 20000, hardFactor: 0.8, hardMin: 3, maxScore: 50000 } };
 export const KNOWN_RULES = Object.freeze(Object.keys(GRAVITY));
 
 export const RULES = Object.freeze({
@@ -129,9 +133,18 @@ function scoreLevel(st) {
 }
 function hardDropOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).hardDrop || RULES.hardDropPoints; }
 function softDropOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).softDrop || RULES.softDropPoints; }
+function softIntervalOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).softInterval || RULES.softDropInterval; }
+function maxScoreOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).maxScore || 0; }
+// bb-8 on: the multiplier for lines stops growing at the level reached at hardFrom points, and the score never passes maxScore.
+function lineMult(st) { const g = GRAVITY[st.rules] || GRAVITY[RULES_VERSION]; return g.hardFrom && g.levelScore ? Math.min(st.level, Math.floor(g.hardFrom / g.levelScore)) : st.level; }
+function capScore(st) { const m = maxScoreOf(st.rules); if (m && st.score > m) st.score = m; }
 function lockDelayOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).lockDelay || RULES.lockDelayTicks; }
 function gravityTicks(level, rules = RULES_VERSION) {
   const g = GRAVITY[rules] || GRAVITY[RULES_VERSION];
+  if (g.hardFrom && g.levelScore) {
+    const hl = 1 + Math.floor(g.hardFrom / g.levelScore); // the level reached at hardFrom points
+    if (level >= hl) return Math.max(g.hardMin, Math.round(g.base * Math.pow(g.factor, hl - 2) * Math.pow(g.hardFactor, level - hl + 1)));
+  }
   return Math.max(g.min, Math.round(g.base * Math.pow(g.factor, level - 1)));
 }
 
@@ -264,7 +277,8 @@ function lock(st) {
     for (let i = 0; i < full.length; i++) fresh.push(new Array(W).fill(""));
     st.board = [].concat(...fresh, ...kept);
     // Score with the level at lock, then update lines and level.
-    st.score += lineScoresOf(st.rules)[full.length] * st.level;
+    st.score += lineScoresOf(st.rules)[full.length] * lineMult(st);
+    capScore(st);
     const before = st.lines;
     st.lines += full.length;
     if (!levelScoreOf(st.rules)) st.level = levelForLines(st.lines, st.rules);
@@ -278,6 +292,7 @@ function lock(st) {
   }
   if (levelScoreOf(st.rules)) scoreLevel(st); // line and drop points both count
   st.events.push({ type: "lock", t: type });
+  if (maxScoreOf(st.rules) && st.score >= maxScoreOf(st.rules)) { endGame(st, "max_score"); return; }
   if (allHidden && !full.length) { endGame(st, "lock_out"); return; }
   st.holdUsed = false;
   if (st.phase === "milestone") {
@@ -319,6 +334,7 @@ function hardDrop(st) {
   let n = 0;
   while (moveDown(st)) n++;
   st.score += n * hardDropOf(st.rules);
+  capScore(st);
   st.events.push({ type: "hard", n });
   lock(st);
 }
@@ -356,12 +372,12 @@ export function step(st) {
   st.tick++;
   if (st.tick >= RULES.maxTicks) { endGame(st, "time_limit"); return; }
   if (!st.piece) return;
-  const interval = st.soft ? Math.min(RULES.softDropInterval, gravityTicks(st.level, st.rules)) : gravityTicks(st.level, st.rules);
+  const interval = st.soft ? Math.min(softIntervalOf(st.rules), gravityTicks(st.level, st.rules)) : gravityTicks(st.level, st.rules);
   st.gravityCounter++;
   if (st.gravityCounter >= interval) {
     st.gravityCounter = 0;
     if (moveDown(st)) {
-      if (st.soft) st.score += softDropOf(st.rules);
+      if (st.soft) { st.score += softDropOf(st.rules); capScore(st); }
     }
   }
   if (st.piece && grounded(st)) {

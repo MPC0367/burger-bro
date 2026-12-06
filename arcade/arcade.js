@@ -347,7 +347,7 @@ const VIEWS = {
 
   over: (run) => `<section class="bba-panel bba-narrow bba-overv">
     <p class="bba-kick">${esc(run && run.result && run.state !== "rejected" ? t("runSaved") : t("gameOver"))}</p>
-    <h1 class="bba-h">${esc(t("gameOver"))}</h1>
+    <h1 class="bba-h">${esc(t(run && run.result && run.result.score >= 50000 ? "maxScoreTitle" : "gameOver"))}</h1>
     ${!run ? `<p>${esc(t("verifyingScore"))}</p>` : run.state === "rejected" ? `<p class="bba-err">${esc(t("rejected"))}</p>` : `
       <p class="bba-lab">${esc(t("finalScore"))}</p><p class="bba-score">${fmt(run.result.score)}</p>
       <p class="bba-mono">${esc(t("verified"))} · ${esc(t("level"))} ${run.result.level} · ${run.result.lines} ${esc(t("lines"))}</p>
