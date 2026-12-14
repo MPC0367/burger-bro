@@ -9,7 +9,7 @@ Live: https://burgerbrobangkok.com/ (GitHub Pages, `main` branch, repository roo
 | Path | What it is |
 |---|---|
 | `index.html` | The homepage: markup, styles, Thai dictionary, script. **Its menu HTML is the one source of the menu.** |
-| `menu/index.html` | The full menu page (`/burger-bro/menu/`): search, category and protein filters, photo/details view, branch-aware ordering. `menu.js`, `menu.css` are its own; `menu-data.js` and `home.css` are **generated** from `index.html` (see "One menu, two pages") |
+| `menu/index.html` | The full menu page (`/burger-bro/menu/`): search, category and protein filters, photo/details view (on phones, up to 900 px, each dish's photo opens by itself as it crosses the middle of the screen, after a search or filter too, and its "View photo" button is for the keyboard only, as on the homepage: the owner, 14 Dec 2026), branch-aware ordering. `menu.js`, `menu.css` are its own; `menu-data.js` and `home.css` are **generated** from `index.html` (see "One menu, two pages") |
 | `shared/site.js` | Shared by both pages: the language/branch resolver (`BBPrefs`), the branch facts (`BB_BRANCHES`), Bangkok open-now (`BBSite.openState`) and `bbTrack` |
 | `tools/menu-data.mjs`, `tools/menu-parity.mjs` | Generate the menu page's data and styles from the homepage; check they are current (Node, no dependencies) |
 | `media/*.jpg` | Site photos (hero, burger section, shop) and the menu photos — since 4 Dec 2026 the owner's own studio photos (see "Photos") — each with a `-640` / `-960` resized copy |

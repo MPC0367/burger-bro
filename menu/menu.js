@@ -425,7 +425,82 @@
     });
   });
 
+  /* ---- phones: the dish crossing the middle of the screen opens its photo as you scroll, and again
+     after a search or a filter, as on the homepage (the owner, 14 Dec 2026: "when you scroll on here and
+     search … the photos also automatically dropdown"). The home stylesheet's .is-spot / .mrow-drop do the
+     drawing; under Reduce Motion each photo dish gets the homepage's thumbnail instead. Pressing a row
+     still opens the photo large. */
+  var narrow = window.matchMedia("(max-width: 900px)");
+  var plateSuffix = window.devicePixelRatio > 2.2 ? "-960." : "-640."; // phone plates are ~330px wide
+  var photoRows = rows.filter(function (r) { return r.it.image; });
+  var spotOn = false, spotCur = null, spotRaf = false, dropsMade = false, thumbsMade = false;
+  function ensureDrops() {
+    if (dropsMade) return;
+    dropsMade = true;
+    photoRows.forEach(function (r) {
+      var d = el("div", "mrow-drop"), im = document.createElement("img");
+      im.loading = "lazy"; im.decoding = "async"; im.alt = "";
+      im.src = "../" + r.it.image.replace("-640.", plateSuffix);
+      d.appendChild(im); r.li.appendChild(d);
+    });
+  }
+  function ensureThumbs() {
+    if (thumbsMade) return;
+    thumbsMade = true;
+    photoRows.forEach(function (r) {
+      var t = document.createElement("img");
+      t.className = "mrow-thumb"; t.loading = "lazy"; t.alt = ""; t.src = "../" + r.it.image;
+      r.li.appendChild(t);
+    });
+  }
+  function spotEval() {
+    spotRaf = false;
+    var best = null, bestD = Infinity;
+    if (spotOn && narrow.matches && !dlg.open) {
+      var vv = window.visualViewport, h = vv ? vv.height : window.innerHeight;
+      var mid = (vv ? vv.offsetTop : 0) + h * 0.5; // the part of the page the visitor can see (a keyboard shortens it)
+      rows.forEach(function (r) {
+        if (r.li.hidden || r.group.__el.hidden) return; // filtered out
+        var b = r.li.getBoundingClientRect();
+        var d = Math.abs((b.top + b.bottom) / 2 - mid);
+        if (d < bestD) { bestD = d; best = r.li; }
+      });
+      if (best && bestD > h * 0.45) best = null;
+      if (best && spotCur && best !== spotCur && !spotCur.closest("[hidden]")) {
+        var rc = spotCur.getBoundingClientRect();
+        if (bestD > Math.abs((rc.top + rc.bottom) / 2 - mid) - 24) best = spotCur; // hysteresis: beat the holder clearly
+      }
+    }
+    if (best === spotCur) return;
+    if (spotCur) spotCur.classList.remove("is-spot");
+    spotCur = best;
+    if (spotCur) spotCur.classList.add("is-spot");
+  }
+  function spotSchedule() {
+    if (!spotOn || spotRaf) return;
+    spotRaf = true;
+    requestAnimationFrame(spotEval);
+  }
+  function photoMode() {
+    if (!narrow.matches) { spotEval(); return; } // wide screens keep the Photo buttons; clears a lingering spotlight
+    if (reduceMotion) { ensureThumbs(); return; }
+    if (!spotOn) {
+      spotOn = true;
+      ensureDrops();
+      window.addEventListener("scroll", spotSchedule, { passive: true });
+      window.addEventListener("resize", spotSchedule);
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", spotSchedule);
+      dlg.addEventListener("close", spotSchedule);
+    }
+    spotEval();
+  }
+  if (narrow.addEventListener) narrow.addEventListener("change", photoMode);
+  var applyFilters = apply;
+  apply = function (push) { applyFilters(push); spotSchedule(); }; // a search or filter moves the list: look again
+  window.__spotCheck = spotEval; // QA hook: evaluate synchronously
+
   /* ---- go */
+  photoMode();
   readUrl();
   q.value = state.q;
   selectBranch(state.branch, P.resolve("branch").source);

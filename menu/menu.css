@@ -72,6 +72,9 @@ body[data-lang="th"] .mp-count { font-family: var(--font-th); font-size: 14px; l
 .mp-empty p { max-width: 60ch; }
 .mp-empty-acts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
 .mp .menu-group[hidden], .mp .menu-sets[hidden], .mp .set-stub[hidden], .mp .menu-foot > [hidden] { display: none; }
+/* a dish a search or filter leaves out (home.css gives .mrow display: grid, which beat the hidden attribute:
+   the count said "6 of 56" while every dish in a shown section stayed on screen; found 14 Dec 2026) */
+.mp .mrow[hidden] { display: none; }
 
 /* the row's own detail button (visible: tap, click and keyboard alike) */
 /* on the homepage this button appears only on keyboard focus; here it is always visible */
@@ -115,3 +118,13 @@ body[data-lang="th"] .mp-order-for { font-family: var(--font-th); font-size: 15p
 
 /* a dish with a photo opens it large when pressed */
 .mrow.mrow-zoom { cursor: zoom-in; }
+
+/* phones: a dish's photo opens by itself as the dish crosses the middle of the screen (menu.js), so its
+   "View photo" button is for the keyboard only, as on the homepage (the owner, 14 Dec 2026). Dishes
+   without a photo keep their visible "Details" button. */
+@media (max-width: 900px) {
+  .mp .mrow-zoom .mrow-name .mrow-view.mrow-view:not(:focus-visible) {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
