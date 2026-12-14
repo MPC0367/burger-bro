@@ -374,3 +374,81 @@
 .bba-wheelnow { grid-column: 1 / -1; text-align: center; }
 .bba-wheelnow .bba-wheel-box { width: min(100%, 360px); margin: 10px auto 22px; cursor: pointer; }
 .bba-wheelnow .bba-spin-go { max-width: 360px; margin: 0 auto; font-size: 20px; }
+
+.bba .bba-wheel-box{position:relative;aspect-ratio:1;filter:drop-shadow(4px 6px 0 #221511);isolation:isolate;container-type:inline-size}
+.bba .bba-wspin,.bba .bba-wframe{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.bba .bba-wheel{width:100%;height:100%;display:block}
+.bba .bba-wgloss,.bba .bba-flapper:after{display:none}
+.bba .bba-wheel-box .bba-whub{position:absolute;top:35%;left:35%;width:30%;height:30%;display:block;transform:none;animation:none;background:none;border:0;box-shadow:none;padding:0}
+.bba .bba-whub svg{display:block;width:100%}
+.bba .bba-flapper{position:absolute;top:-2%;left:50%;width:11%;height:15%;transform:translateX(-50%);transform-origin:50% 25%;transition:transform .1s;background:#221511;clip-path:polygon(20% 0,80% 0,100% 17%,100% 40%,50% 100%,0 40%,0 17%)}
+.bba .bba-flapper:before{content:'';position:absolute;inset:7% 10% 14%;clip-path:inherit;background:radial-gradient(circle at center 23%,#fff3c5 0 10%,#221511 11% 18%,transparent 19%),linear-gradient(90deg,#ff5330 50%,#d52a17 50%)}
+.bba .bba-flapper.is-kick{transform:translateX(-50%) rotate(var(--kick,-22deg));transition-duration:.035s}
+.bbLamp{animation:bbLight 1.2s steps(1) infinite}.l1{animation-delay:-.4s}.l2{animation-delay:-.8s}
+@keyframes bbLight{0%{fill:#fff7d1}33%{fill:#ffbc22}66%{fill:#fff7d1}}
+.bba .bba-winseg{fill:#fff;opacity:0}.bba .bba-winseg.is-on{opacity:.23;animation:none}
+.bba .bba-wheelnow .bba-wheel-box{width:min(100%,460px);margin:18px auto 26px}
+.bba .bba-wheelnow .bba-spin-go{max-width:420px;font:400 28px var(--b-display);letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){.bbLamp{animation:none}}
+/* the wheel on the results screen sits on the page: no card around it */
+.bba .bba-wheels .bba-wheelnow{background:none;border:0;box-shadow:none;padding:0}
+
+/* ---------- the prize wheel's stage: grid paper, blocks, "Spin to Win!", the wheel and a big spin button ---------- */
+.bba-main:has(.bba-stage) { background-color: #f8efdb; background-image: linear-gradient(#9a602113 1px, transparent 1px), linear-gradient(90deg, #9a602113 1px, transparent 1px); background-size: 28px 28px; background-attachment: local; }
+.bba .bba-overv:has(.bba-stage) { max-width: 1040px; text-align: center; }
+.bba .bba-overv:has(.bba-stage) > .bba-actions { justify-content: center; }
+.bba .bba-wheels:has(.bba-stage) > .bba-h3, .bba .bba-wheels:has(.bba-stage) > .bba-fine { display: none; }
+.bba .bba-wheels:has(.bba-stage) .bba-choices { margin: 0; }
+.bba .bba-wheelnow { padding: 0; }
+.bba .bba-stage { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(10px, 1.7svh, 18px); padding: clamp(8px, 2svh, 24px) clamp(0px, 2vw, 16px) clamp(18px, 3svh, 32px); color: var(--b-ink); }
+.bba .bba-wheelv.bba-stage { max-width: none; min-height: 100%; justify-content: center; }
+.bba .bba-decor { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.bba .bba-decor svg { position: absolute; width: clamp(64px, 9vw, 150px); display: block; }
+.bba .bba-stage-h { margin: 0; font: 400 clamp(46px, min(9vw, 9svh), 92px)/.95 var(--b-display); letter-spacing: -.01em; text-transform: uppercase; color: var(--b-ink); text-shadow: 2px 2px #fff8e8, 4px 4px #eeaa2d; }
+.bba .bba-stage-h span { color: var(--b-red); }
+.bba[lang="th"] .bba-stage-h { font-family: var(--b-th); font-weight: 800; line-height: 1.15; letter-spacing: 0; }
+.bba .bba-tier { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; font: 700 clamp(12px, 1.7svh, 16px)/1.2 var(--b-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--b-ink); }
+.bba .bba-tier::before, .bba .bba-tier::after { content: ""; flex: none; width: 42px; height: 12px; background: conic-gradient(var(--b-ink) 25%, transparent 0 50%, var(--b-ink) 0 75%, transparent 0) 0 0 / 12px 12px; }
+.bba[lang="th"] .bba-tier { font-family: var(--b-th); letter-spacing: .02em; }
+.bba .bba-stage-wheel { position: relative; width: 100%; display: flex; justify-content: center; }
+.bba .bba-stage .bba-wheel-box { width: min(100%, 560px, 58svh); min-width: min(100%, 280px); margin: 6px auto 4px; }
+.bba .bba-bigspin { width: min(100%, 480px); min-height: 0; margin: 6px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: clamp(12px, 1.6svh, 16px) 18px;
+  background: #d4301b; border: 4px solid var(--b-ink); color: #fff9ec; cursor: pointer; text-transform: uppercase;
+  box-shadow: 0 6px var(--b-ink), inset 0 4px #ff6746, inset 0 -5px #9f2012; font: 400 clamp(26px, 3.7svh, 38px)/1 var(--b-display); letter-spacing: .05em; text-shadow: 2px 2px #80170c; transition: background .15s, translate .08s, box-shadow .08s; }
+.bba .bba-bigspin:hover:not(:disabled) { background: #ee4026; }
+.bba .bba-bigspin:active:not(:disabled) { translate: 0 3px; box-shadow: 0 3px var(--b-ink), inset 0 4px #ff6746, inset 0 -5px #9f2012; }
+.bba .bba-bigspin:disabled { cursor: progress; }
+.bba .bba-bigspin:focus-visible { outline: 4px solid #2374ac; outline-offset: 5px; }
+.bba[lang="th"] .bba-bigspin { font-family: var(--b-th); font-weight: 800; letter-spacing: .02em; }
+.bba .bba-bigspin[hidden] { display: none; }
+.bba .bba-stage-note { margin: 4px 0 0; max-width: 52ch; font: 11px/1.5 var(--b-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--b-ink); }
+.bba[lang="th"] .bba-stage-note { font-family: var(--b-th); font-size: 13px; letter-spacing: .02em; text-transform: none; }
+/* the prize pops up over everything on a dark backdrop, as in the wheel demo */
+.bba .bba-stage .bba-reveal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: #221511aa; animation: bba-fade .3s .5s both; }
+.bba .bba-stage .bba-reveal[hidden] { display: none; }
+.bba .bba-reveal-card { position: relative; width: min(87vw, 380px); max-height: 100%; overflow: auto; padding: 24px; text-align: center; color: var(--b-ink);
+  background: #fff8e8; border: 4px solid var(--b-ink); box-shadow: 7px 7px 0 var(--b-ink); font: 14px/1.4 var(--b-mono); animation: bba-reveal-in .38s cubic-bezier(.2, 1.4, .4, 1) .55s both; }
+.bba .bba-reveal-kick { margin: 0; font: 700 14px/1.2 var(--b-mono); letter-spacing: .06em; text-transform: uppercase; }
+.bba .bba-prize-ico { display: block; width: 110px; margin: 20px auto; }
+.bba .bba-reveal-name { margin: 18px 0; font: 400 42px/1 var(--b-display); color: var(--b-red); text-transform: uppercase; }
+.bba .bba-reveal-sub { margin: 0; font: 700 14px/1.4 var(--b-mono); }
+.bba .bba-reveal-card .bba-bigspin { width: 100%; margin-top: 24px; font-size: 23px; }
+.bba .bba-reveal-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; margin: 10px 0 -8px; font: 12px var(--b-mono); }
+.bba .bba-reveal-links .bba-link { font: 700 12px var(--b-mono); letter-spacing: .06em; text-transform: uppercase; }
+.bba[lang="th"] .bba-reveal-kick, .bba[lang="th"] .bba-reveal-sub, .bba[lang="th"] .bba-reveal-links .bba-link { font-family: var(--b-th); letter-spacing: .02em; text-transform: none; }
+.bba[lang="th"] .bba-reveal-name { font: 800 40px/1.15 var(--b-th); }
+@keyframes bba-reveal-in { from { opacity: 0; scale: .8; } }
+@keyframes bba-fade { from { opacity: 0; } }
+@media (max-width: 650px) {
+  .bba .bba-decor svg { width: 52px; }
+  .bba .bba-decor svg:nth-child(n+3):nth-child(-n+6) { display: none; }
+  .bba .bba-decor svg:nth-child(-n+2) { top: 1% !important; width: 11vw; }
+  .bba .bba-tier::before, .bba .bba-tier::after { width: 30px; }
+  .bba .bba-reveal-card { padding: 20px 18px; }
+}
+@media (max-aspect-ratio: 11/10) { .bba .bba-decor svg:nth-child(3), .bba .bba-decor svg:nth-child(4) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bba .bba-stage .bba-reveal, .bba .bba-reveal-card { animation: none; } .bba .bba-bigspin { transition: none; } }
+/* the spinning disc is clipped to its circle, so its corners never widen the page while it turns */
+.bba .bba-wclip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+/* on the results screen the stage ends at the button: no blocks along its bottom edge */
+.bba .bba-wheels .bba-decor svg:nth-child(n+7) { display: none; }

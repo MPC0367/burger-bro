@@ -338,12 +338,14 @@ const VIEWS = {
     </section>`;
   },
 
-  wheel: (run) => `<section class="bba-wheelv">
-    <h1 class="bba-h2">${esc(t("wheelTitle"))}</h1><p>${esc(t("wheelLead"))}</p>
-    <div class="bba-wheelrow">
-      <div class="bba-wheel-box">${wheelFrame()}<div class="bba-wspin">${wheelSvg(run)}</div><div class="bba-wgloss" aria-hidden="true"></div><div class="bba-whub" aria-hidden="true"><span>BURGER</span><b>BRO!</b></div><div class="bba-flapper" aria-hidden="true"></div></div>
-      <div class="bba-reveal bba-card" hidden aria-live="polite"></div>
-    </div></section>`,
+  wheel: (run) => `<section class="bba-wheelv bba-stage">${stageDecor()}
+    ${stageHead("h1", run.wheelScore)}
+    <div class="bba-stage-wheel">
+      <div class="bba-wheel-box">${wheelFrame()}<div class="bba-wclip"><div class="bba-wspin">${wheelSvg(run)}</div></div><div class="bba-wgloss" aria-hidden="true"></div><div class="bba-whub" aria-hidden="true">${bbHub()}</div><div class="bba-flapper" aria-hidden="true"></div></div>
+      <div class="bba-reveal" hidden aria-live="polite"></div>
+    </div>
+    <button type="button" class="bba-bigspin" disabled tabindex="-1" aria-hidden="true">${esc(stageText().spinning)}</button>
+    <p class="bba-stage-note">${esc(t("wheelLead"))}</p></section>`,
 
   over: (run) => `<section class="bba-panel bba-narrow bba-overv">
     <p class="bba-kick">${esc(run && run.result && run.state !== "rejected" ? t("runSaved") : t("gameOver"))}</p>
@@ -575,6 +577,37 @@ const actions = {
   },
 };
 
+// The prize wheel's stage (the owner, 14 Dec 2026: the wheel demo's background, "Spin to Win!" and spin button):
+// grid paper with burger-coloured blocks around a big heading, the wheel's name, the wheel and a big spin button.
+// Every wheel uses it: each prize wheel on the results screen and the wheel that spins.
+const STAGE_TEXT = {
+  en: { title: 'SPIN TO <span>WIN!</span>', spinning: "Spinning…", prize: "Your prize", testPrize: "Test prize" },
+  th: { title: 'หมุนลุ้น<span>รางวัล!</span>', spinning: "กำลังหมุน…", prize: "รางวัลของคุณ", testPrize: "รางวัลทดสอบ" },
+};
+const stageText = () => STAGE_TEXT[lang()] || STAGE_TEXT.en;
+function stageHead(tag, score) {
+  return `<${tag} class="bba-stage-h">${stageText().title}</${tag}>${score ? `<p class="bba-tier">${esc(t("wheelName", { n: fmt(score) }))}</p>` : ""}`;
+}
+const BLOCK_COLORS = [["#d63822", "#91251b", "#ff9578"], ["#ffbd27", "#cb7917", "#ffe991"], ["#68aa34", "#357223", "#c0e680"], ["#d4934a", "#93552b", "#ffe7a6"]];
+const BLOCK_MARKS = ["M6 12h5V8h8v4h5v5h-6v-4h-6v4H6Z", "M7 8h5v5H7ZM16 16h6v6h-6Z", "M6 10h5v5h6v-5h6v5h-5v5h-8v-5H6Z", "M6 7h5v4H6ZM15 15h6v4h-6Z"];
+function stageBlock(rows, i, style) {
+  const [c, d, l] = BLOCK_COLORS[i];
+  let tiles = "";
+  rows.forEach((r, y) => [...r].forEach((v, x) => {
+    if (v === ".") return;
+    tiles += `<g transform="translate(${x * 30} ${y * 30})"><path fill="#221511" d="M0 0H30V30H0Z"/><path fill="${c}" d="M2 2H28V28H2Z"/><path fill="${l}" d="M2 2H28V6H6V28H2Z"/><path fill="${d}" d="M28 28H2V24H24V6H28Z"/><path fill="${i === 1 ? d : l}" d="${BLOCK_MARKS[i]}"/></g>`;
+  }));
+  return `<svg style="${style}" viewBox="0 0 90 ${30 * rows.length}" focusable="false">${tiles}</svg>`;
+}
+function stageDecor() {
+  return `<div class="bba-decor" aria-hidden="true">${[
+    [["xx.", ".xx"], 0, "left:3%;top:4%;rotate:-12deg"], [["..x", "xxx"], 1, "right:4%;top:6%;rotate:13deg"],
+    [[".xx", "xx."], 2, "left:7%;top:42%;rotate:12deg"], [[".xx", ".xx"], 3, "right:8%;top:46%;rotate:-10deg"],
+    [["x..", "xxx"], 1, "left:2%;top:68%;rotate:-9deg"], [["xxx", ".x."], 0, "right:3%;top:71%;rotate:9deg"],
+    [["x..", "xxx"], 3, "left:-1%;bottom:-2%"], [[".xx", "xx."], 2, "right:-1%;bottom:-1%"],
+  ].map(([rows, i, style]) => stageBlock(rows, i, style)).join("")}</div>`;
+}
+
 // The wheels this finished run reached: the wheel itself, ready to spin (the owner, 5 Dec 2026: show the wheel
 // right away, not only a button), or what it won, or why not. Spinning goes to the wheel view, which looks the same.
 function wheelsBox(run) {
@@ -585,10 +618,13 @@ function wheelsBox(run) {
     const ready = !w.spin && !w.blocked && w.wheel && (w.wheel.segments || []).length;
     const body = w.spin ? `<p class="bba-prize">${esc(t("wheelWon", { benefit: pick(w.spin.coupon, "benefit") }))}</p>`
       : w.blocked ? `<p class="bba-note" role="note">${esc(t("wheelBlocked_" + w.blocked))}</p>`
-      : ready ? `<div class="bba-wheel-box bba-wheel-ready" data-act="spinTier" data-tier="${esc(w.tier)}" aria-hidden="true">${wheelFrame()}<div class="bba-wspin">${wheelSvg({ wheel: w.wheel })}</div><div class="bba-wgloss"></div><div class="bba-whub"><span>BURGER</span><b>BRO!</b></div><div class="bba-flapper"></div></div>
-        <button type="button" class="bba-btn bba-red bba-wide bba-spin-go" data-act="spinTier" data-tier="${esc(w.tier)}" aria-label="${esc(t("spinNow", { n: fmt(w.score) }))}" data-autofocus>${esc(t("spinGo"))}</button>`
+      : ready ? `<div class="bba-stage">${stageDecor()}${stageHead("h2", w.score)}
+        <div class="bba-stage-wheel"><div class="bba-wheel-box bba-wheel-ready" data-act="spinTier" data-tier="${esc(w.tier)}" aria-hidden="true">${wheelFrame()}<div class="bba-wclip"><div class="bba-wspin">${wheelSvg({ wheel: w.wheel })}</div></div><div class="bba-wgloss"></div><div class="bba-whub">${bbHub()}</div><div class="bba-flapper"></div></div></div>
+        <button type="button" class="bba-bigspin bba-spin-go" data-act="spinTier" data-tier="${esc(w.tier)}" aria-label="${esc(t("spinNow", { n: fmt(w.score) }))}" data-autofocus>${esc(t("spinGo"))}</button>
+        <p class="bba-stage-note">${esc(t("wheelOnce"))}</p></div>`
       : `<button type="button" class="bba-btn bba-mustard bba-wide" data-act="spinTier" data-tier="${esc(w.tier)}">${esc(t("spinNow", { n: fmt(w.score) }))}</button>`;
-    return `<div class="bba-card bba-opt${ready ? " bba-wheelnow" : ""}"><p class="bba-kick">${esc(name)}</p>${body}</div>`;
+    // A wheel ready to spin is its own stage (its heading names the wheel); the others stay small cards.
+    return ready ? `<div class="bba-wheelnow">${body}</div>` : `<div class="bba-card bba-opt"><p class="bba-kick">${esc(name)}</p>${body}</div>`;
   };
   return `<div class="bba-wheels"><h2 class="bba-h3">${esc(t("wheelsTitle"))}</h2><div class="bba-choices">${ws.map(card).join("")}</div>
     <p class="bba-fine">${esc(t("wheelOnce"))}</p><div class="bba-msg"></div></div>`;
@@ -939,61 +975,193 @@ async function loadWallet() {
 // prizes and a flapper that clicks over each one, a wind-up, a long spin that creeps over the
 // last pegs and settles back, then the winning slice glows while the lights flash.
 const BULBS = 24;
-function wheelFrame() {
-  const bulbs = [];
-  for (let i = 0; i < BULBS; i++) {
-    const r = (i / BULBS) * Math.PI * 2;
-    bulbs.push(`<circle class="bba-bulb ${i % 2 ? "is-b" : "is-a"}" cx="${(120 + 111 * Math.sin(r)).toFixed(2)}" cy="${(120 - 111 * Math.cos(r)).toFixed(2)}" r="4.6"/>`);
-  }
-  return `<svg class="bba-wframe" viewBox="0 0 240 240" aria-hidden="true">
-    <defs>
-      <linearGradient id="bbaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".35" stop-color="#F1A62B"/><stop offset=".62" stop-color="#9B5E12"/><stop offset="1" stop-color="#FFD36B"/></linearGradient>
-    </defs>
-    <circle cx="120" cy="120" r="119" fill="#221511"/>
-    <circle cx="120" cy="120" r="111" fill="none" stroke="url(#bbaGold)" stroke-width="15"/>
-    <circle cx="120" cy="120" r="118.5" fill="none" stroke="#221511" stroke-width="2"/>
-    <circle cx="120" cy="120" r="103" fill="none" stroke="#221511" stroke-width="2"/>
-    ${bulbs.join("")}
-  </svg>`;
+const bbArt={
+burger:`
+......########......
+....##yyyyyyyy##....
+...#yywyyyyywyyy#...
+..#ywwyyywyyyywyy#..
+.#yyyyywyyyyyyyyyy#.
+.#yyooyyyyyyyyyooy#.
+#yy###yyyyyyyy###yy#
+#oyy##yyyyyyyy##yyo#
+#ooy##yy#yy#yy##yoo#
+.###yyyyy##yyyyy###.
+#hgg############ggh#
+#ggghggghggghggghgg#
+.##ggg##gggg##ggg##.
+.#rr##rrrrrrwrr##r#.
+..################..
+.#yyyyyyyyyyyyyyyy#.
+#bbbbbbyyybbbbbyybb#
+#bbdbbbbybbdbbbbbbd#
+.##################.
+.#oyyyyyyyyyyyyyyo#.
+..#oooooooooooooo#..
+...##############...`,
+shake:`
+.........####
+.........#rr#
+........#rr#.
+.....###rr#..
+...##ppp##...
+..#ppwwppp#..
+.#wwwppwwww#.
+#wwwwwwwwwww#
+#############
+.#ppwpprrrr#.
+.#pwwppprrr#.
+.#pwwpppprr#.
+..#pwppprr#..
+..#pwppprr#..
+..#ppppprr#..
+...#wwwww#...
+...#######...`,
+beer:`
+...####..###....
+..#wwww##www#...
+.#wwwwwwwwwww#..
+#www#wwwww#www#.
+#ww#y#www#yy##..
+.##yyw###yyo####
+.#oyywyoyyyo#ww#
+.#oyywyoyyyo##w#
+.#oyywyoyyyo##w#
+.#oyywyoyyyo#ww#
+.#oyywyoyyyo###.
+.#oooooooooo#...
+.#wwwwwwwwww#...
+..##########....`,
+root:`
+......####....
+......#rr#....
+......#rr#....
+..##########..
+.#wwwwwwwww#..
+#www##wwwww##.
+#ww#bb####ww#.
+.##bwbdbbb##..
+.#dbwbdbbbd#..
+.#dbbbbbbbd#..
+.#ryyyyyyyr#..
+.#rryrrryrr#..
+.#ryyyyyyyr#..
+..#bbbbbbd#...
+..#ddddddd#...
+..#########...`,
+dog:`
+............####..
+..........##yyyy#.
+........##yyyoorr#
+......##yyyoorrwr#
+....##yyyoorryrr#y#
+..##yyyoorryyyrr#y#
+.#yyyoorryyyrr#yyo#
+#yyoorrrryrr#yyyo#.
+#yorryyrrr#yyyo##..
+#orryyrr#yyyo##....
+.#rryr#yyyo##......
+..###yyyo##........
+....#####..........`,
+corn:`
+.......####.....
+......#ywyy#....
+..####oyoyy#....
+.#ywyy#yyyy####.
+.#yyoyy#oo#ywyy#
+..#yoyo###yyoyy#
+.###oo#yyy#yoyo#
+#rrr######o####.
+#rrwwrrwwrrrrr#.
+.#rwwrrwwrrwr#..
+.#rwwrrwwrrwr#..
+..#rwrrwwrrr#...
+..#rrrrrrrrr#...
+...#########....`,
+wedges:`
+...###..##......
+..#yyo##yy#..##.
+..#ywo#yyyo##yy#
+..#ywo#yyyoyyyo#
+..#yyoyyyoyyyo#.
+.#oyyoyyoyyyo#..
+#r#oooyooyoo##..
+#rr########rr#..
+#rrrwwwwrrrrd#..
+.#rrryyrrrrd#...
+.#rryyyyrrrd#...
+..#rryyrrrd#....
+..#rrrrrrrd#....
+...########.....`,
+ticket:`
+.###############.
+#yyyyyyyyyyyyyyy#
+#ywyy###yyyyyyyo#
+#yyy#www#yyy#wyo#
+.##y#www#yy#wyo#.
+..#yy###yy#wyyy#.
+..#yyyyyy#wyyyy#.
+..#yyyyy#wyy###..
+.##yyyy#wyy#www##
+#oyyyy#wyyy#wwwy#
+#oyyy#wyyyy###yo#
+#ooooooooooooooo#
+.###############.`,
+star:`
+.....##.....
+....#yy#....
+....#yy#....
+####yyyy####
+#yyyyyyyyyy#
+.#yyyyyyyy#.
+..#yyyyyy#..
+..#yyyyyy#..
+.#yyy##yyy#.
+.#yy#..#yy#.
+.###....###.`
+};
+const bbInk='#221511';
+function bbSprite(key,x,y,size){
+ const colors={'#':bbInk,y:'#ffc537',w:'#fff9df',r:'#e73a23',g:'#73b731',h:'#c1ec64',o:'#ec8420',b:'#964623',d:'#571f12',p:'#ff9baf'};
+ const rows=bbArt[key].trim().split('\n'), w=Math.max(...rows.map(r=>r.length)),s=size/Math.max(w,rows.length);
+ const paths={}; rows.forEach((r,j)=>[...r].forEach((c,i)=>{if(colors[c])paths[c]=(paths[c]||'')+'M'+i+' '+j+'h1v1h-1Z'}));
+ return '<g transform="translate('+[x-w*s/2,y-rows.length*s/2].join(' ')+') scale('+s+')">'+Object.entries(paths).map(([c,d])=>'<path fill="'+colors[c]+'" stroke="'+colors[c]+'" stroke-width=".12" d="'+d+'"/>').join('')+'</g>';
 }
-function wheelSvg(run) {
-  const segs = (run.wheel && run.wheel.segments) || [];
-  const odds = run.spin ? run.spin.odds : segs.map((s) => ({ id: s.id, weight: s.weight }));
-  const total = odds.reduce((a, s) => a + s.weight, 0) || 1;
-  const colors = ["#C42B1C", "#F1A62B", "#6E150D", "#F5EEDF", "#E03A24", "#221511", "#D8A35A"];
-  let a0 = -90;
-  const parts = [], pegs = [], lines = [];
-  const R = 100;
-  const rad = (d) => (d * Math.PI) / 180;
-  odds.forEach((o, i) => {
-    const sweep = (o.weight / total) * 360;
-    const a1 = a0 + sweep;
-    const x0 = R + R * Math.cos(rad(a0)), y0 = R + R * Math.sin(rad(a0)), x1 = R + R * Math.cos(rad(a1)), y1 = R + R * Math.sin(rad(a1));
-    const mid = a0 + sweep / 2;
-    const lx = R + R * 0.62 * Math.cos(rad(mid)), ly = R + R * 0.62 * Math.sin(rad(mid));
-    const seg = segs.find((s) => s.id === o.id) || { label_en: o.id, label_th: o.id };
-    let fill = colors[i % colors.length];
-    if (i === odds.length - 1 && odds.length > 1 && fill === colors[0]) fill = colors[2]; // never two alike side by side
-    const dark = ["#C42B1C", "#6E150D", "#E03A24", "#221511"].includes(fill);
-    const d = `M${R},${R} L${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 ${sweep > 180 ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`;
-    parts.push(`<path d="${d}" fill="${fill}"/>`);
-    parts.push(`<path class="bba-winseg" data-seg="${esc(o.id)}" d="${d}"/>`);
-    lines.push(`<line x1="${R}" y1="${R}" x2="${x0.toFixed(2)}" y2="${y0.toFixed(2)}"/>`);
-    pegs.push(`<circle cx="${(R + 95 * Math.cos(rad(a0))).toFixed(2)}" cy="${(R + 95 * Math.sin(rad(a0))).toFixed(2)}" r="2.6"/>`);
-    if (sweep > 14) {
-      const size = sweep > 60 ? 10 : sweep > 38 ? 9 : 7.5;
-      parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" transform="rotate(${(mid + 90).toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})" text-anchor="middle" dominant-baseline="middle" fill="${dark ? "#FFF9EE" : "#221511"}" font-size="${size}" font-family="Anton, Impact, sans-serif" letter-spacing=".4" paint-order="stroke" stroke="${dark ? "rgba(34,21,17,.55)" : "rgba(255,249,238,.6)"}" stroke-width="1.4">${esc(pick(seg, "label"))}</text>`);
-    }
-    o._mid = mid; o._sweep = sweep; o._start = a0 + 90; // degrees clockwise from the top
-    a0 = a1;
-  });
-  wheelSvg.odds = odds;
-  return `<svg class="bba-wheel" viewBox="0 0 200 200" role="img" aria-label="${esc(t("odds"))}">
-    <defs><radialGradient id="bbaShade"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset=".93" stop-color="#000" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient></defs>
-    ${parts.join("")}<circle cx="100" cy="100" r="100" fill="url(#bbaShade)" pointer-events="none"/>
-    <g stroke="#FFE7A3" stroke-width="1.6" opacity=".9">${lines.join("")}</g>
-    <g fill="#FFE08A" stroke="#6E4A0E" stroke-width=".8">${pegs.join("")}</g>
-  </svg>`;
+function bbIcon(label){
+ for(const [re,k] of [[/shake/i,'shake'],[/root/i,'root'],[/beer/i,'beer'],[/dog/i,'dog'],[/corn/i,'corn'],[/wedg|fries/i,'wedges'],[/burger/i,'burger'],[/%/,'ticket']])if(re.test(label))return k;
+ return 'star';
+}
+function wheelFrame(){
+ let out='<svg class="bba-wframe" viewBox="-300 -300 600 600" aria-hidden="true"><circle r="296" fill="#ee9b21" stroke="#221511" stroke-width="8"/><circle r="288" fill="#ffd456" stroke="#fff2b3" stroke-width="5"/><circle r="277" fill="none" stroke="#221511" stroke-width="29"/>';
+ for(let i=0;i<36;i++)out+='<g transform="rotate('+i*10+')"><rect class="bbLamp l'+i%3+'" x="-7" y="-284" width="14" height="14" rx="2" fill="#fff1b5"/><path d="M-6 -283h6v5h-6Z" fill="#fff" opacity=".7"/></g>';
+ return out+'<circle r="260" fill="#221511" stroke="#f8aa24" stroke-width="5"/></svg>';
+}
+function wheelSvg(run){
+ const list=run.wheel?.segments||[],odds=(run.spin?.odds||list).map(s=>({id:s.id,weight:Number(s.weight)})),total=odds.reduce((a,b)=>a+b.weight,0)||1;
+ let start=0,faces='',labels='',pins='';
+ const pt=a=>[255*Math.sin(a*Math.PI/180),-255*Math.cos(a*Math.PI/180)].join(' ');
+ odds.forEach((o,i)=>{
+  const sweep=o.weight/total*360,mid=start+sweep/2,end=start+sweep;
+  const item=list.find(s=>s.id===o.id)||{label_en:o.id,label_th:o.id},label=pick(item,'label')||item.label_en;
+  const color=['#ca301e','#ffca3e','#fff1d5','#ca301e','#ffca3e','#fff1d5','#ca301e','#ffca3e','#fff1d5'][i%9];
+  const path='M0 0L'+pt(start)+'A255 255 0 '+(sweep>180?1:0)+' 1 '+pt(end-.00001)+'Z';
+  faces+='<path d="'+path+'" stroke="#221511" stroke-width="4" fill="'+color+'"/><path class="bba-winseg" data-seg="'+esc(o.id)+'" d="'+path+'"/>';
+  const scale=Math.min(1,sweep/40),font=24,len=Math.min(84,label.length*font*.47);
+  if(sweep>12)labels+='<g transform="rotate('+mid+') translate(0 -181)"><g class="bbUpright" data-mid="'+mid+'" transform="rotate('+(-mid)+')"><g transform="scale('+scale+')">'+bbSprite(bbIcon(item.label_en),0,-15,62)+'<text y="39" font-family="Anton,Kanit,Impact,sans-serif" text-anchor="middle" font-size="'+font+'" textLength="'+len+'" lengthAdjust="spacingAndGlyphs" fill="'+(i%3===0?'#fff8e5':bbInk)+'">'+esc(label.toUpperCase())+'</text></g></g></g>';
+  pins+='<g transform="rotate('+start+')"><circle cy="-250" r="8" fill="#ffbd22" stroke="#221511" stroke-width="4"/><circle cx="-2" cy="-252" r="3" fill="#fff9df"/></g>';
+  o._start=start;o._sweep=sweep;o._mid=mid-90;start=end;
+ });
+ wheelSvg.odds=odds;
+ return '<svg class="bba-wheel" viewBox="-300 -300 600 600">'+faces+'<circle r="249" fill="none" stroke="#221511" stroke-opacity=".15" stroke-width="10"/>'+labels+pins+'</svg>';
+}
+function bbHub(){
+ return '<svg viewBox="-90 -90 180 180"><circle cy="5" r="84" fill="#221511"/><circle r="83" fill="#ffbf28" stroke="#221511" stroke-width="7"/><circle r="72" fill="#fff3cf" stroke="#221511" stroke-width="4"/>'+bbSprite('burger',0,0,110)+'</svg>';
+}
+
+function bbOrient(disc,angle){
+ for(const el of disc.querySelectorAll('.bbUpright')){
+  el.setAttribute('transform','rotate('+(-Number(el.dataset.mid)-angle)+')');
+ }
 }
 
 function spinWheel(run) {
@@ -1010,14 +1178,25 @@ function spinWheel(run) {
   const final = 7 * 360 + ((360 - target) % 360);
   const winSeg = seg ? [...main().querySelectorAll(".bba-winseg")].find((p) => p.getAttribute("data-seg") === seg.id) : null;
   const done = () => {
+    bbOrient(spinner,final);
     box.classList.remove("is-spin");
     box.classList.add("is-win");
     if (winSeg) winSeg.classList.add("is-on");
     sfx("win");
+    const spinning = main().querySelector(".bba-wheelv .bba-bigspin");
+    if (spinning) spinning.hidden = true;
+    // the prize's own picture from the wheel, above its name
+    const prizeSeg = ((run.wheel && run.wheel.segments) || []).find((s) => s.id === won.promotionId);
+    const prizeIcon = bbIcon((prizeSeg && prizeSeg.label_en) || won.coupon.benefit_en || "");
     reveal.hidden = false;
-    reveal.innerHTML = `${won.coupon.test ? `<p class="bba-tag">${esc(t("testReward"))}</p>` : ""}<p class="bba-h2">${esc(t("niceOne"))}</p>
-      <p class="bba-prize">${esc(pick(won.coupon, "benefit"))}</p><p>${esc(t("savedToRewards"))}</p>
-      <div class="bba-actions"><button type="button" class="bba-btn bba-red" data-act="toWallet" data-autofocus>${esc(t("viewCoupon"))}</button>${state.overRun ? `<button type="button" class="bba-btn" data-act="toResults">${esc(t("backToResults"))}</button>` : ""}<button type="button" class="bba-btn" data-act="play">${esc(t("playAgain"))}</button></div>`;
+    // the prize card of the wheel demo: a star line, the prize's picture and name, and the big button
+    reveal.innerHTML = `<div class="bba-reveal-card">
+      <p class="bba-reveal-kick">★ &nbsp; ${esc(won.coupon.test ? stageText().testPrize : stageText().prize)} &nbsp; ★</p>
+      <svg class="bba-prize-ico" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${bbSprite(prizeIcon, 50, 50, 96)}</svg>
+      <p class="bba-reveal-name">${esc(pick(won.coupon, "benefit"))}</p>
+      <p class="bba-reveal-sub">${esc(won.coupon.test ? t("testReward") : t("savedToRewards"))}</p>
+      <button type="button" class="bba-bigspin" data-act="play" data-autofocus>${esc(t("playAgain"))}</button>
+      <p class="bba-reveal-links"><button type="button" class="bba-link" data-act="toWallet">${esc(t("viewCoupon"))}</button>${state.overRun ? `<span aria-hidden="true">·</span><button type="button" class="bba-link" data-act="toResults">${esc(t("backToResults"))}</button>` : ""}</p></div>`;
     reveal.querySelector("[data-autofocus]").focus();
     say(t("niceOne") + " " + pick(won.coupon, "benefit"));
     if (!reduceMotion()) { confetti(reveal); confetti(box, 40); }
@@ -1045,6 +1224,7 @@ function spinWheel(run) {
     const ms = now - t0;
     const r = angle(ms);
     spinner.style.transform = `rotate(${r.toFixed(2)}deg)`;
+    bbOrient(spinner,r);
     const n = passed(r);
     if (n !== lastN) {
       flap.style.setProperty("--kick", (n > lastN ? -24 : 18) + "deg");
