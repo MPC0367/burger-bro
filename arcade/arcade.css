@@ -96,6 +96,29 @@
 .bba-stats dt { font-family: var(--b-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--b-soft); }
 .bba-stats dd { margin: 0; font-family: var(--b-display); font-size: 34px; color: var(--b-red); }
 .bba-keys { font-size: 12px; color: var(--b-soft); }
+/* The rewards in three tiles, and How to play folded away until it is opened (the owner, 14 Dec 2026) */
+.bba-tiers { list-style: none; margin: 2px 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 480px; }
+.bba-tiers li { margin: 0; padding: 10px 10px 9px; border: 2px solid var(--b-ink); background: var(--b-white); box-shadow: 3px 3px 0 var(--b-ink); }
+.bba-tiers b { display: flex; align-items: baseline; gap: 4px; font-family: var(--b-display); font-weight: 400; font-size: clamp(24px, 3vw, 30px); line-height: 1; color: var(--b-red); white-space: nowrap; }
+.bba-tiers small { font-family: var(--b-mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--b-soft); }
+.bba-tiers span { display: block; margin-top: 6px; font-family: var(--b-mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; line-height: 1.25; text-transform: uppercase; }
+.bba[lang="th"] .bba-tiers small, .bba[lang="th"] .bba-tiers span { font-family: var(--b-th); letter-spacing: 0; text-transform: none; }
+.bba[lang="th"] .bba-tiers span { font-size: 14px; font-weight: 600; }
+@media (max-width: 360px) { .bba-tiers { gap: 8px; } .bba-tiers b { flex-direction: column; align-items: flex-start; gap: 2px; } }
+.bba-how { padding: 0; }
+.bba-how > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; padding: 12px clamp(16px, 2.4vw, 26px); cursor: pointer; list-style: none; user-select: none; }
+.bba-how > summary::-webkit-details-marker { display: none; }
+.bba-how > summary .bba-h3 { margin: 0; }
+.bba-how > summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--b-ink); background: var(--b-paper);
+  font-family: var(--b-mono); font-size: 20px; font-weight: 700; line-height: 1; box-shadow: 2px 2px 0 var(--b-ink); transition: transform .09s ease, box-shadow .09s ease; }
+.bba-how[open] > summary::after { content: "\2212"; }
+.bba-how > summary:hover::after { background: var(--b-mustard); }
+.bba-how > summary:active::after { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--b-ink); }
+.bba-how > summary:focus-visible { outline: 3px solid var(--b-red); outline-offset: 3px; }
+.bba-how-body { padding: 0 clamp(16px, 2.4vw, 26px) clamp(16px, 2.4vw, 26px); }
+.bba-how[open] .bba-how-body { animation: bba-how-open .22s ease-out; }
+@keyframes bba-how-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bba-how[open] .bba-how-body { animation: none; } }
 
 /* the game */
 .bba-game { height: 100%; display: grid; grid-template-columns: minmax(170px, 230px) minmax(0, 1fr) minmax(220px, 300px); grid-template-rows: minmax(0, 1fr); gap: clamp(10px, 2vw, 26px); }

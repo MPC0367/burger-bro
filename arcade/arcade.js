@@ -187,14 +187,14 @@ const VIEWS = {
         <p class="bba-kick">${esc(t("kicker"))}</p>
         <h1 class="bba-hero">${esc(t("title"))}</h1>
         <p class="bba-tag-l">${esc(t("startTitle"))}</p>
-        ${reward() ? `<p class="bba-welcome">${esc(t("startLead", rv()))}</p>` : ""}
+        ${tiers()}
         <div class="bba-actions">
           <button type="button" class="bba-btn bba-red bba-big" data-act="playGuest" data-autofocus>${esc(t("playNow"))}</button>
           ${lineOn() || phoneOn() ? `<button type="button" class="bba-btn" data-act="toSignin">${esc(t("signInSave"))}</button>` : ""}
         </div>
         ${noteBox(d.note)}${d.error ? errorBox(d.error) : ""}
       </div>
-      <div class="bba-card bba-how"><h2 class="bba-h3">${esc(t("howTo"))}</h2><p>${esc(howToText())}</p><p class="bba-mono bba-keys">${esc(t("keys"))}</p></div>
+      ${howBox()}
     </section>`,
 
   signup: (d = {}) => `<section class="bba-onb">
@@ -269,7 +269,7 @@ const VIEWS = {
         ${noteBox(d.note)}${d.error ? errorBox(d.error) : ""}
         <dl class="bba-stats"><div><dt>${esc(t("personalBest"))}</dt><dd>${fmt(me.personalBest)}</dd></div><div><dt>${esc(t("points"))}</dt><dd>${fmt(me.points)}</dd></div></dl>
       </div>
-      <div class="bba-card bba-how"><h2 class="bba-h3">${esc(t("howTo"))}</h2><p>${esc(howToText())}</p><p class="bba-mono bba-keys">${esc(t("keys"))}</p></div>
+      ${howBox()}
     </section>`;
   },
 
@@ -630,6 +630,17 @@ function wheelsBox(run) {
     <p class="bba-fine">${esc(t("wheelOnce"))}</p><div class="bba-msg"></div></div>`;
 }
 
+// The first screen says only "Play now" and the rewards in three tiles; How to play folds away until it is opened
+// (the owner, 14 Dec 2026: "short and snappy … we dont need to bombard our users with a word salad").
+function tiers() {
+  if (!reward()) return "";
+  const w = wheelList(), r = rv();
+  const rows = [[fmt(2000), benefit()]];
+  if (w[0]) rows.push([r.a, t("tierWheel")]);
+  if (w[1]) rows.push([r.b + "+", t("tierBig")]);
+  return `<ul class="bba-tiers" aria-label="${esc(t("tiersLabel"))}">${rows.map(([p, what]) => `<li><b>${esc(p)} <small>${esc(t("pts"))}</small></b> <span>${esc(what)}</span></li>`).join("")}</ul>`;
+}
+const howBox = () => `<details class="bba-card bba-how"><summary><span class="bba-h3">${esc(t("howTo"))}</span></summary><div class="bba-how-body"><p>${esc(howToText())}</p><p class="bba-mono bba-keys">${esc(t("keys"))}</p></div></details>`;
 function howToText() {
   return reward() ? t("howToBodyScore", rv()) : t("howToBody");
 }
