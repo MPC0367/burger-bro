@@ -33,7 +33,7 @@
       embed: "https://maps.google.com/maps?q=Burger+Bro+Pattanakarn,+1348+Phatthanakan+Rd,+Suan+Luang,+Bangkok&z=16&output=embed",
       lineman: "https://lin.ee/nPi5Qzb",
       grab: "https://app.grab.com/s/Mwj8lIWD", grabQr: "media/grab-pattanakarn-qr.png", // the shop's own share link (the owner, 3 Dec 2026), merchant 3-C4M1A7CXRJCUGN
-      tel: null, telText: null,       // not confirmed
+      tel: "+66929967888", telText: "092-996-7888", // the owner, 17 Dec 2026 (the number on the LINE menu's Pattanakarn tile)
       // daily 11:00–22:00, from the branch's Google Maps listing (21 Nov 2026)
       hours: [[660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320]] }
   ];

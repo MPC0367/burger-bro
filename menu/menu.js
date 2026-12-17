@@ -30,7 +30,7 @@
       pick: function (n) { return "Find " + n + " in the delivery app and add it there — nothing is added for you from this site."; },
       orderTitle: "ORDER FROM YOUR BRO.", orderFor: function (b) { return "ORDERING FROM " + b.name.en.toUpperCase() + " · " + b.short.en.toUpperCase(); },
       lineman: "Order on LINE MAN", grab: "Order on GrabFood", grabFind: function (b) { return "Find " + b.name.en + " on Grab"; },
-      grabNote: function (b) { return b.name.en + " isn't on Grab — order on LINE MAN, it goes straight to the branch. Phone not confirmed yet."; },
+      grabNote: function (b) { return b.name.en + " isn't on Grab — order on LINE MAN, it goes straight to the branch."; },
       handoff: "The order button takes you to the delivery app; you choose your food and pay there, not on this site.",
       more: "Call, walk in or see the map →", grabTitle: "Scan to order on GrabFood", grabQr: "QR code that opens this branch in the Grab app",
       grabP: "GrabFood orders happen in the Grab app. Point your phone's camera at the code and the shop opens in Grab.", grabLink: "Open the link here instead",
