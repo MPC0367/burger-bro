@@ -90,6 +90,10 @@ address { font-style: normal; }
 
 .container { width: min(100% - (var(--gutter) * 2), 1400px); margin-inline: auto; }
 [id] { scroll-margin-top: calc(var(--stack-h) + 12px); }
+/* The order section lands at the very top of the screen with the header hidden, so none of the cream section above
+   is left showing (the owner, 17 Dec 2026). On phones it sits under the action row, which stays. */
+#order { scroll-margin-top: var(--act-h); }
+#order:focus { outline: none; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mono { font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: .08em; text-transform: uppercase; }
 

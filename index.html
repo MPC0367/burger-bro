@@ -147,6 +147,10 @@ address { font-style: normal; }
 
 .container { width: min(100% - (var(--gutter) * 2), 1400px); margin-inline: auto; }
 [id] { scroll-margin-top: calc(var(--stack-h) + 12px); }
+/* The order section lands at the very top of the screen with the header hidden, so none of the cream section above
+   is left showing (the owner, 17 Dec 2026). On phones it sits under the action row, which stays. */
+#order { scroll-margin-top: var(--act-h); }
+#order:focus { outline: none; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mono { font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: .08em; text-transform: uppercase; }
 
@@ -4578,9 +4582,21 @@ window.BB_TH = {
       var branch = document.querySelector("#order .order-branch");
       var cap = branch ? branch.getBoundingClientRect().top + window.scrollY - stack - 16 : need; // never past the branch switch
       var y = Math.max(top, Math.min(need, cap));
+      // the header slides away and focus moves to the section, so the header never covers its top
+      orderSec.setAttribute("tabindex", "-1");
+      orderSec.focus({ preventScroll: true });
+      hideNav();
       window.scrollTo({ top: Math.round(y), behavior: reduceMotion ? "instant" : "smooth" });
       if (location.hash !== "#order") history.pushState(null, "", "#order");
     });
+    function hideNav() {
+      var n = document.getElementById("nav");
+      if (n) n.classList.add("is-hidden");
+      document.documentElement.classList.add("nav-hidden");
+    }
+    // a visit that opens straight on #order (a shared link, back from a delivery app)
+    if (location.hash === "#order") hideNav();
+    window.addEventListener("hashchange", function () { if (location.hash === "#order") hideNav(); });
   })();
 
   /* GrabFood on a computer: Grab has no shop pages on the web (its share link lands on Grab's
