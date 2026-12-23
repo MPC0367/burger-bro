@@ -948,7 +948,8 @@ async function loadWallet() {
   const box = main().querySelector("[data-wallet]");
   try {
     const w = await api("GET", "me/rewards");
-    const groups = ["available", "redeemed", "expired", "void"];
+    // Withdrawn rewards are not shown to the player (the owner, 24 Dec 2026: "remove this from the view").
+    const groups = ["available", "redeemed", "expired"];
     const src = (c) => c.source === "weekly" && c.award ? t("weeklyRank", { r: c.award.rank }) : c.source === "score" ? t("fromScore") : c.wheel ? t("fromWheel", { n: fmt((wheelList().find((w) => w.id === c.wheel) || {}).score) }) : c.source === "spin" ? t("fromSpin") : t("fromAdmin");
     const card = (c) => `<li class="bba-coupon is-${c.status}">
       <button type="button" class="bba-cbtn" data-coupon="${esc(c.id)}" ${c.status === "available" ? "" : 'aria-disabled="true"'}>
