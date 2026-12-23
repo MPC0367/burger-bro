@@ -152,7 +152,8 @@ function paintPos(pos) {
       ${b.status !== "retired" ? `<button type="button" data-posset="${esc(b.id)}" data-a="retire">Retire</button>` : ""}</div>`).join("") || '<span class="note">None</span>'}</td></tr>`).join("")}</table>`;
 }
 function saveCodes(name, codes) {
-  const blob = new Blob(["Code\n" + codes.join("\n") + "\n"], { type: "text/csv" });
+  // Wongnai refuses any other header: its template's first row (Promo Code, Code Status, Error Reason).
+  const blob = new Blob(["Promo Code,Code Status,Error Reason\n" + codes.map((c) => c + ",,").join("\n") + "\n"], { type: "text/csv" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = name.replace(/[^A-Za-z0-9_-]+/g, "_") + ".csv";
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
