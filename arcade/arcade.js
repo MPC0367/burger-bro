@@ -611,7 +611,9 @@ function stageDecor() {
 // The wheels this finished run reached: the wheel itself, ready to spin (the owner, 5 Dec 2026: show the wheel
 // right away, not only a button), or what it won, or why not. Spinning goes to the wheel view, which looks the same.
 function wheelsBox(run) {
-  const ws = (run && run.wheels) || [];
+  // A lower wheel set aside for the bigger one says nothing: the player goes straight to the bigger wheel
+  // (the owner, 24 Dec 2026: "get rid of the circled area and just automatically take the player to the higher prize wheel").
+  const ws = ((run && run.wheels) || []).filter((w) => w.blocked !== "better_wheel");
   if (!ws.length) return "";
   const card = (w) => {
     const name = t("wheelName", { n: fmt(w.score) });
