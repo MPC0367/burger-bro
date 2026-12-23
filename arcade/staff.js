@@ -11,6 +11,8 @@ const ERR = {
   already_redeemed: "Already used. Do not give the benefit again.", coupon_expired: "This coupon has expired.",
   coupon_void: "This coupon was withdrawn by Burger Bro.", wrong_branch: "This coupon isn't valid at this branch.", monthly_limit: "This player has already used a reward this month. Do not give the benefit.",
   reason_required: "Please write a reason (at least 3 characters).", network: "No connection. Try again.",
+  pool_invalid: "Choose a prize pool.", count_invalid: "Between 1 and 10,000 codes in one batch.", date_invalid: "Choose the last day.",
+  date_too_soon: "The last day must be later: a batch needs a few days left to be worth handing out.", batch_retired: "This batch is retired.",
 };
 const errText = (e) => ERR[e.code] || "Something went wrong (" + (e.code || "error") + ").";
 let me = null;
@@ -71,7 +73,8 @@ function showCoupon(c, done = null) {
     <dl><dt>Player</dt><dd>${esc(c.username)}</dd><dt>For</dt><dd>${esc(c.title_en)}</dd>
       <dt>Branches</dt><dd>${esc(c.branches.map((b) => BR[b] || b).join(", "))} ${c.branchOk ? '<span class="ok">✓ valid here</span>' : '<span class="bad">✗ not this branch</span>'}</dd>
       <dt>Expires</dt><dd>${esc(when(c.expiresAt))}</dd><dt>Conditions</dt><dd>${esc(c.conditions_en)} <span class="th">${esc(c.conditions_th)}</span></dd>
-      <dt>Backup code</dt><dd class="code">${esc(c.backupCode)}</dd>
+      ${c.pos ? `<dt>Wongnai</dt><dd>Pay › โปรโมชั่น › <b>${esc(c.pos.name_en)}</b> › ใส่โค้ด <span class="code">${esc(c.pos.code)}</span><br><span class="note">Ring it in Wongnai first, then confirm here so the player can win again.</span></dd>`
+        : `<dt>Backup code</dt><dd class="code">${esc(c.backupCode)}</dd>`}
       ${c.redeemed ? `<dt>Used</dt><dd>${esc(when(c.redeemed.at))} · ${esc(BR[c.redeemed.branch] || c.redeemed.branch)} · ref ${esc(c.redeemed.reference)}</dd>` : ""}</dl>
     ${reason ? `<p class="msg">${esc(reason)}</p>` : ""}
     ${done ? `<p class="msg good">Redeemed · ใช้สิทธิ์แล้ว — reference ${esc(done)}. Time and staff are recorded.</p>` : ""}
@@ -126,11 +129,63 @@ async function loadAdmin() {
     const seg = o.wheel.segments.find((s) => s.id === p.id);
     return `<tr><td>${esc(p.label_en)} ${p.test ? '<span class="test">TEST</span>' : ""}<br><span class="note">${esc(p.benefit_en)} · ${esc(p.branches.join(", "))}</span></td><td>${p.weight}</td><td>${seg ? (seg.chance * 100).toFixed(1) + "%" : "—"}</td><td>${p.inventory == null ? "unlimited" : p.inventory - p.issued}</td><td>${p.active ? "yes" : "no"}</td><td><button data-promo="${esc(p.id)}">Change</button></td></tr>`;
   }).join("")}</table>`;
+  paintPos(o.pos);
   $("#prizes").innerHTML = `<table><tr><th>Place</th><th>Benefit</th><th>Expiry</th></tr>${o.prizes.ranks.map((r) => `<tr><td>${r.rank}</td><td>${esc(r.benefit_en)} ${r.test ? '<span class="test">TEST</span>' : ""}</td><td>${r.expiry_days} days</td></tr>`).join("")}</table><p class="note">Change these in config/prizes.json or through the API (POST /api/admin/prizes) with a reason.</p>`;
   $("#sms").innerHTML = o.sms.length ? `<table><tr><th>Kind</th><th>Status</th><th>Tries</th><th>Error</th><th></th></tr>${o.sms.map((m) => `<tr><td>${esc(m.kind)}</td><td>${esc(m.status)}</td><td>${m.attempts}</td><td>${esc(m.last_error || "")}</td><td>${m.status === "failed" ? `<button data-sms="${m.id}">Retry</button>` : "checking"}</td></tr>`).join("")}</table>` : "<p>None.</p>";
   $("#ip").innerHTML = o.promotions.map((p) => `<option value="${esc(p.id)}">${esc(p.benefit_en)}</option>`).join("");
   $("#audit").innerHTML = `<table><tr><th>When</th><th>Who</th><th>What</th><th>Reason</th></tr>${o.audits.map((a) => `<tr><td>${esc(when(a.at))}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.reason || "")}</td></tr>`).join("")}</table>`;
 }
+// ---------- Wongnai codes ----------
+const POS_STATUS = { waiting: "Waiting: upload to Wongnai, then mark linked", live: "Live", ending: "Ending soon: no longer handed out", used_up: "All handed out", retired: "Retired" };
+function paintPos(pos) {
+  if (!pos) return;
+  $("#posMode").textContent = pos.mode === "wongnai" ? "Switched on: prizes carry Wongnai codes." : "Switched off: prizes still use the arcade's own QR. Make and link batches first, then switch it on (POS_CODES=wongnai).";
+  $("#pp").innerHTML = pos.pools.map((p) => `<option value="${esc(p.id)}">${esc(p.name_en)}</option>`).join("");
+  if (!$("#pe").value) $("#pe").value = new Date(Date.now() + 90 * 86400000 + 7 * 3600000).toISOString().slice(0, 10);
+  $("#pos").innerHTML = `<table><tr><th>Wongnai promotion</th><th>Prizes</th><th>Codes ready</th><th>Batches</th></tr>${pos.pools.map((p) => `<tr>
+    <td>${esc(p.name_en)}<br><span class="th">${esc(p.name_th)}</span><br><span class="note">${esc(p.setup_en)}</span></td>
+    <td class="note">${esc(p.prizes.join(", ") || "—")}</td>
+    <td>${p.ready}${p.prizes.length && !p.ready ? ' <span class="test">NONE</span>' : ""}</td>
+    <td>${p.batches.map((b) => `<div class="note"><b>${esc(b.name)}</b> · ${b.handedOut}/${b.count} out · ends ${esc(b.endsOn)} · ${esc(POS_STATUS[b.status] || b.status)}<br>
+      <button type="button" data-posfile="${esc(b.id)}">Download codes</button> <button type="button" data-poscopy="${esc(b.id)}">Copy codes</button>
+      ${b.status === "waiting" ? `<button type="button" data-posset="${esc(b.id)}" data-a="link">Mark linked</button>` : ""}
+      ${b.status !== "retired" ? `<button type="button" data-posset="${esc(b.id)}" data-a="retire">Retire</button>` : ""}</div>`).join("") || '<span class="note">None</span>'}</td></tr>`).join("")}</table>`;
+}
+function saveCodes(name, codes) {
+  const blob = new Blob(["Code\n" + codes.join("\n") + "\n"], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name.replace(/[^A-Za-z0-9_-]+/g, "_") + ".csv";
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("#posForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("#posMsg");
+  try {
+    const r = await api("POST", "admin/pos/batches", { pool: $("#pp").value, count: Number($("#pc").value), endsOn: $("#pe").value });
+    saveCodes(r.batch.name, r.codes);
+    msg.className = "msg good";
+    msg.textContent = `Made "${r.batch.name}" (${r.codes.length} codes, downloaded). In Wongnai: Promo codes › upload this file with the same name and last day, link it to "${$("#pp").selectedOptions[0].text}" at both branches, then press Mark linked here.`;
+    loadAdmin();
+  } catch (err) { msg.className = "msg"; msg.textContent = errText(err); }
+});
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button");
+  if (!b || !(b.dataset.posfile || b.dataset.poscopy || b.dataset.posset)) return;
+  const msg = $("#posMsg");
+  try {
+    if (b.dataset.posset) {
+      const a = b.dataset.a;
+      if (!window.confirm(a === "link" ? "Has this batch been uploaded to Wongnai and linked to its promotion at both branches? Its codes start being handed out now." : "Retire this batch? Its codes stop being handed out (codes already won still work in Wongnai).")) return;
+      await api("POST", `admin/pos/batches/${b.dataset.posset}`, { action: a });
+      msg.className = "msg good"; msg.textContent = a === "link" ? "Linked: its codes are handed out from now." : "Retired.";
+      loadAdmin(); return;
+    }
+    const id = b.dataset.posfile || b.dataset.poscopy;
+    const r = await api("GET", `admin/pos/batches/${id}/codes`);
+    if (b.dataset.posfile) saveCodes(r.batch.name, r.codes);
+    else { await navigator.clipboard.writeText(r.codes.join("\n")); msg.className = "msg good"; msg.textContent = `${r.codes.length} codes copied.`; }
+  } catch (err) { msg.className = "msg"; msg.textContent = errText(err); }
+});
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button");
   if (!b) return;

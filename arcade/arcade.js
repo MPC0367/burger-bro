@@ -714,7 +714,7 @@ function gameHooks() {
       } else if (r.blocked && !state.celebrated.has("b:" + run.id)) {
         state.celebrated.add("b:" + run.id);
         const s = main().querySelector(".bba-status");
-        if (s) s.textContent = t(r.blocked === "network" ? "couponNetwork" : r.blocked === "month" ? "couponMonth" : r.blocked === "have" ? "couponHave" : "couponDaily");
+        if (s) s.textContent = t(({ network: "couponNetwork", month: "couponMonth", have: "couponHave", active: "couponActive", stock: "couponStock" })[r.blocked] || "couponDaily");
       }
       hud(state.game ? state.game.hud() : {});
     },
@@ -967,7 +967,8 @@ async function loadWallet() {
         <p class="bba-rlogo">BURGERBRO!</p><p class="bba-mono bba-rsub">${esc(src(c))}</p><hr class="bba-dash">
         <p class="bba-rben">${esc(pick(c, "benefit"))}</p>
         ${c.test ? `<p class="bba-testmark">${esc(t("testReward"))}</p>` : ""}
-        ${c.qrSvg ? `<div class="bba-qr">${c.qrSvg}</div><p class="bba-mono bba-code">${esc(c.backupCode)}</p><p class="bba-fine">${esc(t("backupCode"))}</p><p>${esc(t("showStaff"))}</p>` : `<p class="bba-mono">${esc(t(c.status))}</p>`}
+        ${c.qrSvg && c.pos ? `<div class="bba-qr">${c.qrSvg}</div><p class="bba-mono bba-code">${esc(c.pos.code)}</p><p class="bba-fine">${esc(t("posCode"))}</p><p>${esc(t("posAsk", { name: c.pos.name_en }) /* the promotion is named in English in Wongnai */)}</p>`
+          : c.qrSvg ? `<div class="bba-qr">${c.qrSvg}</div><p class="bba-mono bba-code">${esc(c.backupCode)}</p><p class="bba-fine">${esc(t("backupCode"))}</p><p>${esc(t("showStaff"))}</p>` : `<p class="bba-mono">${esc(t(c.status))}</p>`}
         <hr class="bba-dash">
         <dl class="bba-dl bba-fine"><div><dt>${esc(t("expires", { d: "" }))}</dt><dd>${esc(bkk(c.expiresAt))}</dd></div>
           <div><dt>${esc(t("branches"))}</dt><dd>${esc(c.branches.map(branchName).join(", "))}</dd></div>
