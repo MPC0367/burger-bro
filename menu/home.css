@@ -1127,6 +1127,16 @@ body[data-lang="th"] .rev-sum, body[data-lang="th"] .rev-src { letter-spacing: .
 .find-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 30px; }
 .find-b2 { margin-top: 34px; color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 16px; line-height: 1.8; }
 .find-b2 p + p { margin-top: 10px; }
+.qa { padding: clamp(80px, 14vh, 150px) 0; background: var(--paper-deep); border-top: 2px solid var(--ink); }
+.qa-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+.qa-list { border-top: 2px solid var(--ink); }
+.qa-item { padding: 26px 0 24px; border-bottom: 2px solid var(--ink); }
+.qa-q { font-family: var(--font-display); font-weight: 400; font-size: clamp(23px, 2.1vw, 32px); line-height: 1.1; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
+body[data-lang="th"] .qa-q { font-family: var(--font-display-th); font-weight: 700; font-size: clamp(20px, 1.8vw, 27px); line-height: 1.35; letter-spacing: 0; }
+.qa-item p { margin-top: 12px; max-width: 60ch; }
+.qa-more a { display: inline-block; padding: 8px 0; color: var(--red); font-weight: 700; text-underline-offset: 3px; }
+.qa-more a:hover, .qa-more a:focus-visible { color: var(--ink); }
+@media (max-width: 900px) { .qa-grid { grid-template-columns: minmax(0, 1fr); } }
 .find-b2-map { color: var(--red); font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .find-b2-map::after { content: " \2197"; content: " \2197" / ""; }
 .find-b2-map:hover, .find-b2-map:focus-visible { color: var(--ink); }

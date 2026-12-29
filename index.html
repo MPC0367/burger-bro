@@ -1184,6 +1184,16 @@ body[data-lang="th"] .rev-sum, body[data-lang="th"] .rev-src { letter-spacing: .
 .find-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 30px; }
 .find-b2 { margin-top: 34px; color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 16px; line-height: 1.8; }
 .find-b2 p + p { margin-top: 10px; }
+.qa { padding: clamp(80px, 14vh, 150px) 0; background: var(--paper-deep); border-top: 2px solid var(--ink); }
+.qa-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+.qa-list { border-top: 2px solid var(--ink); }
+.qa-item { padding: 26px 0 24px; border-bottom: 2px solid var(--ink); }
+.qa-q { font-family: var(--font-display); font-weight: 400; font-size: clamp(23px, 2.1vw, 32px); line-height: 1.1; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
+body[data-lang="th"] .qa-q { font-family: var(--font-display-th); font-weight: 700; font-size: clamp(20px, 1.8vw, 27px); line-height: 1.35; letter-spacing: 0; }
+.qa-item p { margin-top: 12px; max-width: 60ch; }
+.qa-more a { display: inline-block; padding: 8px 0; color: var(--red); font-weight: 700; text-underline-offset: 3px; }
+.qa-more a:hover, .qa-more a:focus-visible { color: var(--ink); }
+@media (max-width: 900px) { .qa-grid { grid-template-columns: minmax(0, 1fr); } }
 .find-b2-map { color: var(--red); font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .find-b2-map::after { content: " \2197"; content: " \2197" / ""; }
 .find-b2-map:hover, .find-b2-map:focus-visible { color: var(--ink); }
@@ -2714,6 +2724,33 @@ html.shot-full .cinema { height: 980px; }
   </div>
 </section>
 
+<!-- ============ QUICK ANSWERS ============ -->
+<!-- What people type into Google about the shop, answered from facts on this page (29 Dec 2026). The hours, addresses and
+     prices here repeat Find us and the menu: change them together (README, "Editing content"). -->
+<section class="qa" id="questions" aria-labelledby="qaTitle">
+  <div class="container qa-grid">
+    <h2 class="h2" id="qaTitle">
+      <span class="lm"><span class="l" data-i18n="qa.l1">QUICK</span></span>
+      <span class="lm"><span class="l l-red" data-i18n="qa.l2">ANSWERS.</span></span>
+    </h2>
+    <div class="qa-list">
+      <div class="qa-item">
+        <h3 class="qa-q" data-i18n="qa.q1">Where can I get a late-night burger in Bangkok?</h3>
+        <p data-i18n="qa.a1">Right here. Burger Bro on Rama 9 Soi 49 opens at 11:00 every day and stays open until 02:00 on Friday and Saturday, 23:30 on Tuesday and midnight the rest of the week. Pattanakarn is open daily, 11:00–22:00. We are not open 24 hours.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q" data-i18n="qa.q2">How many Burger Bro branches are there?</h3>
+        <p data-i18n="qa.a2">Two, both in Suan Luang, Bangkok. Rama 9 is the red building at 443 Rama 9 Soi 49. Pattanakarn is at 1348 Phatthanakan Rd, in the Bangchak petrol station between Soi 34 and 36.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q" data-i18n="qa.q3">How much is a burger at Burger Bro?</h3>
+        <p data-i18n="qa.a3">From ฿109 for the Cheese Burger to ฿319 for Love 'Em Wagyu. The Burger Bro itself is ฿149. Rama 9 menu prices, before 7% VAT.</p>
+        <p class="qa-more"><a href="menu/" data-carry="menu/" data-i18n="qa.menu">See the full menu with prices</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- GrabFood has no shop pages on the web: on a computer the button shows this code to scan; on a phone it opens the Grab app. -->
 <dialog class="grab-dlg" id="grabDlg" aria-labelledby="grabDlgTitle">
   <button type="button" class="grab-dlg-x mono" id="grabDlgX" data-i18n="grab.close">Close</button>
@@ -3099,6 +3136,15 @@ window.BB_TH = {
   "find.pk.check": "เช็กใน Google Maps",
   "find.pk.addr": "1348 ถนนพัฒนาการ สวนหลวง กรุงเทพฯ",
   "find.pk.addr2": "1348 Phatthanakan Rd, Suan Luang, Bangkok",
+  "qa.l1": "ถามมา",
+  "qa.l2": "ตอบเลย",
+  "qa.q1": "ร้านเบอร์เกอร์เปิดดึกในกรุงเทพฯ ไปที่ไหนดี?",
+  "qa.a1": "มาที่นี่เลย Burger Bro พระราม 9 ซอย 49 เปิดทุกวันตั้งแต่ 11:00 ศุกร์–เสาร์เปิดถึงตี 2 วันอังคารถึง 23:30 วันอื่นถึงเที่ยงคืน ส่วนสาขาพัฒนาการเปิดทุกวัน 11:00–22:00 ร้านเราไม่ได้เปิด 24 ชั่วโมงนะ",
+  "qa.q2": "Burger Bro มีกี่สาขา อยู่ที่ไหนบ้าง?",
+  "qa.a2": "มี 2 สาขา อยู่ในเขตสวนหลวง กรุงเทพฯ ทั้งคู่ สาขาพระราม 9 คือตึกแดง เลขที่ 443 พระราม 9 ซอย 49 ส่วนสาขาพัฒนาการอยู่ที่ 1348 ถนนพัฒนาการ ในปั๊มบางจาก ระหว่างซอย 34 กับซอย 36",
+  "qa.q3": "เบอร์เกอร์ที่ Burger Bro ราคาเท่าไหร่?",
+  "qa.a3": "เริ่มที่ ฿109 (Cheese Burger) ไปจนถึง ฿319 (Love 'Em Wagyu) ส่วนตัวชูโรงอย่าง Burger Bro ราคา ฿149 เป็นราคาเมนูสาขาพระราม 9 ยังไม่รวม VAT 7%",
+  "qa.menu": "ดูเมนูทั้งหมดพร้อมราคา",
   "order.forR9": "สั่งจากสาขาพระราม 9 · 443 พระราม 9 ซอย 49",
   "order.forPk": "สั่งจากสาขาพัฒนาการ · 1348 ถ.พัฒนาการ",
   "order.grabFindPk": "หาสาขาพัฒนาการใน GRAB",
@@ -3289,7 +3335,7 @@ window.BB_TH = {
   if (!reduceMotion && !shotMode && "IntersectionObserver" in window) {
     [".man-p", ".man-stats li", ".hero-sub", ".hero-cta", ".bro-meta", ".bro-end-copy p", ".bro-end-copy .btn",
      ".menu-note", ".menu-gtitle", ".menu-foot > *", ".gal-note", ".story-copy p", ".cinema-meta",
-     ".find-info > *", ".find-map", ".order-copy p", ".order-branch", ".order-cta", ".order-social", ".receipt"
+     ".find-info > *", ".find-map", ".qa-item", ".order-copy p", ".order-branch", ".order-cta", ".order-social", ".receipt"
     ].forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el) { el.classList.add("fade-up"); });
     });

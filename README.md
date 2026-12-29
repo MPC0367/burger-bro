@@ -42,7 +42,8 @@ Anything pushed to `main` is live about a minute later. Work on a branch, check 
 - **English text** is in the HTML. **Thai text** is in the `window.BB_TH` object near the bottom, matched by each element's `data-i18n` key. Menu item names stay in English in both languages.
 - **Prices** are plain text in the menu rows. The receipt at the bottom is a fixed illustration and does not read from the menu.
 - **After any change to the homepage menu or its Thai text, or to the homepage styles, run** `node tools/menu-data.mjs` (regenerates `menu/menu-data.js` and `menu/home.css`) and `node tools/menu-parity.mjs` (fails if the menu page and the homepage disagree).
-- **Opening hours (Rama 9) appear in seven places.** Change all of them together: the hours table, `hours` in `shared/site.js` (drives "Open now / closes soon"), `hero.meta1`, `nav.meta`, `mq.1`, `break.meta`, and the JSON-LD block in `<head>`.
+- **Quick answers** (`#questions`, `qa.*` keys) repeat the hours of both branches, both addresses and three prices (Cheese Burger, Burger Bro, Love 'Em Wagyu), in English and Thai. When one of those changes, change it there too.
+- **Opening hours (Rama 9) appear in eight places.** Change all of them together: `qa.a1` (English and Thai), the hours table, `hours` in `shared/site.js` (drives "Open now / closes soon"), `hero.meta1`, `nav.meta`, `mq.1`, `break.meta`, and the JSON-LD block in `<head>`.
 - **Phone** (`tel:+66827938855`, shown as 082-793-8855) appears in Find us, the footer and `tel` in `shared/site.js`.
 - **New text keys** need a Thai entry in `window.BB_TH`. Besides `data-i18n` (inner HTML), `data-i18n-alt` (`@alt:` keys), `data-i18n-aria` (`@aria:` keys) and `data-i18n-ph` (`@ph:` keys, placeholders) are translated. On a Thai page, text the dictionary leaves in English (dish names) gets `lang="en"`; `data-lang-en` / `data-lang-th` give an element's own language on each page (the second address line).
 
@@ -55,7 +56,7 @@ so pull before you work here.
 - **Texts**: SPINE edits the English inside each `data-i18n` element and the Thai in `window.BB_TH`, line by line
   (the dictionary stays valid JSON; an empty Thai takes the key out, so the Thai page shows the English). Staff type
   plain words: a new line is `<br>`, `*stars*` are the `<em>` accent. Kept by O2 (locked in SPINE): the whole menu
-  section (the menu page is generated from it, see "One menu, two pages"), the opening hours (seven places), and any
+  section (the menu page is generated from it, see "One menu, two pages"), the opening hours (eight places), and any
   text with links or other markup.
 - **Photos**: a photo in `media/` with its `-960` and `-640` copies can be replaced in SPINE; it writes all three
   files under the same names at the same sizes, so the menu page and `menu-data.js` need nothing.
