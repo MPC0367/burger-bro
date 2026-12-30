@@ -1080,9 +1080,30 @@ body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
 .story-copy p { margin-top: 26px; max-width: 58ch; }
 .story-fig-a { grid-column: 2 / 10; grid-row: 2; margin-top: clamp(30px, 6vh, 64px); }
 .story-fig-b { grid-column: 10 / 14; grid-row: 2; margin-top: clamp(110px, 18vh, 190px); transform: rotate(1.8deg); }
-.story-fig-c { grid-column: 4 / 8; grid-row: 3; margin-top: clamp(30px, 6vh, 60px); transform: rotate(-1.6deg); }
+.story-fig-c, .story-fig-d, .story-fig-e { grid-row: 3; margin-top: clamp(30px, 6vh, 60px); }
+.story-fig-c { grid-column: 2 / 6; transform: rotate(-1.6deg); }
+.story-fig-d { grid-column: 6 / 10; transform: translateY(34px) rotate(1.2deg); }
+.story-fig-e { grid-column: 10 / 14; transform: rotate(-1deg); }
 .story-fig-a img { aspect-ratio: 16 / 10.5; object-fit: cover; }
-.story-fig-b img, .story-fig-c img { aspect-ratio: 4 / 5; object-fit: cover; }
+.story-fig-b img, .story-fig-c img, .story-fig-d img, .story-fig-e img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ============================================================
+   UPSTAIRS — the Introvert Bar (30 Dec 2026)
+   ============================================================ */
+.bar { background: var(--ink); color: var(--paper); padding: clamp(80px, 13vh, 140px) 0; }
+.bar-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(18px, 2.6vw, 40px); align-items: start; }
+.bar-copy { grid-column: 1 / 6; align-self: center; }
+.bar-kicker, .bar-meta { color: var(--mustard); font-weight: 700; }
+.bar-kicker { margin-bottom: 18px; }
+.bar-text { margin-top: 26px; max-width: 46ch; }
+.bar-meta { margin-top: 26px; }
+.bar-fig-a { grid-column: 6 / 13; }
+.bar-fig-b { grid-column: 2 / 7; margin-top: clamp(10px, 3vh, 30px); }
+.bar-fig-c { grid-column: 7 / 12; margin-top: clamp(44px, 9vh, 90px); }
+.bar .frame img { border-color: var(--paper); width: 100%; object-fit: cover; }
+.bar-fig-a img { aspect-ratio: 3 / 2; }
+.bar-fig-b img, .bar-fig-c img { aspect-ratio: 4 / 5; }
+.bar .frame figcaption { color: var(--paper); }
 
 /* ============================================================
    CINEMA BREAK
@@ -1662,8 +1683,17 @@ html.shot-full .bro-end-fig img { height: 800px; }
   .set-stub-share { grid-column: 1 / -1; border-bottom: 0; }
   .set-stub:nth-child(4) { border-bottom: 2px dashed rgba(34, 21, 17, .4); }
 
-  .story-grid { display: flex; flex-direction: column; }
-  .story-fig-b, .story-fig-c { transform: none; align-self: stretch; }
+  .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .story-grid > * { grid-column: 1 / -1; grid-row: auto; }
+  .story-grid > .rail { grid-column: 1 / -1; }
+  .story-fig-b, .story-fig-c, .story-fig-d, .story-fig-e { transform: none; }
+  .story-fig-d { grid-column: 1; margin-top: 10px; }
+  .story-fig-e { grid-column: 2; margin-top: 10px; }
+  .bar-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .bar-copy, .bar-fig-a { grid-column: 1 / -1; }
+  .bar-fig-b, .bar-fig-c { margin-top: 10px; }
+  .bar-fig-b { grid-column: 1; }
+  .bar-fig-c { grid-column: 2; }
   .story-fig-b { margin-top: 34px; }
   .story-fig-b img, .story-fig-c img { aspect-ratio: 4 / 3.4; }
 
@@ -2455,6 +2485,13 @@ html.shot-full .bro-end-fig img { height: 800px; }
         </button>
       </li>
       <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-magma.jpg">
+          <img src="media/gal-magma-960.jpg" srcset="media/gal-magma-640.jpg 640w, media/gal-magma-960.jpg 960w, media/gal-magma.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
+               alt="A burger cut in half and stood up in bubbling melted cheddar on a black hot plate" data-i18n-alt="gal.a15">
+          <span class="gal-cap mono" data-i18n="gal.c15">Molten cheddar, still bubbling</span>
+        </button>
+      </li>
+      <li class="gal-item">
         <button type="button" class="gal-tile" data-full="media/gal-shakes.jpg">
           <img src="media/gal-shakes-960.jpg" srcset="media/gal-shakes-640.jpg 640w, media/gal-shakes-960.jpg 960w, media/gal-shakes.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
                alt="Three milkshakes in Burger Bro cups under whipped cream — one plain, one with strawberry sauce, one with chocolate sauce — on a wooden board" data-i18n-alt="gal.a11">
@@ -2482,6 +2519,13 @@ html.shot-full .bro-end-fig img { height: 800px; }
           <span class="gal-cap mono" data-i18n="gal.c7">Croffles &amp; ice cream</span>
         </button>
       </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-crispy-edge.jpg">
+          <img src="media/gal-crispy-edge-960.jpg" srcset="media/gal-crispy-edge-640.jpg 640w, media/gal-crispy-edge-960.jpg 960w, media/gal-crispy-edge.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
+               alt="Two hands holding a burger in Burger Bro paper, crisp dark patty edges spilling past the bun over melted cheese and lettuce" data-i18n-alt="gal.a17">
+          <span class="gal-cap mono" data-i18n="gal.c17">Crispy edges. Both hands</span>
+        </button>
+      </li>
       <li class="gal-item is-wide">
         <button type="button" class="gal-tile" data-full="media/gal-jalapeno-dog.jpg">
           <img src="media/gal-jalapeno-dog-960.jpg" srcset="media/gal-jalapeno-dog-640.jpg 640w, media/gal-jalapeno-dog-960.jpg 960w, media/gal-jalapeno-dog.jpg 1080w" sizes="(max-width: 900px) 87vw, 650px" width="1080" height="720" loading="lazy"
@@ -2494,6 +2538,13 @@ html.shot-full .bro-end-fig img { height: 800px; }
           <img src="media/gal-burger-trio-960.jpg" srcset="media/gal-burger-trio-640.jpg 640w, media/gal-burger-trio-960.jpg 960w, media/gal-burger-trio.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
                alt="Three burgers in Burger Bro paper on a wooden board — one in a charcoal bun — with fries and onion rings behind" data-i18n-alt="gal.a1">
           <span class="gal-cap mono" data-i18n="gal.c1">Three burgers, one board</span>
+        </button>
+      </li>
+      <li class="gal-item">
+        <button type="button" class="gal-tile" data-full="media/gal-steak-pink.jpg">
+          <img src="media/gal-steak-pink-960.jpg" srcset="media/gal-steak-pink-640.jpg 640w, media/gal-steak-pink-960.jpg 960w, media/gal-steak-pink.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
+               alt="A fork lifting a slice of steak, pink in the middle, from a hot plate of browned slices" data-i18n-alt="gal.a18">
+          <span class="gal-cap mono" data-i18n="gal.c18">Charred outside, blushing inside</span>
         </button>
       </li>
       <li class="gal-item">
@@ -2511,10 +2562,17 @@ html.shot-full .bro-end-fig img { height: 800px; }
         </button>
       </li>
       <li class="gal-item">
-        <button type="button" class="gal-tile" data-full="media/gal-fish-plate.jpg">
-          <img src="media/gal-fish-plate-960.jpg" srcset="media/gal-fish-plate-640.jpg 640w, media/gal-fish-plate-960.jpg 960w, media/gal-fish-plate.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
-               alt="Fried fish with fries, baked beans, a creamy dip and a lemon wedge on Burger Bro paper" data-i18n-alt="gal.a5">
-          <span class="gal-cap mono" data-i18n="gal.c5">Fish &amp; chips, with beans</span>
+        <button type="button" class="gal-tile" data-full="media/gal-fish-tray.jpg">
+          <img src="media/gal-fish-tray-960.jpg" srcset="media/gal-fish-tray-640.jpg 640w, media/gal-fish-tray-960.jpg 960w, media/gal-fish-tray.jpg 1600w" sizes="(max-width: 900px) 78vw, 580px" width="1600" height="1200" loading="lazy"
+               alt="Two hands holding a black tray of golden fried fish with lemon, chunky chips, baked beans and a creamy dip on Burger Bro paper" data-i18n-alt="gal.a19">
+          <span class="gal-cap mono" data-i18n="gal.c19">Big fish, chunky chips, all yours</span>
+        </button>
+      </li>
+      <li class="gal-item is-tall">
+        <button type="button" class="gal-tile" data-full="media/gal-burger-inside.jpg">
+          <img src="media/gal-burger-inside-960.jpg" srcset="media/gal-burger-inside-640.jpg 640w, media/gal-burger-inside-960.jpg 960w, media/gal-burger-inside.jpg 1200w" sizes="(max-width: 900px) 44vw, 330px" width="1200" height="1600" loading="lazy"
+               alt="A burger cut in half and stacked on a wooden board, showing beef, melted cheese, lettuce and tomato" data-i18n-alt="gal.a16">
+          <span class="gal-cap mono" data-i18n="gal.c16">Beef, cheese, nothing to hide</span>
         </button>
       </li>
       <li class="gal-item">
@@ -2569,6 +2627,51 @@ html.shot-full .bro-end-fig img { height: 800px; }
            alt="Red diner booths inside Burger Bro, chalkboard menus over the counter and the popcorn machine in the back"
            data-i18n-alt="story.altc">
       <figcaption class="mono" data-i18n="story.capc">FAMILY RESTAURANT BELOW, INTROVERT BAR UPSTAIRS</figcaption>
+    </figure>
+    <figure class="story-fig-d frame">
+      <img src="media/shop-arcade.jpg" srcset="media/shop-arcade-640.jpg 640w, media/shop-arcade-960.jpg 960w, media/shop-arcade.jpg 1440w" sizes="(max-width: 900px) 50vw, 30vw" width="1440" height="1800" loading="lazy"
+           alt="Someone at the joystick of Burger Bro's own arcade cabinet, the shop's milkshake cup painted on the navy wall behind"
+           data-i18n-alt="story.altd">
+      <figcaption class="mono" data-i18n="story.capd">ONE MORE ROUND WHILE THE PATTY SIZZLES</figcaption>
+    </figure>
+    <figure class="story-fig-e frame">
+      <img src="media/shop-terrace.jpg" srcset="media/shop-terrace-640.jpg 640w, media/shop-terrace-960.jpg 960w, media/shop-terrace.jpg 1440w" sizes="(max-width: 900px) 50vw, 30vw" width="1440" height="1800" loading="lazy"
+           alt="Burger Bro's corner terrace by day — canvas shade, string lights, a row of cactus in green planters and the round red-and-white sign"
+           data-i18n-alt="story.alte">
+      <figcaption class="mono" data-i18n="story.cape">SHADE OVERHEAD, CACTUS ON GUARD</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ UPSTAIRS: THE INTROVERT BAR ============ -->
+<section class="bar" id="introvert-bar" aria-labelledby="barTitle">
+  <div class="container bar-grid">
+    <div class="bar-copy">
+      <p class="bar-kicker mono" data-i18n="bar.kicker">MEANWHILE, UPSTAIRS</p>
+      <h2 class="h2 h2-light" id="barTitle">
+        <span class="lm"><span class="l" data-i18n="bar.l1">INTROVERT</span></span>
+        <span class="lm"><span class="l" data-i18n="bar.l2">BAR.</span></span>
+      </h2>
+      <p class="bar-text" data-i18n="bar.p">Climb the stairs and the volume drops. Deep red sofas, little round tables, a warm glow along the wall. Bring a book, bring one good friend, or bring nobody at all. The burger still counts as company.</p>
+      <p class="bar-meta mono" data-i18n="bar.meta">2ND FLOOR · RAMA 9</p>
+    </div>
+    <figure class="bar-fig-a frame">
+      <img src="media/bar-room.jpg" srcset="media/bar-room-640.jpg 640w, media/bar-room-960.jpg 960w, media/bar-room.jpg 2000w" sizes="(max-width: 900px) 100vw, 56vw" width="2000" height="1333" loading="lazy"
+           alt="The Introvert Bar upstairs at Burger Bro — deep red sofas along the walls, round tables, purple velvet chairs and a red-and-white New Delicious Destination mural"
+           data-i18n-alt="bar.alta">
+      <figcaption class="mono" data-i18n="bar.capa">EVERY CORNER IS THE GOOD CORNER</figcaption>
+    </figure>
+    <figure class="bar-fig-b frame">
+      <img src="media/bar-mural.jpg" srcset="media/bar-mural-640.jpg 640w, media/bar-mural-960.jpg 960w, media/bar-mural.jpg 1440w" sizes="(max-width: 900px) 50vw, 38vw" width="1440" height="1800" loading="lazy"
+           alt="Someone sitting alone with a phone at a white table in the Introvert Bar, under the red-and-white New Delicious Destination mural"
+           data-i18n-alt="bar.altb">
+      <figcaption class="mono" data-i18n="bar.capb">TABLE FOR ONE? EXCELLENT CHOICE</figcaption>
+    </figure>
+    <figure class="bar-fig-c frame">
+      <img src="media/bar-sofas.jpg" srcset="media/bar-sofas-640.jpg 640w, media/bar-sofas-960.jpg 960w, media/bar-sofas.jpg 1440w" sizes="(max-width: 900px) 50vw, 38vw" width="1440" height="1800" loading="lazy"
+           alt="A long deep-red sofa and round tables under a glowing red wall, with framed pictures of the Eiffel Tower and Big Ben and a TV between them"
+           data-i18n-alt="bar.altc">
+      <figcaption class="mono" data-i18n="bar.capc">SINK IN. NOBODY’S RUSHING YOU</figcaption>
     </figure>
   </div>
 </section>
@@ -3094,6 +3197,31 @@ window.BB_TH = {
   "story.capa": "ตึกแดง ซอย 49 สังเกตง่าย ไม่มีพลาด",
   "story.capb": "เบอร์เกอร์ปั้นมือ ขนมปังอบเองในร้าน",
   "story.capc": "ชั้นล่างร้านอาหารสำหรับครอบครัว · ชั้นบนมุมบาร์ชิล ๆ",
+  "story.capd": "ระหว่างรอเบอร์เกอร์ แวะเล่นเกมสักตาก่อน",
+  "story.cape": "โซนนอกร้าน ร่มสบาย มีแนวกระบองเพชรล้อมไว้",
+  "@alt:story.altd": "ลูกค้ากำลังโยกจอยเล่นตู้เกมของเบอร์เกอร์ โบร ผนังสีกรมด้านหลังวาดรูปแก้วมิลค์เชคของร้าน",
+  "@alt:story.alte": "โซนที่นั่งนอกร้านของเบอร์เกอร์ โบรตอนกลางวัน มีผ้าใบกันแดด ไฟราว กระบองเพชรในกระถางสีเขียว และป้ายกลมสีแดงขาวของร้าน",
+  "bar.kicker": "ขึ้นบันไดมาอีกนิด",
+  "bar.l1": "อินโทรเวิร์ต",
+  "bar.l2": "บาร์",
+  "bar.p": "ชั้นล่างคึกคักแค่ไหน ชั้นนี้ก็ยังชิลได้เหมือนเดิม โซฟาแดงนุ่ม ๆ โต๊ะกลมตัวเล็ก กับแสงไฟอุ่น ๆ กำลังดี ใครอยากหลบมาพักใจ นั่งกินเบอร์เกอร์เงียบ ๆ คนเดียว หรือชวนเพื่อนสนิทมานั่งคุยกันเบา ๆ มุมนี้เป็นของคุณ",
+  "bar.meta": "ชั้น 2 · สาขาพระราม 9",
+  "bar.capa": "มุมโปรดของคนชอบความสงบ",
+  "bar.capb": "มาคนเดียวก็ฟินได้ ไม่ต้องรอใคร",
+  "bar.capc": "โซฟานุ่ม ไฟสลัว นั่งแล้วไม่อยากลุก",
+  "@alt:bar.alta": "อินโทรเวิร์ตบาร์ ชั้น 2 ของเบอร์เกอร์ โบร โซฟาสีแดงเข้มเรียงติดผนัง โต๊ะกลม เก้าอี้กำมะหยี่สีม่วง และภาพวาดผนังสีแดงขาว",
+  "@alt:bar.altb": "ลูกค้านั่งเล่นมือถือคนเดียวที่โต๊ะสีขาวในอินโทรเวิร์ตบาร์ ด้านหลังเป็นภาพวาดผนังสีแดงขาว",
+  "@alt:bar.altc": "โซฟายาวสีแดงเข้มกับโต๊ะกลม ริมผนังแดงที่มีไฟส่องนวล ๆ ประดับรูปหอไอเฟลกับบิ๊กเบน และมีทีวีอยู่ตรงกลาง",
+  "gal.c15": "เชดดาร์เดือดปุด ๆ จุ่มให้ชุ่ม",
+  "gal.c16": "ผ่าให้ดูชัด ๆ เนื้อแน่น ชีสเยิ้ม",
+  "gal.c17": "ขอบเนื้อกรอบ ๆ ชิ้นนี้ต้องจับสองมือ",
+  "gal.c18": "ข้างนอกเกรียมหอม ข้างในชมพูฉ่ำ",
+  "gal.c19": "ปลาชิ้นโต ทอดเหลืองกรอบ มาเต็มถาด",
+  "@alt:gal.a15": "เบอร์เกอร์ผ่าครึ่งวางตั้งในเชดดาร์ละลายที่กำลังเดือดบนกระทะร้อนสีดำ",
+  "@alt:gal.a16": "เบอร์เกอร์ผ่าครึ่งวางซ้อนกันบนเขียงไม้ เห็นเนื้อ ชีสละลาย ผักกาด และมะเขือเทศ",
+  "@alt:gal.a17": "สองมือถือเบอร์เกอร์ในกระดาษห่อของเบอร์เกอร์ โบร ขอบเนื้อเกรียมกรอบล้นขนมปัง มีชีสละลายกับผักกาด",
+  "@alt:gal.a18": "ส้อมจิ้มสเต๊กชิ้นสีชมพูตรงกลางขึ้นจากกระทะร้อน",
+  "@alt:gal.a19": "สองมือถือถาดดำใส่ปลาทอดสีทองกับเลมอน มันฝรั่งทอดชิ้นหนา ถั่วอบ และซอสครีม บนกระดาษเบอร์เกอร์ โบร",
   "@alt:story.alta": "หน้าร้านเบอร์เกอร์ โบรสองชั้นสีแดงเข้มบนซอยพระราม 9 ซอย 49 — ตัวอักษร BURGERBRO! สีขาวขนาดใหญ่ ภาพวาดลายซอสแดงขาว ไฟราวและโต๊ะด้านนอก",
   "@alt:story.altb": "โต๊ะในร้านเบอร์เกอร์ โบร: เบอร์เกอร์สองชิ้นในกระดาษห่อของร้านบนเขียง หัวหอมทอด มิลค์เชค และกล่องเครื่องปรุงไม้ที่มีมอลต์วิเนการ์",
   "@alt:story.altc": "เบาะบูธสีแดงในร้านเบอร์เกอร์ โบร เมนูกระดานดำเหนือเคาน์เตอร์ และเครื่องป๊อปคอร์นด้านหลัง",
