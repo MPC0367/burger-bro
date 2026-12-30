@@ -1,7 +1,7 @@
 // Drawing for Block Party: original pixel ingredient tiles, the board, the ghost piece,
 // line-clear flashes and the small next/hold previews. Art never changes geometry:
 // each tile is drawn inside one square cell with a dark seam around it.
-import { RULES, SHAPES, ghostY, pieceCells } from "./engine.js?v=509d242f";
+import { RULES, SHAPES, ghostY, pieceCells } from "./engine.js?v=dc557322";
 
 const W = RULES.width;
 const HID = RULES.hiddenRows;
