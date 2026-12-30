@@ -143,6 +143,8 @@
     document.getElementById("mpAddons").innerHTML = txt(M.wording["menu.addons"]);
     document.getElementById("mpSetsT").innerHTML = txt(M.wording["menu.sets"]);
     document.getElementById("mpVat").innerHTML = txt(M.wording["menu.vat"]);
+    document.getElementById("mpStu").innerHTML = txt(M.wording["menu.stu"]);
+    document.getElementById("mpStuD").innerHTML = txt(M.wording["menu.stuD"]);
     var lb = document.getElementById("langBtn");
     lb.querySelectorAll(".lang-opt").forEach(function (o) { o.classList.toggle("is-on", o.getAttribute("data-l") === lang); });
     lb.setAttribute("aria-label", lang === "th" ? "Switch to English — เปลี่ยนเป็นภาษาอังกฤษ" : "เปลี่ยนเป็นภาษาไทย — switch language");

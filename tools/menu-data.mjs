@@ -42,7 +42,7 @@ export function extract(html) {
 
   const one = (re, what) => { const m = sec.match(re); if (!m) throw new Error(what + " not found"); return m; };
   const wording = {};
-  for (const k of ["menu.l1", "menu.meta", "menu.addons", "menu.sets", "menu.vat"]) {
+  for (const k of ["menu.l1", "menu.meta", "menu.addons", "menu.sets", "menu.vat", "menu.stu", "menu.stuD"]) {
     // up to the element's OWN closing tag (the wording can hold inline <b> tags)
     const m = one(new RegExp('<(p|span)[^>]*data-i18n="' + k.replace(".", "\\.") + '">([\\s\\S]*?)</\\1>'), k);
     m[1] = m[2];

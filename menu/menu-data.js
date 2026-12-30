@@ -2086,6 +2086,16 @@ window.BB_MENU = {
    "en": "FULL BOARD AT THE SHOP · PRICES SUBJECT TO 7% VAT",
    "th": "เมนูทั้งหมดดูได้ที่ร้าน · ราคายังไม่รวม VAT 7%",
    "thMissing": false
+  },
+  "menu.stu": {
+   "en": "STUDENT DISCOUNT",
+   "th": "ส่วนลดนักเรียน นักศึกษา",
+   "thMissing": false
+  },
+  "menu.stuD": {
+   "en": "Upon presentation of a valid student card",
+   "th": "แค่โชว์บัตรนักเรียนหรือบัตรนักศึกษาที่ยังไม่หมดอายุ",
+   "thMissing": false
   }
  }
 };
