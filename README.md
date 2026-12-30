@@ -79,7 +79,7 @@ so pull before you work here.
 
 **Pattanakarn has its name, address, position, Google listing, LINE MAN link and (since 3 Dec 2026) GrabFood link confirmed.** Its phone and facilities are `null` in `BRANCHES` and its Find us panel says plainly that they are not confirmed yet (with its Google listing); nothing of Rama 9's is shown for it. The old line "Burger Bro & Steak · in the gas station · 11:00–22:00" was taken down on 19 Nov 2026 pending the owner's confirmation. When the owner supplies a fact: fill it in `shared/site.js`, replace the "not confirmed" text in panel 1 (`find.pk.*` keys, EN and TH), and add it to the second JSON-LD entity.
 
-**Open now / closes soon** (Rama 9 only) is worked out from `hours` (`shared/site.js`) in Bangkok time (UTC+7), including the Fri/Sat opening that runs to 02:00. "Closes soon" is the last hour. It makes no holiday guesses and shows no waiting times; a branch without confirmed hours shows nothing.
+**Open now / closes soon** (Rama 9 only) is worked out from `hours` (`shared/site.js`) in Bangkok time (UTC+7). Since 30 Dec 2026 both branches are 11:00–midnight every day (the owner). "Closes soon" is the last hour. It makes no holiday guesses and shows no waiting times; a branch without confirmed hours shows nothing.
 
 ## Delivery links
 

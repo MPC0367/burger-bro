@@ -24,7 +24,7 @@
       grab: "https://app.grab.com/s/olrOpBCF", grabQr: "media/grab-rama9-qr.png", // the shop's own share link, verified
       tel: "+66827938855", telText: "082-793-8855",
       // Asia/Bangkok, minutes from midnight, by weekday (0 = Sunday); a close past 1440 runs past midnight
-      hours: [[660, 1440], [660, 1440], [660, 1410], [660, 1440], [660, 1440], [660, 1560], [660, 1560]] },
+      hours: [[660, 1440], [660, 1440], [660, 1440], [660, 1440], [660, 1440], [660, 1440], [660, 1440]] }, // daily 11:00–midnight (the owner, 30 Dec 2026)
     { id: "pattanakarn", name: { en: "Pattanakarn", th: "พัฒนาการ" },
       short: { en: "1348 Phatthanakan Rd", th: "1348 ถ.พัฒนาการ" },
       lat: 13.7360497, lng: 100.6234688,
@@ -34,8 +34,8 @@
       lineman: "https://lin.ee/nPi5Qzb",
       grab: "https://app.grab.com/s/Mwj8lIWD", grabQr: "media/grab-pattanakarn-qr.png", // the shop's own share link (the owner, 3 Dec 2026), merchant 3-C4M1A7CXRJCUGN
       tel: "+66929967888", telText: "092-996-7888", // the owner, 17 Dec 2026 (the number on the LINE menu's Pattanakarn tile)
-      // daily 11:00–22:00, from the branch's Google Maps listing (21 Nov 2026)
-      hours: [[660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320], [660, 1320]] }
+      // daily 11:00–midnight (the owner, 30 Dec 2026)
+      hours: [[660, 1440], [660, 1440], [660, 1440], [660, 1440], [660, 1440], [660, 1440], [660, 1440]] }
   ];
   var GRAB_SEARCH = "https://www.grab.com/th/food/";
 
