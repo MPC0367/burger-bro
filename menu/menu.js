@@ -34,7 +34,7 @@
       handoff: "The order button takes you to the delivery app; you choose your food and pay there, not on this site.",
       more: "Call, walk in or see the map →", grabTitle: "Scan to order on GrabFood", grabQr: "QR code that opens this branch in the Grab app",
       grabP: "GrabFood orders happen in the Grab app. Point your phone's camera at the code and the shop opens in Grab.", grabLink: "Open the link here instead",
-      copy: "© 2026 BURGER BRO — SALT &amp; LIGHT CO., LTD · RAMA 9, BANGKOK",
+      copy: "© 2026 BURGER BRO · RAMA 9, BANGKOK",
       disc: "CONCEPT REDESIGN · MENU &amp; PRICES FROM THE RAMA 9 BOARD, BEFORE 7% VAT — CONFIRM IN STORE",
       proteins: "Proteins", photoOf: "Photo of ", arcadeFail: "The arcade isn't available right now.", priceNote: "THB · before 7% VAT"
     },
@@ -54,7 +54,7 @@
       handoff: "ปุ่มสั่งจะพาไปที่แอปเดลิเวอรี เลือกเมนูและจ่ายเงินในแอปนั้น ไม่ได้สั่งผ่านเว็บนี้",
       more: "โทร เดินเข้าร้าน หรือดูแผนที่ →", grabTitle: "สแกนเพื่อสั่งผ่าน GrabFood", grabQr: "คิวอาร์โค้ดสำหรับเปิดสาขานี้ในแอป Grab",
       grabP: "การสั่ง GrabFood ทำในแอป Grab เปิดกล้องมือถือส่องโค้ดนี้ แล้วร้านจะเปิดขึ้นในแอป Grab", grabLink: "เปิดลิงก์ในเครื่องนี้แทน",
-      copy: "© 2026 BURGER BRO — บริษัท ซอล์ท แอนด์ ไลท์ จำกัด · พระราม 9 กรุงเทพฯ",
+      copy: "© 2026 BURGER BRO · พระราม 9 กรุงเทพฯ",
       disc: "งานออกแบบคอนเซปต์ · เมนูและราคาจากบอร์ดสาขาพระราม 9 ยังไม่รวม VAT 7% — เช็กที่ร้านอีกครั้ง",
       proteins: "เนื้อสัตว์", photoOf: "รูป ", arcadeFail: "ตอนนี้ยังเล่นเกมไม่ได้ ลองใหม่ภายหลังนะ", priceNote: "บาท · ยังไม่รวม VAT 7%"
     }
