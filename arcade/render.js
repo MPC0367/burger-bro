@@ -2,7 +2,6 @@
 // line-clear flashes and the small next/hold previews. Art never changes geometry:
 // each tile is drawn inside one square cell with a dark seam around it.
 import { RULES, SHAPES, ghostY, pieceCells } from "./engine.js";
-import { artOf, colorOf, drawSprite } from "./themes.js";
 
 const W = RULES.width;
 const HID = RULES.hiddenRows;
@@ -25,16 +24,15 @@ const TILE = {
   Z: { name: "tomato", base: "#D2412C", dark: "#8E2214", light: "#FFB09C" },
 };
 
-// The festive theme being shown (themes.js), or null. It changes colours and pictures, never where a block is.
-let theme = null;
-export function setTheme(th) { theme = th || null; }
+// A festive theme tints the empty board (themes.js); the blocks are always the same.
+let boardColor = "#1C110D";
+export function setBoardColor(c) { boardColor = c || "#1C110D"; }
 
 function px(ctx, x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
 
 // Draw one ingredient tile at size s (a whole number of CSS pixels).
 function drawTile(ctx, t, s) {
-  const fest = theme && theme.tiles && theme.tiles[t];
-  const k = fest || TILE[t];
+  const k = TILE[t];
   const u = Math.max(1, Math.floor(s / 8)); // one "pixel" of the pixel art
   px(ctx, 0, 0, s, s, "#1A0F0B"); // seam
   const i = Math.max(1, Math.round(s / 16));
@@ -45,11 +43,6 @@ function drawTile(ctx, t, s) {
   px(ctx, i, s - i - u, s - 2 * i, u, k.dark);
   px(ctx, s - i - u, i, u, s - 2 * i, k.dark);
   const g = (gx, gy, gw, gh, c) => px(ctx, i + gx * u, i + gy * u, gw * u, gh * u, c);
-  if (fest && fest.art) {
-    fest.art.forEach((row, y) => [...row].forEach((c, x) => { if (c !== ".") g(x + 1, y + 1, 1, 1, c === "l" ? k.light : c === "d" ? k.dark : colorOf(c)); }));
-    if (theme.snow) snowCap(ctx, s, i, u);
-    return;
-  }
   switch (t) {
     case "I": // bacon: wavy fat stripes
       g(1, 2, 2, 1, k.light); g(3, 3, 2, 1, k.light); g(5, 2, 1, 1, k.light);
@@ -77,40 +70,12 @@ function drawTile(ctx, t, s) {
       g(2, 2, 1, 1, k.light); g(4, 2, 1, 1, k.light); g(3, 4, 1, 1, k.light); g(1, 4, 1, 1, k.dark); g(5, 4, 1, 1, k.dark);
       break;
   }
-  if (theme && theme.snow) snowCap(ctx, s, i, u);
 }
 
-// Christmas: a little snow along a block's top edge.
-function snowCap(ctx, s, i, u) {
-  px(ctx, i, i, s - 2 * i, u, "#FFFFFF");
-  px(ctx, i + u, i + u, u, u, "#FFFFFF");
-  px(ctx, i + 4 * u, i + u, u, u, "#FFFFFF");
-}
-
-// The theme's pictures, faint, at the back of the board. Kept on a canvas of their own, drawn once per size.
-let scene = null;
-function boardScene(cell, dpr) {
-  const key = theme.id + cell + "@" + dpr;
-  if (scene && scene.key === key) return scene.c;
-  const c = document.createElement("canvas");
-  c.width = Math.round(cell * W * dpr); c.height = Math.round(cell * VIS * dpr);
-  const ctx = c.getContext("2d");
-  ctx.scale(dpr, dpr);
-  ctx.globalAlpha = 0.1;
-  const put = (name, cx, cy, wide) => {
-    const rows = artOf(name), u = Math.max(1, Math.round((wide * cell) / rows[0].length));
-    drawSprite(ctx, rows, Math.round(cx * cell - (rows[0].length * u) / 2), Math.round(cy * cell - (rows.length * u) / 2), u);
-  };
-  const [a, b, d] = theme.props;
-  put(a, W * 0.3, VIS * 0.18, 3.4); put(b, W * 0.7, VIS * 0.45, 3.8); put(d, W * 0.32, VIS * 0.74, 3.4);
-  scene = { key, c };
-  return c;
-}
-
-// Tiles are cached per theme, size and device-pixel ratio.
+// Tiles are cached per size and device-pixel ratio.
 const cache = new Map();
 function tileCanvas(t, s, dpr) {
-  const key = (theme ? theme.id : "") + t + s + "@" + dpr;
+  const key = t + s + "@" + dpr;
   let c = cache.get(key);
   if (c) return c;
   c = document.createElement("canvas");
@@ -142,8 +107,7 @@ export function drawBoard(ctx, dpr, st, cell, { flash = null, now = 0 } = {}) {
   px(ctx, 0, 0, w, lip, "#120A07");
   ctx.save();
   ctx.translate(0, lip); // from here on, y = 0 is the top of the playfield
-  px(ctx, 0, 0, w, h, theme ? theme.board : "#1C110D");
-  if (theme) ctx.drawImage(boardScene(cell, dpr), 0, 0, w, h);
+  px(ctx, 0, 0, w, h, boardColor);
   // faint grid, kept off the cell edges' seams
   ctx.fillStyle = "rgba(255,240,220,0.045)";
   for (let x = 1; x < W; x++) ctx.fillRect(x * cell, 0, 1, h);

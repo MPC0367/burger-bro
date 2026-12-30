@@ -484,39 +484,16 @@
 /* on the results screen the stage ends at the button: no blocks along its bottom edge */
 .bba .bba-wheels .bba-decor svg:nth-child(n+7) { display: none; }
 
-/* ---------- festive themes (themes.js puts the day's colours in --b-* and --f-*). Nothing here shows on an ordinary day. ---------- */
+/* ---------- festive themes (themes.js puts the day's colours in --b-* and --f-*): colours, one line of greeting and one quiet
+   animation behind the page (ambience.js). Nothing here shows on an ordinary day. ---------- */
 .bba.is-fest { background: var(--f-sky); }
 .bba.is-fest .bba-bar, .bba.is-fest .bba-main { position: relative; z-index: 1; }
-.bba.is-fest .bba-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 6px; background: var(--f-stripe); border-bottom: 2px solid var(--b-ink); }
-.bba.is-fest .bba-mark svg { width: 34px; height: 38px; }
-.bba-fest { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.bba-fest-floor { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(18px, 4vh, 40px); background: var(--f-floor); border-top: 2px solid var(--b-ink); }
-.bba-fest-fall i { position: absolute; top: -6%; width: calc(9px * var(--z)); height: calc(9px * var(--z)); background: var(--c); animation: bba-fall linear infinite; will-change: transform; }
-.bba-fest.is-rise .bba-fest-fall i { animation-name: bba-rise; }
-.bba-fest.is-rise .bba-fest-fall { opacity: .6; }
-.bba-fest-fall .f-snow, .bba-fest-fall .f-coin { border-radius: 50%; }
-.bba-fest-fall .f-coin { box-shadow: inset 0 0 0 2px rgba(120, 60, 0, .35); }
-.bba-fest-fall .f-drop { width: calc(6px * var(--z)); height: calc(14px * var(--z)); border-radius: 60% 60% 50% 50%; }
-.bba-fest-fall .f-heart { width: calc(18px * var(--z)); height: calc(16px * var(--z)); clip-path: polygon(0 15%, 15% 0, 40% 0, 50% 15%, 60% 0, 85% 0, 100% 15%, 100% 45%, 50% 100%, 0 45%); }
-.bba-fest-fall .f-lantern { width: calc(14px * var(--z)); height: calc(18px * var(--z)); border-radius: 5px 5px 2px 2px; box-shadow: 0 0 14px 3px rgba(255, 180, 70, .45); }
-@keyframes bba-fall { to { transform: translate(var(--sway), 112vh) rotate(300deg); } }
-@keyframes bba-rise { from { transform: translate(0, 112vh); } to { transform: translate(var(--sway), -4vh); } }
-/* while a game is on, nothing moves behind the board */
-.bba.is-fest:has(.bba-v-game) .bba-fest-fall { display: none; }
-@media (prefers-reduced-motion: reduce) { .bba-fest-fall i { animation: none; top: var(--at); } }
+.bba-ambience { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* on the dark festivals the cabinet lets a little of it through on either side of the board */
+.bba.is-night .bba-cab { background: color-mix(in srgb, var(--b-ox) 78%, transparent); }
 
 .bba-fest-tag { display: inline-block; margin: 0 0 12px !important; padding: 5px 14px; background: var(--b-mustard); color: var(--b-ink); border: 2px solid var(--b-ink); box-shadow: 3px 3px 0 var(--b-ink); font-family: var(--b-display); font-size: clamp(18px, 2.2vw, 24px); line-height: 1.2; text-transform: uppercase; }
 .bba[lang="th"] .bba-fest-tag { font-family: var(--b-th); font-weight: 700; text-transform: none; line-height: 1.4; }
-.bba-lobby-r { min-width: 0; }
-.bba-mascot { display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 2vw, 22px); margin: clamp(22px, 5vh, 56px) auto 0; }
-.bba-mascot svg { display: block; height: auto; }
-.bba-hero-b { width: clamp(120px, 17vw, 230px); }
-.bba-prop { width: clamp(52px, 7vw, 100px); }
-
-/* the pictures beside the board: only in the room the board leaves */
-.bba-sides { position: absolute; inset: 0; display: flex; justify-content: space-between; pointer-events: none; }
-.bba-sides span { width: calc((100% - var(--bw, 100%)) / 2); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 3% 6px; overflow: hidden; }
-.bba-sides svg { width: min(100%, 110px); max-height: 30%; display: block; }
 
 /* the night festivals: the first screen and the game stand on a dark sky; every other page keeps its light paper */
 .bba.is-fest .bba-main:not(.bba-v-start, .bba-v-lobby, .bba-v-game, .bba-v-loading) { background: var(--b-paper); }
@@ -532,5 +509,3 @@
 .bba.is-night .bba-strip .bba-goal.is-done { color: var(--b-ink); }
 .bba.is-fest .bba-red:hover { background: var(--b-red); filter: brightness(.92); }
 .bba.is-fest .bba-mustard:hover { background: var(--b-mustard); filter: brightness(.95); }
-.bba.is-fest .bba-pv { background: var(--b-ink); }
-@media (max-width: 900px) { .bba-mascot { margin-top: 24px; } .bba-fest-fall { opacity: .55; } .bba-lobby { padding-bottom: 24px; } }

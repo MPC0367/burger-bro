@@ -63,7 +63,6 @@ export class Game {
     if (cell === this.cell) { this.draw(); return; }
     this.cell = cell;
     const s = sizeCanvas(this.els.board, cell * RULES.width, cell * (VIS + LIP)); // the playfield and the lip above it
-    this.els.wrap.style.setProperty("--bw", cell * RULES.width + "px"); // the room left beside the board, for festive pictures
     this.ctx = s.ctx;
     this.dpr = s.dpr;
     this.prevKey = "";
