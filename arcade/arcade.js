@@ -1210,8 +1210,9 @@ function spinWheel(run) {
       <svg class="bba-prize-ico" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${bbSprite(prizeIcon, 50, 50, 96)}</svg>
       <p class="bba-reveal-name">${esc(pick(won.coupon, "benefit"))}</p>
       <p class="bba-reveal-sub">${esc(won.coupon.test ? t("testReward") : t("savedToRewards"))}</p>
-      <button type="button" class="bba-bigspin" data-act="play" data-autofocus>${esc(t("playAgain"))}</button>
-      <p class="bba-reveal-links"><button type="button" class="bba-link" data-act="toWallet">${esc(t("viewCoupon"))}</button>${state.overRun ? `<span aria-hidden="true">·</span><button type="button" class="bba-link" data-act="toResults">${esc(t("backToResults"))}</button>` : ""}</p></div>`;
+      <button type="button" class="bba-bigspin bba-coupon-btn" data-act="toWallet" data-autofocus><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 7v10" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg>${esc(t("viewCoupon"))}</button>
+      <button type="button" class="bba-bigspin bba-again-btn" data-act="play">${esc(t("playAgain"))}</button>
+      ${state.overRun ? `<p class="bba-reveal-links"><button type="button" class="bba-link" data-act="toResults">${esc(t("backToResults"))}</button></p>` : ""}</div>`;
     reveal.querySelector("[data-autofocus]").focus();
     say(t("niceOne") + " " + pick(won.coupon, "benefit"));
     if (!reduceMotion()) { confetti(reveal); confetti(box, 40); }

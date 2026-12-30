@@ -456,6 +456,12 @@
 .bba .bba-reveal-name { margin: 18px 0; font: 400 42px/1 var(--b-display); color: var(--b-red); text-transform: uppercase; }
 .bba .bba-reveal-sub { margin: 0; font: 700 14px/1.4 var(--b-mono); }
 .bba .bba-reveal-card .bba-bigspin { width: 100%; margin-top: 24px; font-size: 23px; }
+/* "View my coupon": the card's first and brightest button, mustard with a ticket, so a winner finds their code at once */
+.bba .bba-reveal-card .bba-coupon-btn { background: var(--b-mustard); color: var(--b-ink); text-shadow: none; box-shadow: 0 6px var(--b-ink), inset 0 4px #ffd27a, inset 0 -5px #b9760f; font-size: 25px; }
+.bba .bba-reveal-card .bba-coupon-btn:hover { background: #ffb83d; }
+.bba .bba-reveal-card .bba-coupon-btn:active { box-shadow: 0 3px var(--b-ink), inset 0 4px #ffd27a, inset 0 -5px #b9760f; }
+.bba .bba-reveal-card .bba-coupon-btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.bba .bba-reveal-card .bba-again-btn { margin-top: 16px; font-size: 20px; }
 .bba .bba-reveal-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; margin: 10px 0 -8px; font: 12px var(--b-mono); }
 .bba .bba-reveal-links .bba-link { font: 700 12px var(--b-mono); letter-spacing: .06em; text-transform: uppercase; }
 .bba[lang="th"] .bba-reveal-kick, .bba[lang="th"] .bba-reveal-sub, .bba[lang="th"] .bba-reveal-links .bba-link { font-family: var(--b-th); letter-spacing: .02em; text-transform: none; }
