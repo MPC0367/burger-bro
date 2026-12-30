@@ -1110,8 +1110,7 @@ body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
    ============================================================ */
 /* The whole photo, uncropped, the width of the page (the owner, 31 Dec 2026): the page's paper fades softly into its
    top edge, and the words sit bottom right, over the pavement, on their own small shade so the picture stays bright. */
-.cinema { position: relative; overflow-x: clip; background: var(--paper-deep); } /* the story's paper, which the photo fades out of */
-.story:has(+ .cinema) { border-bottom: 0; } /* no line across the fade */
+.cinema { position: relative; overflow-x: clip; background: var(--ink); } /* the brown of the Introvert Bar above, which the photo fades out of: keep the two the same */
 .cinema-media { margin: 0; }
 .cinema-media img {
   display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
@@ -3485,7 +3484,7 @@ window.BB_TH = {
      ============================================================ */
   if (!reduceMotion && !shotMode && "IntersectionObserver" in window) {
     [".man-p", ".man-stats li", ".hero-sub", ".hero-cta", ".bro-meta", ".bro-end-copy p", ".bro-end-copy .btn",
-     ".menu-note", ".menu-gtitle", ".menu-foot > *", ".gal-note", ".story-copy p", ".cinema-meta",
+     ".menu-note", ".menu-gtitle", ".menu-foot > *", ".gal-note", ".story-copy p",
      ".find-info > *", ".find-map", ".qa-item", ".order-copy p", ".order-branch", ".order-cta", ".order-social", ".receipt"
     ].forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el) { el.classList.add("fade-up"); });
