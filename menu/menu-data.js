@@ -1906,7 +1906,7 @@ window.BB_MENU = {
     "th": "สำหรับ 2–3 คน เริ่มต้น",
     "thMissing": false
    },
-   "price": "679",
+   "price": "619",
    "share": true
   }
  ],
