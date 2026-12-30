@@ -2,7 +2,9 @@
 // Entry: openArcade({ returnFocus }) from the site's [data-arcade-open] buttons.
 import { api, available, opKey, ApiError, apiBase } from "./api.js";
 import { t, lang, errText } from "./i18n.js";
-import { Game, INPUT } from "./game.js";
+import { Game, INPUT, setSparks } from "./game.js";
+import { setTheme } from "./render.js";
+import { currentTheme, greeting, spriteSvg, artOf } from "./themes.js";
 import { unlockAudio, sleepAudio, sfx } from "./sound.js";
 
 const CSS_ID = "bba-css";
@@ -55,6 +57,7 @@ export async function openArcade({ returnFocus = null } = {}) {
   await loadCss();
   state.returnFocus = returnFocus || document.activeElement;
   if (!root) build();
+  applyFest();
   // Browser tests read the board through this; it is set only when a test asks for it.
   if (window.BB_ARCADE_TEST) window.__bba = state;
   if (!root.open) root.showModal();
@@ -148,11 +151,47 @@ function emblem() {
     <rect x="4" y="13" width="8" height="1" fill="#6E150D"/></svg>`;
 }
 
+// ---------- festive themes (themes.js): the day's look, put on or taken off ----------
+let fest = null, festKey = "";
+function applyFest() {
+  const th = currentTheme(), key = th ? th.id : "";
+  if (key === festKey) return;
+  festKey = key; fest = th;
+  setTheme(th); setSparks(th && th.spark);
+  root.querySelector(".bba-fest")?.remove();
+  for (const v of ["paper", "deep", "white", "red", "mustard", "ox"]) { if (th) root.style.setProperty("--b-" + v, th.vars[v]); else root.style.removeProperty("--b-" + v); }
+  root.classList.toggle("is-fest", !!th);
+  root.classList.toggle("is-night", !!(th && th.night));
+  if (th) root.dataset.fest = th.id; else delete root.dataset.fest;
+  root.querySelector(".bba-mark").innerHTML = th ? spriteSvg(th.mascot) : emblem();
+  if (!th) return;
+  const hard = (cols, n) => cols.map((c, i) => `${c} ${i * n}px ${(i + 1) * n}px`).join(", ");
+  root.style.setProperty("--f-stripe", `repeating-linear-gradient(90deg, ${hard(th.stripe, 16)})`);
+  root.style.setProperty("--f-sky", `linear-gradient(${th.sky[0]}, ${th.sky[1]})`);
+  root.style.setProperty("--f-floor", th.floor === "rainbow" ? `linear-gradient(${hard(th.stripe, 5)})` : th.floor === "water" ? "linear-gradient(#2F62A8 0 4px, #17386F 4px)" : th.floor);
+  root.style.setProperty("--f-title", th.title || "var(--b-ink)");
+  const layer = document.createElement("div");
+  layer.className = "bba-fest" + (th.rise ? " is-rise" : "") + (th.slow ? " is-slow" : "");
+  layer.setAttribute("aria-hidden", "true");
+  // 18 small pieces, spread evenly with a little disorder; each keeps its own place, pace and start.
+  layer.innerHTML = `<div class="bba-fest-fall">${Array.from({ length: 18 }, (_, i) => {
+    const r = (n) => ((i * 7919 + n * 104729) % 97) / 97;
+    return `<i class="f-${th.shape}" style="left:${((i + r(1) * 0.8) / 18 * 100).toFixed(1)}%;--c:${th.fall[i % th.fall.length]};--z:${(0.7 + r(2) * 0.8).toFixed(2)};--sway:${Math.round(r(3) * 60 - 30)}px;--at:${Math.round(8 + r(4) * 80)}%;animation-duration:${((th.slow ? 16 : 9) + r(5) * 8).toFixed(1)}s;animation-delay:-${(r(6) * 24).toFixed(1)}s"></i>`;
+  }).join("")}</div><div class="bba-fest-floor"></div>`;
+  root.prepend(layer);
+}
+const festTag = () => (fest ? `<p class="bba-fest-tag">${esc(greeting(fest, lang()))}</p>` : "");
+// the burger in the day's costume, with the day's things beside it
+const festStage = () => (fest ? `<div class="bba-mascot" aria-hidden="true">${spriteSvg(artOf(fest.props[0]), "bba-prop")}${spriteSvg(fest.mascot, "bba-hero-b")}${spriteSvg(artOf(fest.props[1]), "bba-prop")}</div>` : "");
+// beside the board
+const festSides = () => (fest ? `<div class="bba-sides" aria-hidden="true"><span>${spriteSvg(artOf(fest.props[0]))}${spriteSvg(artOf(fest.props[1]))}</span><span>${spriteSvg(artOf(fest.props[2]))}${spriteSvg(fest.mascot)}</span></div>` : "");
+
 // ---------- views ----------
 function show(view, data) {
   if (state.game && view !== "game") { state.game.setPaused(true); }
   if (view !== "game") detachKeys();
   state.view = view;
+  if (!state.game) applyFest(); // a day that has changed takes effect between games, never during one
   paintBar();
   const m = main();
   m.className = "bba-main bba-v-" + view;
@@ -186,7 +225,7 @@ const VIEWS = {
       <div class="bba-lobby-l">
         <p class="bba-kick">${esc(t("kicker"))}</p>
         <h1 class="bba-hero">${esc(t("title"))}</h1>
-        <p class="bba-tag-l">${esc(t("startTitle"))}</p>
+        ${festTag()}<p class="bba-tag-l">${esc(t("startTitle"))}</p>
         ${tiers()}
         <div class="bba-actions">
           <button type="button" class="bba-btn bba-red bba-big" data-act="playGuest" data-autofocus>${esc(t("playNow"))}</button>
@@ -194,7 +233,7 @@ const VIEWS = {
         </div>
         ${noteBox(d.note)}${d.error ? errorBox(d.error) : ""}
       </div>
-      ${howBox()}
+      <div class="bba-lobby-r">${howBox()}${festStage()}</div>
     </section>`,
 
   signup: (d = {}) => `<section class="bba-onb">
@@ -256,7 +295,7 @@ const VIEWS = {
       <div class="bba-lobby-l">
         <p class="bba-kick">${esc(t("kicker"))}</p>
         <h1 class="bba-hero">${esc(t("title"))}</h1>
-        <p class="bba-tag-l">${esc(t("tagline"))}</p>
+        ${festTag()}<p class="bba-tag-l">${esc(t("tagline"))}</p>
         <p class="bba-welcome">${esc(me.guest ? t("welcomeGuest") : t("welcome", { name: me.username }))}</p>
         ${me.guest ? `<p class="bba-fine">${esc(t("guestNote"))}</p>` : ""}
         <div class="bba-actions">
@@ -269,7 +308,7 @@ const VIEWS = {
         ${noteBox(d.note)}${d.error ? errorBox(d.error) : ""}
         <dl class="bba-stats"><div><dt>${esc(t("personalBest"))}</dt><dd>${fmt(me.personalBest)}</dd></div><div><dt>${esc(t("points"))}</dt><dd>${fmt(me.points)}</dd></div></dl>
       </div>
-      ${howBox()}
+      <div class="bba-lobby-r">${howBox()}${festStage()}</div>
     </section>`;
   },
 
@@ -287,7 +326,7 @@ const VIEWS = {
     </aside>
     <div class="bba-cab">
       <p class="bba-cab-t bba-mono">${esc(t("tagline"))}</p>
-      <div class="bba-wrap"><canvas class="bba-board" role="img" aria-label="${esc(t("title"))}"></canvas>
+      <div class="bba-wrap">${festSides()}<canvas class="bba-board" role="img" aria-label="${esc(t("title"))}"></canvas>
         <div class="bba-pausecard" hidden><p class="bba-h3">${esc(t("paused"))}</p><button type="button" class="bba-btn bba-red" data-act="resumeGame">${esc(t("resumeGame"))}</button>
           <button type="button" class="bba-btn" data-act="endRun">${esc(t("endRun"))}</button><p class="bba-fine bba-idle"></p></div>
         <div class="bba-gesture" hidden><p class="bba-h3">${esc(t("gestTitle"))}</p>
@@ -1265,7 +1304,7 @@ function confetti(el, count = 22) {
   const box = document.createElement("div");
   box.className = "bba-confetti";
   box.setAttribute("aria-hidden", "true");
-  const c = ["#C42B1C", "#F1A62B", "#58A33A", "#6A3A22", "#F5EEDF"];
+  const c = fest ? fest.fall : ["#C42B1C", "#F1A62B", "#58A33A", "#6A3A22", "#F5EEDF"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("i");
     s.style.setProperty("--x", (Math.random() * 2 - 1) * 140 + "px");

@@ -14,7 +14,9 @@ const VIS = RULES.visibleRows;
 
 // ---------- sound: music and effects (sound.js), all behind the Sound switch ----------
 // Presentation only: nothing here changes the rules, so the server's replay is unaffected.
-const SPARK = ["#FFE79A", "#F6C431", "#FFB09C", "#F2B48A", "#FFF3D6", "#B8EB8C"];
+const SPARK_DAILY = ["#FFE79A", "#F6C431", "#FFB09C", "#F2B48A", "#FFF3D6", "#B8EB8C"];
+let SPARK = SPARK_DAILY;
+export function setSparks(colors) { SPARK = colors || SPARK_DAILY; } // a festive theme brings its own colours
 
 export class Game {
   static soundOn = (() => { try { return localStorage.getItem("bba-sound") !== "off"; } catch { return true; } })();
@@ -61,6 +63,7 @@ export class Game {
     if (cell === this.cell) { this.draw(); return; }
     this.cell = cell;
     const s = sizeCanvas(this.els.board, cell * RULES.width, cell * (VIS + LIP)); // the playfield and the lip above it
+    this.els.wrap.style.setProperty("--bw", cell * RULES.width + "px"); // the room left beside the board, for festive pictures
     this.ctx = s.ctx;
     this.dpr = s.dpr;
     this.prevKey = "";
