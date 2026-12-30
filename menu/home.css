@@ -1032,31 +1032,26 @@ body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
 /* ============================================================
    CINEMA BREAK
    ============================================================ */
-.cinema { position: relative; height: 112svh; overflow: clip; }
-.cinema-media { position: absolute; inset: 0; }
+/* The whole photo, uncropped and with nothing laid over it (the owner, 31 Dec 2026): the words stand beside it,
+   above it on phones and tablets. The ground is as dark as the photo's own night sky. */
+.cinema { background: #0d0504; padding-block: clamp(48px, 7vh, 96px); }
+.cinema-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 4vw, 72px); }
+.cinema-media { margin: 0; }
 .cinema-media img {
-  width: 100%; height: 118%;
-  object-fit: cover; object-position: 30% 50%; /* the shop at night (31 Dec 2026) */
-  will-change: transform;
+  display: block; height: auto; aspect-ratio: 4 / 3;
+  width: min(60vw, 940px, (100svh - var(--stack-h) - 40px) * 4 / 3); /* all of it on screen at once */
 }
-.cinema::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(90% 62% at 12% 100%, rgba(20, 8, 5, .78), rgba(20, 8, 5, .5) 45%, transparent 100%),
-    linear-gradient(180deg, transparent 55%, rgba(20, 8, 5, .45)); /* only behind the words: the lights stay bright */
-}
-.cinema-copy {
-  position: absolute; left: 50%; bottom: clamp(44px, 10vh, 110px);
-  transform: translateX(-50%);
-  z-index: 2;
-}
+.cinema-copy .h2 { font-size: clamp(30px, 3.15vw, 58px); } /* two lines beside the photo */
+html[lang="th"] .cinema-copy .h2 { font-size: clamp(38px, 4.2vw, 76px); }
 .cinema-meta { margin-top: 20px; color: var(--mustard); font-weight: 700; }
-@media (max-width: 900px) and (orientation: portrait) { /* a shorter band, so the whole sign shows */
-  .cinema { height: 128vw; }
-  .cinema-media img { object-position: 14% 50%; }
-  .cinema-copy { bottom: 28px; }
+@media (max-width: 900px) and (orientation: portrait) {
+  .cinema { padding-block: 44px 0; }
+  .cinema-in { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .cinema-copy { padding-inline: var(--gutter); }
+  .cinema-copy .h2, html[lang="th"] .cinema-copy .h2 { font-size: clamp(44px, 12vw, 92px); }
+  .cinema-media img { width: 100%; }
 }
-@media (max-height: 500px) and (orientation: landscape) { .cinema-copy { bottom: 20px; } .cinema-copy .h2 { font-size: 44px; } }
+@media (max-height: 500px) and (orientation: landscape) { .cinema { padding-block: 24px; } .cinema-copy .h2, html[lang="th"] .cinema-copy .h2 { font-size: 34px; } }
 
 /* ============================================================
    FIND US
@@ -1547,7 +1542,7 @@ body.lang-out main, body.lang-out .nav-links { opacity: .2; }
    ============================================================ */
 html.shot-full .hero { min-height: 880px; }
 html.shot-full .bro-end-fig img { height: 800px; }
-html.shot-full .cinema { height: 980px; }
+html.shot-full .cinema-media img { width: min(60vw, 940px); }
 
 /* ============================================================
    RESPONSIVE
@@ -1654,7 +1649,6 @@ html.shot-full .cinema { height: 980px; }
   .marquee-toggle { display: none; }
   .loader { display: none !important; }
   .nav-arcade[aria-busy="true"] .arcade-ico, .mob-act-arcade[aria-busy="true"] .arcade-ico, .sheet-arcade[aria-busy="true"] .arcade-ico { animation: none; opacity: .5; }
-  .cinema-media img { transform: none !important; height: 100%; }
   .mrow-float, .mrow-float.is-on { transform: none; } /* plate still shows; script places it, no tilt */
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
