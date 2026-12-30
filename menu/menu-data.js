@@ -303,10 +303,86 @@ window.BB_MENU = {
    }
   },
   {
+   "id": "magma-cheese-burger",
+   "key": "b13",
+   "category": "burgers",
+   "order": 5,
+   "name": {
+    "en": "Magma Cheese Burger",
+    "th": "Magma Cheese Burger",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Our Cheese Burger on a hot plate, with fries in melted cheddar · B P C",
+    "th": "ชีสเบอร์เกอร์บนกระทะร้อน เฟรนช์ฟรายส์คลุกเชดดาร์เยิ้ม ๆ · B P C",
+    "thMissing": false
+   },
+   "price": {
+    "en": "199",
+    "th": "199",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [
+    "B",
+    "P",
+    "C"
+   ],
+   "proteins": [
+    "beef",
+    "pork",
+    "chicken"
+   ],
+   "tags": [],
+   "image": "media/menu-magma-640.jpg",
+   "imageAlt": {
+    "en": "Magma Cheese Burger",
+    "th": "Magma Cheese Burger"
+   }
+  },
+  {
+   "id": "magma-boss-burger",
+   "key": "b14",
+   "category": "burgers",
+   "order": 6,
+   "name": {
+    "en": "Magma Boss Burger",
+    "th": "Magma Boss Burger",
+    "thMissing": true
+   },
+   "description": {
+    "en": "Our Boss Burger on a hot plate, with fries in melted cheddar · B P C",
+    "th": "บอสเบอร์เกอร์บนกระทะร้อน เฟรนช์ฟรายส์คลุกเชดดาร์เยิ้ม ๆ · B P C",
+    "thMissing": false
+   },
+   "price": {
+    "en": "199",
+    "th": "199",
+    "thMissing": false
+   },
+   "priceBasis": "THB, before 7% VAT",
+   "markers": [
+    "B",
+    "P",
+    "C"
+   ],
+   "proteins": [
+    "beef",
+    "pork",
+    "chicken"
+   ],
+   "tags": [],
+   "image": "media/menu-magma-640.jpg",
+   "imageAlt": {
+    "en": "Magma Boss Burger",
+    "th": "Magma Boss Burger"
+   }
+  },
+  {
    "id": "fish-bro",
    "key": "b7",
    "category": "burgers",
-   "order": 5,
+   "order": 7,
    "name": {
     "en": "Fish Bro",
     "th": "Fish Bro",
@@ -338,7 +414,7 @@ window.BB_MENU = {
    "id": "veggie-cheese-burger",
    "key": "b8",
    "category": "burgers",
-   "order": 6,
+   "order": 8,
    "name": {
     "en": "Veggie Cheese Burger",
     "th": "Veggie Cheese Burger",
@@ -368,7 +444,7 @@ window.BB_MENU = {
    "id": "angus-burger",
    "key": "b9",
    "category": "burgers",
-   "order": 7,
+   "order": 9,
    "name": {
     "en": "Angus Burger",
     "th": "Angus Burger",
@@ -400,7 +476,7 @@ window.BB_MENU = {
    "id": "love-em-wagyu",
    "key": "b10",
    "category": "burgers",
-   "order": 8,
+   "order": 10,
    "name": {
     "en": "Love 'Em Wagyu",
     "th": "Love 'Em Wagyu",
@@ -432,7 +508,7 @@ window.BB_MENU = {
    "id": "smash-brother",
    "key": "b11",
    "category": "burgers",
-   "order": 9,
+   "order": 11,
    "name": {
     "en": "Smash Brother",
     "th": "Smash Brother",
@@ -459,7 +535,7 @@ window.BB_MENU = {
    "id": "double-smash-brother",
    "key": "b12",
    "category": "burgers",
-   "order": 10,
+   "order": 12,
    "name": {
     "en": "Double Smash Brother",
     "th": "Double Smash Brother",
@@ -486,7 +562,7 @@ window.BB_MENU = {
    "id": "hot-dog",
    "key": "d1",
    "category": "dogs",
-   "order": 11,
+   "order": 13,
    "name": {
     "en": "Hot Dog",
     "th": "Hot Dog",
@@ -516,7 +592,7 @@ window.BB_MENU = {
    "id": "chilli-dog",
    "key": "d2",
    "category": "dogs",
-   "order": 12,
+   "order": 14,
    "name": {
     "en": "Chilli Dog",
     "th": "Chilli Dog",
@@ -558,7 +634,7 @@ window.BB_MENU = {
    "id": "cheesy-bacon-dog",
    "key": "d3",
    "category": "dogs",
-   "order": 13,
+   "order": 15,
    "name": {
     "en": "Cheesy Bacon Dog",
     "th": "Cheesy Bacon Dog",
@@ -600,7 +676,7 @@ window.BB_MENU = {
    "id": "hawaiian-dog",
    "key": "d4",
    "category": "dogs",
-   "order": 14,
+   "order": 16,
    "name": {
     "en": "Hawaiian Dog",
     "th": "Hawaiian Dog",
@@ -632,7 +708,7 @@ window.BB_MENU = {
    "id": "salsa-dog",
    "key": "d5",
    "category": "dogs",
-   "order": 15,
+   "order": 17,
    "name": {
     "en": "Salsa Dog",
     "th": "Salsa Dog",
@@ -664,7 +740,7 @@ window.BB_MENU = {
    "id": "mixed-sausage",
    "key": "d6",
    "category": "dogs",
-   "order": 16,
+   "order": 18,
    "name": {
     "en": "Mixed Sausage",
     "th": "Mixed Sausage",
@@ -694,7 +770,7 @@ window.BB_MENU = {
    "id": "sausage-stix",
    "key": "d7",
    "category": "dogs",
-   "order": 17,
+   "order": 19,
    "name": {
     "en": "Sausage Stix",
     "th": "Sausage Stix",
@@ -724,7 +800,7 @@ window.BB_MENU = {
    "id": "curly-fries",
    "key": "c1",
    "category": "crunchy",
-   "order": 18,
+   "order": 20,
    "name": {
     "en": "Curly Fries",
     "th": "Curly Fries",
@@ -754,7 +830,7 @@ window.BB_MENU = {
    "id": "french-fries",
    "key": "c7",
    "category": "crunchy",
-   "order": 19,
+   "order": 21,
    "name": {
     "en": "French Fries",
     "th": "French Fries",
@@ -784,7 +860,7 @@ window.BB_MENU = {
    "id": "steak-cut-fries",
    "key": "c8",
    "category": "crunchy",
-   "order": 20,
+   "order": 22,
    "name": {
     "en": "Steak Cut Fries",
     "th": "Steak Cut Fries",
@@ -814,7 +890,7 @@ window.BB_MENU = {
    "id": "sweet-potato-fries",
    "key": "c9",
    "category": "crunchy",
-   "order": 21,
+   "order": 23,
    "name": {
     "en": "Sweet Potato Fries",
     "th": "Sweet Potato Fries",
@@ -844,7 +920,7 @@ window.BB_MENU = {
    "id": "onion-rings",
    "key": "c2",
    "category": "crunchy",
-   "order": 22,
+   "order": 24,
    "name": {
     "en": "Onion Rings",
     "th": "Onion Rings",
@@ -874,7 +950,7 @@ window.BB_MENU = {
    "id": "potato-wedges",
    "key": "c3",
    "category": "crunchy",
-   "order": 23,
+   "order": 25,
    "name": {
     "en": "Potato Wedges",
     "th": "Potato Wedges",
@@ -904,7 +980,7 @@ window.BB_MENU = {
    "id": "fried-corn",
    "key": "c4",
    "category": "crunchy",
-   "order": 24,
+   "order": 26,
    "name": {
     "en": "Fried Corn",
     "th": "Fried Corn",
@@ -934,7 +1010,7 @@ window.BB_MENU = {
    "id": "chicken-bro",
    "key": "c5",
    "category": "crunchy",
-   "order": 25,
+   "order": 27,
    "name": {
     "en": "Chicken Bro",
     "th": "Chicken Bro",
@@ -966,7 +1042,7 @@ window.BB_MENU = {
    "id": "chicken-nuggets",
    "key": "c10",
    "category": "crunchy",
-   "order": 26,
+   "order": 28,
    "name": {
     "en": "Chicken Nuggets",
     "th": "Chicken Nuggets",
@@ -998,7 +1074,7 @@ window.BB_MENU = {
    "id": "cheesy-puffs",
    "key": "c11",
    "category": "crunchy",
-   "order": 27,
+   "order": 29,
    "name": {
     "en": "Cheesy Puffs",
     "th": "Cheesy Puffs",
@@ -1028,7 +1104,7 @@ window.BB_MENU = {
    "id": "cheesy-ham",
    "key": "c12",
    "category": "crunchy",
-   "order": 28,
+   "order": 30,
    "name": {
     "en": "Cheesy Ham",
     "th": "Cheesy Ham",
@@ -1060,7 +1136,7 @@ window.BB_MENU = {
    "id": "crispy-fish",
    "key": "c13",
    "category": "crunchy",
-   "order": 29,
+   "order": 31,
    "name": {
     "en": "Crispy Fish",
     "th": "Crispy Fish",
@@ -1092,7 +1168,7 @@ window.BB_MENU = {
    "id": "fish-and-chips",
    "key": "c14",
    "category": "crunchy",
-   "order": 30,
+   "order": 32,
    "name": {
     "en": "Fish &amp; Chips",
     "th": "Fish &amp; Chips",
@@ -1124,7 +1200,7 @@ window.BB_MENU = {
    "id": "sauces-to-go",
    "key": "c15",
    "category": "crunchy",
-   "order": 31,
+   "order": 33,
    "name": {
     "en": "Sauces to Go",
     "th": "Sauces to Go",
@@ -1154,7 +1230,7 @@ window.BB_MENU = {
    "id": "bacon-salad",
    "key": "p1",
    "category": "pasta",
-   "order": 32,
+   "order": 34,
    "name": {
     "en": "Bacon Salad",
     "th": "Bacon Salad",
@@ -1186,7 +1262,7 @@ window.BB_MENU = {
    "id": "caesar-salad",
    "key": "p2",
    "category": "pasta",
-   "order": 33,
+   "order": 35,
    "name": {
     "en": "Caesar Salad",
     "th": "Caesar Salad",
@@ -1216,7 +1292,7 @@ window.BB_MENU = {
    "id": "spaghetti-bolognese",
    "key": "p3",
    "category": "pasta",
-   "order": 34,
+   "order": 36,
    "name": {
     "en": "Spaghetti Bolognese",
     "th": "Spaghetti Bolognese",
@@ -1248,7 +1324,7 @@ window.BB_MENU = {
    "id": "spaghetti-carbonara",
    "key": "p4",
    "category": "pasta",
-   "order": 35,
+   "order": 37,
    "name": {
     "en": "Spaghetti Carbonara",
     "th": "Spaghetti Carbonara",
@@ -1278,7 +1354,7 @@ window.BB_MENU = {
    "id": "spaghetti-dried-chilli-sausage",
    "key": "p5",
    "category": "pasta",
-   "order": 36,
+   "order": 38,
    "name": {
     "en": "Spaghetti Dried Chilli Sausage",
     "th": "Spaghetti Dried Chilli Sausage",
@@ -1308,7 +1384,7 @@ window.BB_MENU = {
    "id": "rib-eye",
    "key": "s1",
    "category": "steak",
-   "order": 37,
+   "order": 39,
    "name": {
     "en": "Rib Eye",
     "th": "Rib Eye",
@@ -1340,7 +1416,7 @@ window.BB_MENU = {
    "id": "bbq-pork-ribs",
    "key": "s2",
    "category": "steak",
-   "order": 38,
+   "order": 40,
    "name": {
     "en": "BBQ Pork Ribs",
     "th": "BBQ Pork Ribs",
@@ -1372,7 +1448,7 @@ window.BB_MENU = {
    "id": "bb-pork-knuckle",
    "key": "s3",
    "category": "steak",
-   "order": 39,
+   "order": 41,
    "name": {
     "en": "BB Pork Knuckle",
     "th": "BB Pork Knuckle",
@@ -1401,7 +1477,7 @@ window.BB_MENU = {
    "id": "diy-rib-eye",
    "key": "s4",
    "category": "steak",
-   "order": 40,
+   "order": 42,
    "name": {
     "en": "DIY Rib-Eye",
     "th": "DIY Rib-Eye",
@@ -1433,7 +1509,7 @@ window.BB_MENU = {
    "id": "diy-tenderloin",
    "key": "s5",
    "category": "steak",
-   "order": 41,
+   "order": 43,
    "name": {
     "en": "DIY Tenderloin",
     "th": "DIY Tenderloin",
@@ -1465,7 +1541,7 @@ window.BB_MENU = {
    "id": "diy-pork-chops",
    "key": "s6",
    "category": "steak",
-   "order": 42,
+   "order": 44,
    "name": {
     "en": "DIY Pork Chops",
     "th": "DIY Pork Chops",
@@ -1497,7 +1573,7 @@ window.BB_MENU = {
    "id": "big-breakfast",
    "key": "a1",
    "category": "breakfast",
-   "order": 43,
+   "order": 45,
    "name": {
     "en": "Big Breakfast",
     "th": "Big Breakfast",
@@ -1529,7 +1605,7 @@ window.BB_MENU = {
    "id": "egg-and-ham-bun",
    "key": "a2",
    "category": "breakfast",
-   "order": 44,
+   "order": 46,
    "name": {
     "en": "Egg &amp; Ham Bun",
     "th": "Egg &amp; Ham Bun",
@@ -1561,7 +1637,7 @@ window.BB_MENU = {
    "id": "egg-and-ham-croffle",
    "key": "a3",
    "category": "breakfast",
-   "order": 45,
+   "order": 47,
    "name": {
     "en": "Egg &amp; Ham Croffle",
     "th": "Egg &amp; Ham Croffle",
@@ -1593,7 +1669,7 @@ window.BB_MENU = {
    "id": "scrambled-bacon-croffle",
    "key": "a4",
    "category": "breakfast",
-   "order": 46,
+   "order": 48,
    "name": {
     "en": "Scrambled Bacon Croffle",
     "th": "Scrambled Bacon Croffle",
@@ -1625,7 +1701,7 @@ window.BB_MENU = {
    "id": "ham-and-cheese-croissant",
    "key": "a5",
    "category": "breakfast",
-   "order": 47,
+   "order": 49,
    "name": {
     "en": "Ham &amp; Cheese Croissant",
     "th": "Ham &amp; Cheese Croissant",
@@ -1657,7 +1733,7 @@ window.BB_MENU = {
    "id": "scrambled-dog",
    "key": "a6",
    "category": "breakfast",
-   "order": 48,
+   "order": 50,
    "name": {
     "en": "Scrambled Dog",
     "th": "Scrambled Dog",
@@ -1689,7 +1765,7 @@ window.BB_MENU = {
    "id": "milkshakes",
    "key": "k1",
    "category": "drinks",
-   "order": 49,
+   "order": 51,
    "name": {
     "en": "Milkshakes",
     "th": "Milkshakes",
@@ -1719,7 +1795,7 @@ window.BB_MENU = {
    "id": "root-beer",
    "key": "k2",
    "category": "drinks",
-   "order": 50,
+   "order": 52,
    "name": {
     "en": "Root Beer",
     "th": "Root Beer",
@@ -1749,7 +1825,7 @@ window.BB_MENU = {
    "id": "soft-drinks",
    "key": "k3",
    "category": "drinks",
-   "order": 51,
+   "order": 53,
    "name": {
     "en": "Soft Drinks",
     "th": "Soft Drinks",
@@ -1779,7 +1855,7 @@ window.BB_MENU = {
    "id": "mineral-water",
    "key": "k5",
    "category": "drinks",
-   "order": 52,
+   "order": 54,
    "name": {
     "en": "Mineral Water",
     "th": "Mineral Water",
@@ -1809,7 +1885,7 @@ window.BB_MENU = {
    "id": "thai-beers",
    "key": "k4",
    "category": "drinks",
-   "order": 53,
+   "order": 55,
    "name": {
     "en": "Thai Beers",
     "th": "Thai Beers",
