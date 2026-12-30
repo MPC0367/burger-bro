@@ -903,7 +903,7 @@ async function loadWeekMini() {
     box.innerHTML = `<h2 class="bba-wk-h"><span>${esc(t("thisWeek"))}</span><span class="bba-mono">${esc(remaining(lb.competition.endsAt))}</span></h2>
       <ol class="bba-wk">${rows || `<li class="bba-empty">${esc(t("noScores"))}</li>`}</ol>
       ${lb.thirdPlaceScore != null ? `<p class="bba-mono bba-target">${esc(t("nextTarget", { n: fmt(lb.thirdPlaceScore + 1) }))}</p>` : ""}
-      <p class="bba-fine">${esc(lb.prizes.map((p) => pick(p, "benefit")).join(" · "))}</p>`;
+      ${lb.prizes.length ? `<p class="bba-fine">${esc(lb.prizes.map((p) => pick(p, "benefit")).join(" · "))}</p>` : ""}`;
   } catch {}
 }
 
@@ -935,7 +935,7 @@ async function loadBoard() {
       ${lb.me ? `<div class="bba-me"><span class="bba-you">${esc(t("you"))}</span><span class="bba-mono">${String(lb.me.rank).padStart(2, "0")}</span><span>${esc(lb.me.username)}</span><b>${fmt(lb.me.score)}</b><span class="bba-mono">${lb.me.toBeatThird ? esc(t("toBeat", { n: fmt(lb.me.toBeatThird) })) : ""}</span></div>` : ""}
       ${list(lb.top.slice(3), null, 4)}
       ${lb.top.length ? "" : `<p>${esc(t("noScores"))}</p>`}
-      <p class="bba-fine">${esc(t("prizeNote"))} ${lb.prizes.some((p) => p.test) ? esc(t("testReward")) : ""}</p>`;
+      ${lb.prizes.length ? `<p class="bba-fine">${esc(t("prizeNote"))} ${lb.prizes.some((p) => p.test) ? esc(t("testReward")) : ""}</p>` : "" /* no weekly prize (the owner, 30 Dec 2026) */}`;
   } catch (err) { box.innerHTML = errorBox(err.code); }
 }
 function list(rows, me) {
