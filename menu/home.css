@@ -1025,9 +1025,30 @@ body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
 .story-copy p { margin-top: 26px; max-width: 58ch; }
 .story-fig-a { grid-column: 2 / 10; grid-row: 2; margin-top: clamp(30px, 6vh, 64px); }
 .story-fig-b { grid-column: 10 / 14; grid-row: 2; margin-top: clamp(110px, 18vh, 190px); transform: rotate(1.8deg); }
-.story-fig-c { grid-column: 4 / 8; grid-row: 3; margin-top: clamp(30px, 6vh, 60px); transform: rotate(-1.6deg); }
+.story-fig-c, .story-fig-d, .story-fig-e { grid-row: 3; margin-top: clamp(30px, 6vh, 60px); }
+.story-fig-c { grid-column: 2 / 6; transform: rotate(-1.6deg); }
+.story-fig-d { grid-column: 6 / 10; transform: translateY(34px) rotate(1.2deg); }
+.story-fig-e { grid-column: 10 / 14; transform: rotate(-1deg); }
 .story-fig-a img { aspect-ratio: 16 / 10.5; object-fit: cover; }
-.story-fig-b img, .story-fig-c img { aspect-ratio: 4 / 5; object-fit: cover; }
+.story-fig-b img, .story-fig-c img, .story-fig-d img, .story-fig-e img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ============================================================
+   UPSTAIRS — the Introvert Bar (30 Dec 2026)
+   ============================================================ */
+.bar { background: var(--ink); color: var(--paper); padding: clamp(80px, 13vh, 140px) 0; }
+.bar-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(18px, 2.6vw, 40px); align-items: start; }
+.bar-copy { grid-column: 1 / 6; align-self: center; }
+.bar-kicker, .bar-meta { color: var(--mustard); font-weight: 700; }
+.bar-kicker { margin-bottom: 18px; }
+.bar-text { margin-top: 26px; max-width: 46ch; }
+.bar-meta { margin-top: 26px; }
+.bar-fig-a { grid-column: 6 / 13; }
+.bar-fig-b { grid-column: 2 / 7; margin-top: clamp(10px, 3vh, 30px); }
+.bar-fig-c { grid-column: 7 / 12; margin-top: clamp(44px, 9vh, 90px); }
+.bar .frame img { border-color: var(--paper); width: 100%; object-fit: cover; }
+.bar-fig-a img { aspect-ratio: 3 / 2; }
+.bar-fig-b img, .bar-fig-c img { aspect-ratio: 4 / 5; }
+.bar .frame figcaption { color: var(--paper); }
 
 /* ============================================================
    CINEMA BREAK
@@ -1614,8 +1635,17 @@ html.shot-full .cinema { height: 980px; }
   .set-stub-share { grid-column: 1 / -1; border-bottom: 0; }
   .set-stub:nth-child(4) { border-bottom: 2px dashed rgba(34, 21, 17, .4); }
 
-  .story-grid { display: flex; flex-direction: column; }
-  .story-fig-b, .story-fig-c { transform: none; align-self: stretch; }
+  .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .story-grid > * { grid-column: 1 / -1; grid-row: auto; }
+  .story-grid > .rail { grid-column: 1 / -1; }
+  .story-fig-b, .story-fig-c, .story-fig-d, .story-fig-e { transform: none; }
+  .story-fig-d { grid-column: 1; margin-top: 10px; }
+  .story-fig-e { grid-column: 2; margin-top: 10px; }
+  .bar-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .bar-copy, .bar-fig-a { grid-column: 1 / -1; }
+  .bar-fig-b, .bar-fig-c { margin-top: 10px; }
+  .bar-fig-b { grid-column: 1; }
+  .bar-fig-c { grid-column: 2; }
   .story-fig-b { margin-top: 34px; }
   .story-fig-b img, .story-fig-c img { aspect-ratio: 4 / 3.4; }
 
