@@ -24,7 +24,7 @@ const TILE = {
   Z: { name: "tomato", base: "#D2412C", dark: "#8E2214", light: "#FFB09C" },
 };
 
-// A festive theme tints the empty board (themes.js); the blocks are always the same.
+// A festive theme tints the empty board (themes.js), half see-through; the blocks are always the same.
 let boardColor = "#1C110D";
 export function setBoardColor(c) { boardColor = c || "#1C110D"; }
 
@@ -107,6 +107,7 @@ export function drawBoard(ctx, dpr, st, cell, { flash = null, now = 0 } = {}) {
   px(ctx, 0, 0, w, lip, "#120A07");
   ctx.save();
   ctx.translate(0, lip); // from here on, y = 0 is the top of the playfield
+  if (boardColor.length > 7) ctx.clearRect(0, 0, w, h); // a see-through board (festive days)
   px(ctx, 0, 0, w, h, boardColor);
   // faint grid, kept off the cell edges' seams
   ctx.fillStyle = "rgba(255,240,220,0.045)";

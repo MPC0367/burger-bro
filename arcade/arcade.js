@@ -158,14 +158,16 @@ function applyFest() {
   const th = currentTheme(), key = th ? th.id : "";
   if (key === festKey) return;
   festKey = key; fest = th;
-  setBoardColor(th && th.board); setSparks(th && th.spark);
+  setBoardColor(th && th.board + "8C"); // see-through: the day's effect runs on behind the blocks
+  setSparks(th && th.spark);
   if (stopAmbience) { stopAmbience(); stopAmbience = null; }
   for (const v of ["paper", "deep", "white", "red", "mustard", "ox"]) { if (th) root.style.setProperty("--b-" + v, th.vars[v]); else root.style.removeProperty("--b-" + v); }
   root.classList.toggle("is-fest", !!th);
   root.classList.toggle("is-night", !!(th && th.night));
   if (th) root.dataset.fest = th.id; else delete root.dataset.fest;
   if (!th) return;
-  root.style.setProperty("--f-sky", `linear-gradient(${th.sky[0]}, ${th.sky[1]})`);
+  root.style.setProperty("--f-sky", `linear-gradient(168deg, ${th.sky.join(", ")})`);
+  root.style.setProperty("--f-cab", `linear-gradient(172deg, ${th.cab.join(", ")})`);
   root.style.setProperty("--f-title", th.title || "var(--b-ink)");
   stopAmbience = startAmbience(root, th, { still: reduceMotion() });
 }
@@ -693,6 +695,7 @@ function mountGame() {
     if (state.game) state.game.destroy();
     state.game = new Game({ run: state.run, els: gameEls(m), reduceMotion: reduceMotion(), hooks: gameHooks() });
   }
+  if (fest) startAmbience(m.querySelector(".bba-cab"), fest, { still: reduceMotion(), inside: true }); // it stops by itself when the view goes
   attachKeys();
   wireTouch(m);
   wireGestures(m);

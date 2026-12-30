@@ -489,8 +489,9 @@
 .bba.is-fest { background: var(--f-sky); }
 .bba.is-fest .bba-bar, .bba.is-fest .bba-main { position: relative; z-index: 1; }
 .bba-ambience { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-/* on the dark festivals the cabinet lets a little of it through on either side of the board */
-.bba.is-night .bba-cab { background: color-mix(in srgb, var(--b-ox) 78%, transparent); }
+/* the cabinet: its own gradient and the same effect, running on behind the board */
+.bba.is-fest .bba-cab { position: relative; background: var(--f-cab); }
+.bba.is-fest .bba-cab > :not(.bba-ambience) { position: relative; z-index: 1; }
 
 .bba-fest-tag { display: inline-block; margin: 0 0 12px !important; padding: 5px 14px; background: var(--b-mustard); color: var(--b-ink); border: 2px solid var(--b-ink); box-shadow: 3px 3px 0 var(--b-ink); font-family: var(--b-display); font-size: clamp(18px, 2.2vw, 24px); line-height: 1.2; text-transform: uppercase; }
 .bba[lang="th"] .bba-fest-tag { font-family: var(--b-th); font-weight: 700; text-transform: none; line-height: 1.4; }
