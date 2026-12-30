@@ -1,5 +1,5 @@
 // The staff page: look up a coupon, then confirm the redemption as a separate action.
-import { api, opKey, available } from "./api.js?v=dc557322";
+import { api, opKey, available } from "./api.js?v=039c979b";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
