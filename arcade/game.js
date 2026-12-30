@@ -1,10 +1,10 @@
 // One run of Block Party in the browser: the fixed-step loop, keyboard and touch input
 // (recorded as timed inputs), drawing, and checkpoints to the server, which replays them.
-import { createGame, applyInput, step, resume, replay, digest, previewQueue, linesForNextLevel, levelScoreOf, INPUT, RULES } from "./engine.js";
-import { sizeCanvas, drawBoard, drawPreview, LIP } from "./render.js";
-import { api, ApiError } from "./api.js";
-import { sfx, music, setAudioEnabled } from "./sound.js";
-import { t } from "./i18n.js";
+import { createGame, applyInput, step, resume, replay, digest, previewQueue, linesForNextLevel, levelScoreOf, INPUT, RULES } from "./engine.js?v=509d242f";
+import { sizeCanvas, drawBoard, drawPreview, LIP } from "./render.js?v=509d242f";
+import { api, ApiError } from "./api.js?v=509d242f";
+import { sfx, music, setAudioEnabled } from "./sound.js?v=509d242f";
+import { t } from "./i18n.js?v=509d242f";
 
 const TICK_MS = 1000 / RULES.hz;
 const DAS = 8; // ticks before a held left/right repeats

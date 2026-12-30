@@ -1,12 +1,12 @@
 // Burger Bro Block Party — the arcade, loaded only when a visitor opens it.
 // Entry: openArcade({ returnFocus }) from the site's [data-arcade-open] buttons.
-import { api, available, opKey, ApiError, apiBase } from "./api.js";
-import { t, lang, errText } from "./i18n.js";
-import { Game, INPUT, setSparks } from "./game.js";
-import { setBoardColor } from "./render.js";
-import { currentTheme, greeting } from "./themes.js";
-import { startAmbience } from "./ambience.js";
-import { unlockAudio, sleepAudio, sfx } from "./sound.js";
+import { api, available, opKey, ApiError, apiBase } from "./api.js?v=509d242f";
+import { t, lang, errText } from "./i18n.js?v=509d242f";
+import { Game, INPUT, setSparks } from "./game.js?v=509d242f";
+import { setBoardColor } from "./render.js?v=509d242f";
+import { currentTheme, greeting } from "./themes.js?v=509d242f";
+import { startAmbience } from "./ambience.js?v=509d242f";
+import { unlockAudio, sleepAudio, sfx } from "./sound.js?v=509d242f";
 
 const CSS_ID = "bba-css";
 let root = null; // the <dialog>
@@ -47,7 +47,7 @@ function loadCss() {
     const l = document.createElement("link");
     l.id = CSS_ID;
     l.rel = "stylesheet";
-    l.href = new URL("./arcade.css", import.meta.url).href;
+    l.href = new URL("./arcade.css?v=509d242f", import.meta.url).href;
     l.onload = l.onerror = () => resolve();
     document.head.appendChild(l);
   });
@@ -167,9 +167,9 @@ function applyFest() {
   if (th) root.dataset.fest = th.id; else delete root.dataset.fest;
   if (!th) return;
   root.style.setProperty("--f-sky", `linear-gradient(168deg, ${th.sky.join(", ")})`);
-  root.style.setProperty("--f-cab", `linear-gradient(172deg, ${th.cab.join(", ")})`);
+  root.style.setProperty("--f-cab", `linear-gradient(172deg, ${(th.cab || [th.vars.ox, th.vars.ox]).join(", ")})`);
   root.style.setProperty("--f-title", th.title || "var(--b-ink)");
-  stopAmbience = startAmbience(root, th, { still: reduceMotion() });
+  try { stopAmbience = startAmbience(root, th, { still: reduceMotion() }); } catch { stopAmbience = null; } // decoration never stops the game
 }
 const festTag = () => (fest ? `<p class="bba-fest-tag">${esc(greeting(fest, lang()))}</p>` : "");
 
@@ -695,7 +695,7 @@ function mountGame() {
     if (state.game) state.game.destroy();
     state.game = new Game({ run: state.run, els: gameEls(m), reduceMotion: reduceMotion(), hooks: gameHooks() });
   }
-  if (fest) startAmbience(m.querySelector(".bba-cab"), fest, { still: reduceMotion(), inside: true }); // it stops by itself when the view goes
+  if (fest) { try { startAmbience(m.querySelector(".bba-cab"), fest, { still: reduceMotion(), inside: true }); } catch { /* decoration only */ } } // it stops by itself when the view goes
   attachKeys();
   wireTouch(m);
   wireGestures(m);

@@ -127,7 +127,7 @@ export function startAmbience(host, theme, { still = false, inside = false } = {
     w = nw; h = nh;
     canvas.width = w * d; canvas.height = h * d;
     c.setTransform(d, 0, 0, d, 0, 0);
-    layers = theme.fx.map((fx) => (fx === "fireworks" ? fireworks() : fx === "ripples" ? ripples() : drift(fx)));
+    layers = [].concat(theme.fx).map((fx) => (fx === "fireworks" ? fireworks() : fx === "ripples" ? ripples() : drift(fx)));
     draw(0, 0);
   };
   const stop = () => { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); canvas.remove(); };
