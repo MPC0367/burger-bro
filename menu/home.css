@@ -488,6 +488,9 @@ html.bb-quiet .marquee-track { animation-play-state: paused; } /* the arcade is 
   position: relative; z-index: 2;
 }
 body[data-lang="th"] .hero-h { font-size: clamp(56px, 11vw, 160px); line-height: 1.04; }
+/* Thai tone marks stand above the line: room for them inside the mask, taken back outside it */
+body[data-lang="th"] .hero-h .lm { padding-top: 0.34em; margin-top: -0.3em; }
+.js-anim body[data-lang="th"] .hero-h .lm .l:not(.is-in), body.js-anim[data-lang="th"] .hero-h .lm .l:not(.is-in) { transform: translateY(150%) scaleY(1.1); }
 .hero-h em { font-style: normal; color: var(--red); }
 .l-ind { padding-left: .55em; }
 .hero-side {

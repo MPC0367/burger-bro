@@ -543,6 +543,9 @@ html.bb-quiet .marquee-track { animation-play-state: paused; } /* the arcade is 
   position: relative; z-index: 2;
 }
 body[data-lang="th"] .hero-h { font-size: clamp(56px, 11vw, 160px); line-height: 1.04; }
+/* Thai tone marks stand above the line: room for them inside the mask, taken back outside it */
+body[data-lang="th"] .hero-h .lm { padding-top: 0.34em; margin-top: -0.3em; }
+.js-anim body[data-lang="th"] .hero-h .lm .l:not(.is-in), body.js-anim[data-lang="th"] .hero-h .lm .l:not(.is-in) { transform: translateY(150%) scaleY(1.1); }
 .hero-h em { font-style: normal; color: var(--red); }
 .l-ind { padding-left: .55em; }
 .hero-side {
@@ -2861,8 +2864,8 @@ window.BB_TH = {
   "nav.meta": "เปิดทุกวัน 11:00 – เที่ยงคืน · พระราม 9 ซอย 49",
 
   "hero.kicker": "★ เบอร์เกอร์อเมริกันโฮมเมด · พระราม 9 กรุงเทพฯ",
-  "hero.l1": "หิวไหม",
-  "hero.l2": "โบร<em>?</em>",
+  "hero.l1": "หิวมั้ย",
+  "hero.l2": "โบร๋<em>?</em>",
   "hero.sub": "เนื้อแน่น ๆ ปั้นมือทุกชิ้น ขนมปังอบสดใหม่ในร้าน พร้อมซอสจิ้มฟรีโฟลว์ไม่อั้น ทั้งเทาซันด์ไอส์แลนด์ ซัลซา ต้มยำ และมายองเนสแท้ ร้านเบอร์เกอร์ประจำย่านพระราม 9 เปิดทุกวันถึงเที่ยงคืน",
   "hero.order": "สั่งเดลิเวอรี",
   "hero.menu": "ดูเมนู",
