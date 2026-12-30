@@ -71,7 +71,7 @@ export const STR = {
     nextTarget: "Your next target: {n} points",
     // wallet
     walletTitle: "Your rewards, bro.", savedTo: "{name} / saved to your verified account",
-    available: "Available", redeemed: "Redeemed", expired: "Expired", void: "Withdrawn",
+    available: "Available", redeemed: "Used", usedAt: "Redeemed {d} · {b}", usedNote: "This coupon has been redeemed and can't be used again.", useOnce: "One use only. Once it's redeemed, it shows as Used and can't be used again.", expired: "Expired", void: "Withdrawn",
     noRewards: "No rewards yet. Clear Level 1 and spin, or finish in this week's top three.",
     showStaff: "Show this to staff to validate and redeem.", backupCode: "Backup code", expires: "Expires {d}",
     branches: "Branches", conditions: "Conditions", channel: "In-store only. Website coupons don't apply to GrabFood or LINE MAN orders.",
@@ -213,7 +213,7 @@ export const STR = {
     prizeNote: "รางวัลจะออกหลังปิดสัปดาห์และตรวจแต้มเรียบร้อย",
     nextTarget: "เป้าหมายถัดไป: {n} แต้ม",
     walletTitle: "รางวัลของคุณ", savedTo: "{name} / เก็บไว้ในบัญชีที่ยืนยันแล้ว",
-    available: "ใช้ได้", redeemed: "ใช้แล้ว", expired: "หมดอายุ", void: "ยกเลิกแล้ว",
+    available: "ใช้ได้", redeemed: "ใช้แล้ว", usedAt: "ใช้เมื่อ {d} · {b}", usedNote: "คูปองนี้ใช้ไปแล้ว ใช้ซ้ำไม่ได้", useOnce: "ใช้ได้ครั้งเดียว ใช้แล้วจะขึ้นว่า “ใช้แล้ว” และใช้ซ้ำไม่ได้", expired: "หมดอายุ", void: "ยกเลิกแล้ว",
     noRewards: "ยังไม่มีรางวัล ผ่านเลเวล 1 แล้วหมุนวงล้อ หรือติดท็อป 3 ของสัปดาห์",
     showStaff: "ยื่นให้พนักงานตรวจและใช้สิทธิ์", backupCode: "รหัสสำรอง", expires: "หมดอายุ {d}",
     branches: "สาขา", conditions: "เงื่อนไข", channel: "ใช้ที่ร้านเท่านั้น คูปองจากเว็บไซต์ใช้กับ GrabFood หรือ LINE MAN ไม่ได้",

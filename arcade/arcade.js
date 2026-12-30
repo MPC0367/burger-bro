@@ -944,7 +944,9 @@ function list(rows, me) {
 }
 
 // ---------- wallet ----------
-async function loadWallet() {
+let walletTimer = 0;
+async function loadWallet(openId = null) {
+  clearTimeout(walletTimer);
   const box = main().querySelector("[data-wallet]");
   try {
     const w = await api("GET", "me/rewards");
@@ -964,14 +966,17 @@ async function loadWallet() {
     box.innerHTML = `<div class="bba-walletgrid"><div class="bba-card bba-mine">${lock}${sections || lock ? sections : `<p>${esc(reward() ? t("noRewardsScore", rv()) : t("noRewards"))}</p>`}
         <hr><p class="bba-lab">${esc(t("points"))}</p>${w.points.entries.length ? `<p class="bba-mono">${esc(t("pointsBalance", { n: fmt(w.points.balance) }))}</p>` : `<p class="bba-fine">${esc(t("pointsNone"))}</p>`}</div>
       <div class="bba-receiptbox" data-receipt></div></div>`;
+    let shown = null;
     const showReceipt = (c, focus = true) => {
+      shown = c.id;
       const r = box.querySelector("[data-receipt]");
-      r.innerHTML = `<article class="bba-receipt" tabindex="-1">
+      r.innerHTML = `<article class="bba-receipt is-${c.status}" tabindex="-1">
         <p class="bba-rlogo">BURGERBRO!</p><p class="bba-mono bba-rsub">${esc(src(c))}</p><hr class="bba-dash">
         <p class="bba-rben">${esc(pick(c, "benefit"))}</p>
         ${c.test ? `<p class="bba-testmark">${esc(t("testReward"))}</p>` : ""}
         ${c.qrSvg && c.pos ? `<div class="bba-qr">${c.qrSvg}</div><p class="bba-mono bba-code">${esc(c.pos.code)}</p><p class="bba-fine">${esc(t("posCode"))}</p><p>${esc(t("posAsk", { name: c.pos.name_en }) /* the promotion is named in English in Wongnai */)}</p>`
-          : c.qrSvg ? `<div class="bba-qr">${c.qrSvg}</div><p class="bba-mono bba-code">${esc(c.backupCode)}</p><p class="bba-fine">${esc(t("backupCode"))}</p><p>${esc(t("showStaff"))}</p>` : `<p class="bba-mono">${esc(t(c.status))}</p>`}
+          : c.qrSvg ? `<div class="bba-qr">${c.qrSvg}</div><p class="bba-mono bba-code">${esc(c.backupCode)}</p><p class="bba-fine">${esc(t("backupCode"))}</p><p>${esc(t("showStaff"))}</p>` : c.status === "redeemed" ? `<p class="bba-usedmark">${esc(t("redeemed"))}</p>${c.redeemed ? `<p class="bba-mono bba-fine">${esc(t("usedAt", { d: bkk(c.redeemed.at), b: branchName(c.redeemed.branch) }))}</p>` : ""}<p>${esc(t("usedNote"))}</p>` : `<p class="bba-mono">${esc(t(c.status))}</p>`}
+        ${c.qrSvg ? `<p class="bba-fine bba-once">${esc(t("useOnce"))}</p>` : ""}
         <hr class="bba-dash">
         <dl class="bba-dl bba-fine"><div><dt>${esc(t("expires", { d: "" }))}</dt><dd>${esc(bkk(c.expiresAt))}</dd></div>
           <div><dt>${esc(t("branches"))}</dt><dd>${esc(c.branches.map(branchName).join(", "))}</dd></div>
@@ -980,8 +985,19 @@ async function loadWallet() {
       if (focus) r.querySelector(".bba-receipt").focus();
     };
     box.querySelectorAll("[data-coupon]").forEach((b) => b.addEventListener("click", () => showReceipt(w.coupons.find((c) => c.id === b.dataset.coupon))));
-    const first = w.coupons.find((c) => c.status === "available") || w.coupons[0];
+    const seen = w.coupons.filter((c) => c.status !== "void");
+    const first = seen.find((c) => c.id === openId) || seen.find((c) => c.status === "available") || seen[0];
     if (first) showReceipt(first, false);
+    // While a coupon can still be used, look again now and then: when staff confirm it, this screen turns to "Used" by itself.
+    const states = (x) => x.coupons.map((c) => c.id + c.status).join();
+    const again = async () => {
+      if (!box.isConnected) return;
+      if (!document.hidden) {
+        try { const now = await api("GET", "me/rewards"); if (!box.isConnected) return; if (states(now) !== states(w)) return loadWallet(shown); } catch { /* offline: try later */ }
+      }
+      walletTimer = setTimeout(again, 8000);
+    };
+    if (w.coupons.some((c) => c.status === "available")) walletTimer = setTimeout(again, 8000);
   } catch (err) { box.innerHTML = errorBox(err.code); }
 }
 
