@@ -413,7 +413,7 @@
     }
     b.setAttribute("aria-busy", "true");
     try { if (window.bbTrack) window.bbTrack("arcade_open", {}); } catch (err) {}
-    import("../arcade/arcade.js?v=dc557322").then(function (mod) {
+    import("../arcade/arcade.js?v=039c979b").then(function (mod) {
       b.removeAttribute("aria-busy");
       if (!mod || typeof mod.openArcade !== "function") throw new Error("no openArcade");
       return mod.openArcade({ returnFocus: b });

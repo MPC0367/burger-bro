@@ -5310,7 +5310,7 @@ window.BB_TH = {
     }
     loading = true;
     busy(true);
-    import("./arcade/arcade.js?v=dc557322").then(function (mod) {
+    import("./arcade/arcade.js?v=039c979b").then(function (mod) {
       loading = false; busy(false);
       if (!mod || typeof mod.openArcade !== "function") throw new Error("no openArcade");
       return mod.openArcade({ returnFocus: returnFocus });

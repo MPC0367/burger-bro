@@ -47,7 +47,7 @@
   // Inline module imports are resolved against the document URL in Safari, not the <base>
   // the Worker injects when it serves this page at https://play.burgerbrobangkok.com/.
   // Resolve from document.baseURI explicitly so the same file works at both addresses.
-  import(new URL("./arcade.js?v=dc557322", document.baseURI).href).then((m) => m.openArcade({ returnFocus: null }));
+  import(new URL("./arcade.js?v=039c979b", document.baseURI).href).then((m) => m.openArcade({ returnFocus: null }));
 </script>
 </body>
 </html>

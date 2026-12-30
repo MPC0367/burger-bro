@@ -31,8 +31,13 @@
 // bb-9 (6 Dec 2026, the owner: "instead of capping it at 50,000 make it insanely hard after 50,000"): no top score.
 // From 50,000 points (level 26) a block falls a row every tick (the whole board in a third of a second) and locks
 // 12 ticks (0.2 s) after it lands (was 40). Everything below 50,000 as bb-8.
-export const RULES_VERSION = "bb-9";
-const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-7": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 4, softDrop: 2 }, "bb-8": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 3, softDrop: 1, softInterval: 2, hardFrom: 20000, hardFactor: 0.8, hardMin: 3, maxScore: 50000 }, "bb-9": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 3, softDrop: 1, softInterval: 2, hardFrom: 20000, hardFactor: 0.8, hardMin: 3, insaneFrom: 50000, insaneGravity: 1, insaneLock: 12 } };
+// bb-10 (31 Dec 2026, the owner: "becomes near impossible near 30-50k points, please make the speed go up gradually and
+// exponentially"): one exponential curve from the first level to the last, x0.94 a level, with no jump at 20,000 or 50,000:
+// a row every 0.7 s at the start, 0.38 s at 20,000, 0.28 s at 30,000, 0.15 s at 50,000, 0.08 s at 70,000, one tick from
+// about 121,000. Speed is counted in hundredths of a tick (`fine`), so a fast level is not rounded into a jump. A landed
+// block keeps its 40 ticks to slide until 50,000, then loses 3% a level, never under 20. Scoring exactly as bb-9.
+export const RULES_VERSION = "bb-10";
+const GRAVITY = { "bb-2": { base: 30, factor: 0.8, min: 3 }, "bb-3": { base: 30, factor: 0.75, min: 2 }, "bb-4": { base: 30, factor: 0.68, min: 2 }, "bb-5": { base: 42, factor: 0.85, min: 4, perLevel: 7, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-6": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 150, 400, 700, 1100], lockDelay: 40 }, "bb-7": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 4, softDrop: 2 }, "bb-8": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 3, softDrop: 1, softInterval: 2, hardFrom: 20000, hardFactor: 0.8, hardMin: 3, maxScore: 50000 }, "bb-9": { base: 42, factor: 0.95, min: 8, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, hardDrop: 3, softDrop: 1, softInterval: 2, hardFrom: 20000, hardFactor: 0.8, hardMin: 3, insaneFrom: 50000, insaneGravity: 1, insaneLock: 12 }, "bb-10": { base: 42, factor: 0.94, min: 1, fine: true, levelScore: 2000, lineScores: [0, 300, 800, 1400, 2200], lockDelay: 40, lockEaseFrom: 26, lockEase: 0.97, lockMin: 20, hardDrop: 3, softDrop: 1, softInterval: 2, multCap: 10 } };
 export const KNOWN_RULES = Object.freeze(Object.keys(GRAVITY));
 
 export const RULES = Object.freeze({
@@ -139,11 +144,15 @@ function softDropOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).s
 function softIntervalOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).softInterval || RULES.softDropInterval; }
 function maxScoreOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).maxScore || 0; }
 // bb-8 on: the multiplier for lines stops growing at the level reached at hardFrom points, and the score never passes maxScore.
-function lineMult(st) { const g = GRAVITY[st.rules] || GRAVITY[RULES_VERSION]; return g.hardFrom && g.levelScore ? Math.min(st.level, Math.floor(g.hardFrom / g.levelScore)) : st.level; }
+function lineMult(st) { const g = GRAVITY[st.rules] || GRAVITY[RULES_VERSION]; if (g.multCap) return Math.min(st.level, g.multCap); return g.hardFrom && g.levelScore ? Math.min(st.level, Math.floor(g.hardFrom / g.levelScore)) : st.level; }
 function capScore(st) { const m = maxScoreOf(st.rules); if (m && st.score > m) st.score = m; }
 function lockDelayOf(rules) { return (GRAVITY[rules] || GRAVITY[RULES_VERSION]).lockDelay || RULES.lockDelayTicks; }
 // bb-9 on: past insaneFrom points a landed block locks after insaneLock ticks.
-function lockDelayFor(st) { const g = GRAVITY[st.rules] || GRAVITY[RULES_VERSION]; return g.insaneFrom && g.levelScore && st.level >= 1 + Math.floor(g.insaneFrom / g.levelScore) ? g.insaneLock : lockDelayOf(st.rules); }
+function lockDelayFor(st) { const g = GRAVITY[st.rules] || GRAVITY[RULES_VERSION]; if (g.lockEase) return Math.max(g.lockMin, Math.round(times(g.lockDelay, g.lockEase, st.level - g.lockEaseFrom))); return g.insaneFrom && g.levelScore && st.level >= 1 + Math.floor(g.insaneFrom / g.levelScore) ? g.insaneLock : lockDelayOf(st.rules); }
+// base x factor^n by plain multiplication: the same number in every browser and on the server.
+function times(base, factor, n) { let v = base; for (let i = 0; i < n; i++) v *= factor; return v; }
+// bb-10 on: hundredths of a tick for a block to fall one row at this level.
+function fineGravity(level, g) { return Math.max(g.min * 100, Math.round(times(g.base * 100, g.factor, level - 1))); }
 function gravityTicks(level, rules = RULES_VERSION) {
   const g = GRAVITY[rules] || GRAVITY[RULES_VERSION];
   if (g.insaneFrom && g.levelScore && level >= 1 + Math.floor(g.insaneFrom / g.levelScore)) return g.insaneGravity; // bb-9 on: past insaneFrom
@@ -378,10 +387,14 @@ export function step(st) {
   st.tick++;
   if (st.tick >= RULES.maxTicks) { endGame(st, "time_limit"); return; }
   if (!st.piece) return;
-  const interval = st.soft ? Math.min(softIntervalOf(st.rules), gravityTicks(st.level, st.rules)) : gravityTicks(st.level, st.rules);
-  st.gravityCounter++;
+  const g = GRAVITY[st.rules] || GRAVITY[RULES_VERSION];
+  const unit = g.fine ? 100 : 1;
+  const fall = g.fine ? fineGravity(st.level, g) : gravityTicks(st.level, st.rules);
+  const interval = st.soft ? Math.min(softIntervalOf(st.rules) * unit, fall) : fall;
+  st.gravityCounter += unit;
   if (st.gravityCounter >= interval) {
-    st.gravityCounter = 0;
+    // The part of a tick left over is kept (bb-10 on), so the average speed is exact.
+    st.gravityCounter = Math.min(unit - 1, st.gravityCounter - interval);
     if (moveDown(st)) {
       if (st.soft) { st.score += softDropOf(st.rules); capScore(st); }
     }
