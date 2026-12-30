@@ -1034,7 +1034,7 @@ body[data-lang="th"] .gal-cap { font-size: 13px; letter-spacing: .02em; }
    ============================================================ */
 /* The whole photo, uncropped, the width of the page (the owner, 31 Dec 2026): the page's paper fades softly into its
    top edge, and the words sit bottom right, over the pavement, on their own small shade so the picture stays bright. */
-.cinema { position: relative; overflow: clip; background: var(--paper-deep); } /* the story's paper, which the photo fades out of */
+.cinema { position: relative; overflow-x: clip; background: var(--paper-deep); } /* the story's paper, which the photo fades out of */
 .story:has(+ .cinema) { border-bottom: 0; } /* no line across the fade */
 .cinema-media { margin: 0; }
 .cinema-media img {
