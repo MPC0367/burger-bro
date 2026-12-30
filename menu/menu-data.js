@@ -600,7 +600,7 @@ window.BB_MENU = {
    },
    "description": {
     "en": "Chilli &amp; minced pork, cheddar, jalapeño",
-    "th": "ราดพริกหมูสับ เชดดาร์ ฮาลาเปญโญ",
+    "th": "ราดซอสชิลลี่หมูสับแบบจุก ๆ เชดดาร์เยิ้ม ๆ เผ็ดกำลังดีด้วยฮาลาเปญโญ",
     "thMissing": false
    },
    "price": {
@@ -642,7 +642,7 @@ window.BB_MENU = {
    },
    "description": {
     "en": "Caramelized onions, bacon bits, cheddar",
-    "th": "หอมหัวใหญ่คาราเมล เบคอนกรอบ เชดดาร์",
+    "th": "โรยเบคอนกรอบแน่น ๆ เต็มชิ้น เข้ากับเชดดาร์เยิ้ม ๆ และหอมใหญ่ผัดหวานหอม",
     "thMissing": false
    },
    "price": {
@@ -808,7 +808,7 @@ window.BB_MENU = {
    },
    "description": {
     "en": "Seasoned spirals, basket-sized",
-    "th": "เฟรนช์ฟรายส์เกลียวคลุกผงปรุงรส เต็มตะกร้า",
+    "th": "เฟรนช์ฟรายส์เกลียวกรอบ ๆ คลุกผงปรุงรส มาเต็มตะกร้า กินเพลินจนหยุดไม่ได้",
     "thMissing": false
    },
    "price": {

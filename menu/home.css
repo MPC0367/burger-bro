@@ -762,6 +762,7 @@ html.nav-hidden .bro:not(.is-stack) .bro-media { top: calc(var(--act-h) + 8px); 
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
 }
 .bro-end-copy p { max-width: 44ch; color: rgba(255, 249, 238, .92); }
+body[data-lang="th"] .recs .bro-end-copy p, body[data-lang="th"] .recs .recs-copy p { max-width: 64ch; }
 .bro-end .h3 { font-size: clamp(38px, 5.4vw, 78px); }
 /* the recommended dishes as a slideshow (the owner, 3 Dec 2026): a track of full-width slides that moves on by itself */
 .recs { overflow: hidden; touch-action: pan-y; }
