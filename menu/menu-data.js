@@ -126,8 +126,8 @@ window.BB_MENU = {
     "thMissing": false
    },
    "price": {
-    "en": "149",
-    "th": "149",
+    "en": "159",
+    "th": "159",
     "thMissing": false
    },
    "priceBasis": "THB, before 7% VAT",
