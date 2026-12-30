@@ -1,12 +1,12 @@
 // Burger Bro Block Party — the arcade, loaded only when a visitor opens it.
 // Entry: openArcade({ returnFocus }) from the site's [data-arcade-open] buttons.
-import { api, available, opKey, ApiError, apiBase } from "./api.js?v=509d242f";
-import { t, lang, errText } from "./i18n.js?v=509d242f";
-import { Game, INPUT, setSparks } from "./game.js?v=509d242f";
-import { setBoardColor } from "./render.js?v=509d242f";
-import { currentTheme, greeting } from "./themes.js?v=509d242f";
-import { startAmbience } from "./ambience.js?v=509d242f";
-import { unlockAudio, sleepAudio, sfx } from "./sound.js?v=509d242f";
+import { api, available, opKey, ApiError, apiBase } from "./api.js?v=dc557322";
+import { t, lang, errText } from "./i18n.js?v=dc557322";
+import { Game, INPUT, setSparks } from "./game.js?v=dc557322";
+import { setBoardColor } from "./render.js?v=dc557322";
+import { currentTheme, greeting } from "./themes.js?v=dc557322";
+import { startAmbience } from "./ambience.js?v=dc557322";
+import { unlockAudio, sleepAudio, sfx } from "./sound.js?v=dc557322";
 
 const CSS_ID = "bba-css";
 let root = null; // the <dialog>
@@ -47,7 +47,7 @@ function loadCss() {
     const l = document.createElement("link");
     l.id = CSS_ID;
     l.rel = "stylesheet";
-    l.href = new URL("./arcade.css?v=509d242f", import.meta.url).href;
+    l.href = new URL("./arcade.css?v=dc557322", import.meta.url).href;
     l.onload = l.onerror = () => resolve();
     document.head.appendChild(l);
   });
